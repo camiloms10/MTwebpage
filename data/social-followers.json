@@ -6,35 +6,35 @@
       "followers": 153000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "manual"
+      "status": "skipped"
     },
     "facebook": {
       "label": "Facebook",
       "followers": 143000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "manual"
+      "status": "skipped"
     },
     "instagram": {
       "label": "Instagram",
       "followers": 128000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "manual"
+      "status": "skipped"
     },
     "tiktok": {
       "label": "TikTok",
       "followers": 70500,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "manual"
+      "status": "skipped"
     },
     "youtube": {
       "label": "YouTube",
       "followers": 33600,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "manual"
+      "status": "skipped"
     }
   }
 }
