@@ -75,13 +75,18 @@ function matchScore(c,j,r){
  const [rm,opp]=score,kind=rm>opp?'win':rm<opp?'loss':'draw',label=rm>opp?'Victoria':rm<opp?'Derrota':'Empate';
  const home=venue==='home',local=home?rm:opp,visitor=home?opp:rm,place=home?'Local':'Visitante';
  const homeName=home?'Real Madrid':r,awayName=home?r:'Real Madrid';
- return `<div class="match-result-group"><div class="match-score ${kind}" aria-label="${esc(homeName)} ${local}, ${esc(awayName)} ${visitor}. ${label}"><strong>${local} – ${visitor}</strong><small>${label}</small></div><span class="venue-label" title="Real Madrid · ${place}">${place}</span></div>`;
+ // Solid, monochromatic functional icons, outside the result badge.
+ const shape=home?'<path d="M12 2.8 2.7 10a1 1 0 0 0 .6 1.8h1.5v7.3a1.4 1.4 0 0 0 1.4 1.4h3.6v-5.7h4.4v5.7h3.6a1.4 1.4 0 0 0 1.4-1.4v-7.3h1.5a1 1 0 0 0 .6-1.8L12 2.8Z"/>':'<path d="M21.8 3.6a1.6 1.6 0 0 0-2.3 0l-4.9 4.9-8.3-3-1.7 1.7 6.4 4.8-4.4 4.4-3.1-.6L2 17.3l4.7 1.7 1.7 4.7 1.5-1.5-.6-3.1 4.4-4.4 4.8 6.4 1.7-1.7-3-8.3 4.9-4.9a1.6 1.6 0 0 0 0-2.6Z"/>';
+ return `<div class="match-result-group"><span class="venue-icon" role="img" aria-label="Real Madrid · ${place}" title="Real Madrid · ${place}"><svg viewBox="0 0 24 24" aria-hidden="true">${shape}</svg></span><div class="match-score ${kind}" aria-label="${esc(homeName)} ${local}, ${esc(awayName)} ${visitor}. ${label}"><strong>${local} – ${visitor}</strong><small>${label}</small></div></div>`;
+}
+function rankingCompetitions(){return competition==='all'?['Liga','UCL']:[competition]}
+function rankingColumnHeads(){
+ return '<div class="rank-breakdown '+(competition==='all'?'':'single')+'">'+rankingCompetitions().map(c=>`<span class="rank-competition-head" title="${c==='Liga'?'LaLiga':'Champions League'}">${emblem(c)}<span>${c==='Liga'?'LaLiga':'UCL'}</span></span>`).join('')+'</div>';
 }
 function rankingBreakdown(p,subset){
- const competitions=competition==='all'?['Liga','UCL']:[competition];
- return '<div class="rank-breakdown '+(competition==='all'?'':'single')+'">'+competitions.map(c=>{
-  const n=subset.filter(m=>m[0]===c&&m[3]===p).length,name=c==='Liga'?'LaLiga':'UCL';
-  return `<span class="rank-comp ${n?'':'zero'}" aria-label="${n} MVPs de ${c==='Liga'?'LaLiga':'Champions League'}">${emblem(c)}<span>${name}</span><b>${n}</b></span>`;
+ return '<div class="rank-breakdown '+(competition==='all'?'':'single')+'">'+rankingCompetitions().map(c=>{
+  const n=subset.filter(m=>m[0]===c&&m[3]===p).length;
+  return `<span class="rank-stat ${n?'':'zero'}" aria-label="${n} MVPs de ${c==='Liga'?'LaLiga':'Champions League'}">${n}</span>`;
  }).join('')+'</div>';
 }
 function renderMVP(){
@@ -102,7 +107,7 @@ function renderMVP(){
  $('#rank-context').textContent=label+' · '+subset.length+(subset.length===1?' partido · ':' partidos · ')+(lead>1?'Liderato compartido':'Líder de MVPs');
  $('#rank-title').textContent=competition==='all'?'Ranking de temporada 2026/27':'Ranking 2026/27 · '+label;
  $('#top-three').innerHTML=list.slice(0,3).map(x=>`<article class="surface mvp-card ${x.v===max?'leader':''}">${photo(x.i,'portrait')}<div class="mvp-rank">${x.v===max?'★ 01 · '+(lead>1?'COLÍDER':'LÍDER'):String(rank(x)).padStart(2,'0')+' · POSICIÓN'}</div><div class="num">${x.v}<small> MVP</small></div><h3>${esc(x.n)}</h3></article>`).join('');
- $('#ranking').innerHTML='<div class="ranking-head" aria-hidden="true"><span>#</span><span>Jugador</span><span>Por competición</span><span>Total</span></div>'+list.map(x=>`<div class="ranking-row"><span class="rank-label ${x.v===max?'gold':''}">${String(rank(x)).padStart(2,'0')}</span><div class="player">${photo(x.i)}<div class="playerinfo"><b>${esc(x.n)}</b><div class="progress"><i style="width:${x.v/max*100}%"></i></div></div></div>${rankingBreakdown(x.i,subset)}<span class="count">${x.v} MVP</span></div>`).join('');
+ $('#ranking').innerHTML='<div class="ranking-head" aria-hidden="true"><span>#</span><span>Jugador</span>'+rankingColumnHeads()+'<span>Total</span></div>'+list.map(x=>`<div class="ranking-row"><span class="rank-label ${x.v===max?'gold':''}">${String(rank(x)).padStart(2,'0')}</span><div class="player">${photo(x.i)}<div class="playerinfo"><b>${esc(x.n)}</b><div class="progress"><i style="width:${x.v/max*100}%"></i></div></div></div>${rankingBreakdown(x.i,subset)}<span class="count" aria-label="${x.v} MVPs en total">${x.v}</span></div>`).join('');
  $('#matches').innerHTML=[...subset].reverse().map(([c,j,r,p,d])=>`<div class="game-row"><div class="identity">${emblem(c)}<span>${c==='Liga'?'LaLiga':'UCL'} · Fecha ${j}<small class="match-date">${d}</small></span></div><div class="match-opponent-and-score"><div class="identity">${emblem(r)}<span>${esc(r)}</span></div>${matchScore(c,j,r)}</div><div class="player"><b>${esc(DATA.players[p])}</b>${photo(p)}</div></div>`).join('');
  $('#match-summary').textContent=competition==='all'?`${subset.length} ${subset.length===1?'partido registrado':'partidos registrados'} · ${subset.filter(m=>m[0]==='Liga').length} de LaLiga · ${subset.filter(m=>m[0]==='UCL').length} de Champions League.`:`${subset.length} ${subset.length===1?'partido registrado':'partidos registrados'} · ${label}.`;
 }
