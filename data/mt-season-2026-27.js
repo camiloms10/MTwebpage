@@ -1,0 +1,370 @@
+// Madrid Total 2026/27. Scores stored as [Madrid, rival]; venues determine display order.
+const DATA = {
+  "venues": {
+    "Liga-2": "home",
+    "Liga-3": "home",
+    "UCL-1": "home",
+    "Liga-5": "home",
+    "Liga-8": "home",
+    "Liga-9": "home",
+    "UCL-3": "home",
+    "Liga-13": "home",
+    "UCL-5": "home",
+    "Liga-16": "home",
+    "Liga-1": "away",
+    "Liga-4": "away",
+    "Liga-6": "away",
+    "UCL-2": "away",
+    "Liga-10": "away",
+    "Liga-11": "away",
+    "UCL-4": "away",
+    "Liga-12": "away",
+    "Liga-23": "away",
+    "Liga-15": "away",
+    "UCL-6": "away"
+  },
+  "scores": {
+    "Liga-1": [
+      2,
+      1
+    ],
+    "Liga-2": [
+      4,
+      1
+    ],
+    "Liga-3": [
+      4,
+      0
+    ],
+    "Liga-4": [
+      0,
+      1
+    ],
+    "UCL-1": [
+      2,
+      1
+    ],
+    "Liga-5": [
+      4,
+      1
+    ],
+    "Liga-6": [
+      3,
+      2
+    ],
+    "Liga-8": [
+      1,
+      0
+    ],
+    "UCL-2": [
+      4,
+      3
+    ],
+    "Liga-9": [
+      4,
+      1
+    ],
+    "UCL-3": [
+      4,
+      1
+    ],
+    "Liga-10": [
+      2,
+      1
+    ],
+    "Liga-11": [
+      3,
+      0
+    ],
+    "UCL-4": [
+      3,
+      2
+    ],
+    "Liga-12": [
+      3,
+      0
+    ],
+    "Liga-13": [
+      2,
+      1
+    ],
+    "UCL-5": [
+      5,
+      1
+    ],
+    "Liga-23": [
+      4,
+      0
+    ],
+    "Liga-15": [
+      1,
+      1
+    ],
+    "UCL-6": [
+      4,
+      2
+    ],
+    "Liga-16": [
+      5,
+      0
+    ]
+  },
+  "players": [
+    "Arda Güler",
+    "Kylian Mbappé",
+    "Jude Bellingham",
+    "Yan Diomande",
+    "Fede Valverde",
+    "Endrick"
+  ],
+  "matches": [
+    [
+      "Liga",
+      1,
+      "Espanyol",
+      2,
+      "22 ago"
+    ],
+    [
+      "Liga",
+      2,
+      "Real Sociedad",
+      1,
+      "26 ago"
+    ],
+    [
+      "Liga",
+      3,
+      "Málaga",
+      2,
+      "30 ago"
+    ],
+    [
+      "Liga",
+      4,
+      "Betis",
+      0,
+      "4 sep"
+    ],
+    [
+      "UCL",
+      1,
+      "Inter",
+      4,
+      "8 sep"
+    ],
+    [
+      "Liga",
+      5,
+      "Rayo",
+      2,
+      "12 sep"
+    ],
+    [
+      "Liga",
+      6,
+      "Elche",
+      0,
+      "15 sep"
+    ],
+    [
+      "Liga",
+      8,
+      "Villarreal",
+      3,
+      "10 oct"
+    ],
+    [
+      "UCL",
+      2,
+      "Roma",
+      5,
+      "14 oct"
+    ],
+    [
+      "Liga",
+      9,
+      "Sevilla",
+      1,
+      "18 oct"
+    ],
+    [
+      "UCL",
+      3,
+      "Leipzig",
+      1,
+      "21 oct"
+    ],
+    [
+      "Liga",
+      10,
+      "Barcelona",
+      1,
+      "25 oct"
+    ],
+    [
+      "Liga",
+      11,
+      "Racing",
+      3,
+      "1 nov"
+    ],
+    [
+      "UCL",
+      4,
+      "AEK",
+      2,
+      "4 nov"
+    ],
+    [
+      "Liga",
+      12,
+      "Valencia",
+      0,
+      "7 nov"
+    ],
+    [
+      "Liga",
+      13,
+      "Celta",
+      2,
+      "21 nov"
+    ],
+    [
+      "UCL",
+      5,
+      "PSV",
+      1,
+      "24 nov"
+    ],
+    [
+      "Liga",
+      23,
+      "Real Sociedad",
+      0,
+      "2 dic"
+    ],
+    [
+      "Liga",
+      15,
+      "Athletic Club",
+      0,
+      "6 dic"
+    ],
+    [
+      "UCL",
+      6,
+      "Arsenal",
+      1,
+      "9 dic"
+    ],
+    [
+      "Liga",
+      16,
+      "Osasuna",
+      0,
+      "13 dic"
+    ]
+  ],
+  "fronts": {
+    "15": "assets/mt-redesign/img/face-8bab96055a5dc8.webp",
+    "10": "assets/mt-redesign/img/face-bf258d00e945c7.webp",
+    "5": "assets/mt-redesign/img/face-e89431911ae414.webp",
+    "25": "assets/mt-redesign/img/face-b68b57e47a6719.webp",
+    "8": "assets/mt-redesign/img/face-459cf2dcedfd01.webp",
+    "9": "assets/mt-redesign/img/face-7514bbd60593b0.webp"
+  },
+  "portraits": {
+    "15": "assets/mt-redesign/img/player-80ec82fad6ec50.webp",
+    "10": "assets/mt-redesign/img/player-d4d8e399b66f62.webp",
+    "5": "assets/mt-redesign/img/player-1ba0cb2ea1b376.webp",
+    "25": "assets/mt-redesign/img/player-045eb26fb54f27.webp",
+    "8": "assets/mt-redesign/img/player-73d557601d5462.webp",
+    "9": "assets/mt-redesign/img/player-20466b18ba21b4.webp"
+  },
+  "logos": {
+    "Espanyol": "assets/mt-redesign/img/logo-7a303289b8f3f4.webp",
+    "Real Sociedad": "assets/mt-redesign/img/logo-1e5599eebb9568.webp",
+    "Málaga": "assets/mt-redesign/img/logo-35cb1f588909d9.webp",
+    "Betis": "assets/mt-redesign/img/logo-acf2762fe73c1f.webp",
+    "Inter": "assets/mt-redesign/img/logo-9449fa053d2c37.webp",
+    "Rayo": "assets/mt-redesign/img/logo-fa7dffeebd0a9d.webp",
+    "Elche": "assets/mt-redesign/img/logo-51f1a378b210a8.webp",
+    "Villarreal": "assets/mt-redesign/img/logo-f8d83ea3a89e3a.webp",
+    "Roma": "assets/mt-redesign/img/logo-5046954df7c35c.webp",
+    "Sevilla": "assets/mt-redesign/img/logo-2a1c68cf99989a.webp",
+    "Leipzig": "assets/mt-redesign/img/logo-290c20895b7195.webp",
+    "Barcelona": "assets/mt-redesign/img/logo-2db8e4cbe1240a.webp",
+    "Racing": "assets/mt-redesign/img/logo-6bb89955aa3cc3.webp",
+    "AEK": "assets/mt-redesign/img/logo-2e7e70170536ed.webp",
+    "Valencia": "assets/mt-redesign/img/logo-c066a311a10299.webp",
+    "Celta": "assets/mt-redesign/img/logo-9364141ccb03c3.webp",
+    "PSV": "assets/mt-redesign/img/logo-02e6eb7626d14d.webp",
+    "Athletic Club": "assets/mt-redesign/img/logo-796526f1ddb7c6.webp",
+    "Arsenal": "assets/mt-redesign/img/logo-547a586e283707.webp",
+    "Osasuna": "assets/mt-redesign/img/logo-eef4055d1e99f3.webp",
+    "Liga": "assets/mt-redesign/img/logo-79084ad695f693.webp",
+    "UCL": "assets/mt-redesign/img/logo-a5a706fb444112.webp"
+  },
+  "ids": [
+    15,
+    10,
+    5,
+    25,
+    8,
+    9
+  ],
+  "assets": {
+    "brand": "assets/mt-redesign/img/brand-c21c368cb57cb4.webp",
+    "hero": "assets/mt-redesign/img/hero-07b47805cd43eb.webp",
+    "handshake": "assets/mt-redesign/img/handshake-eb2795c68d0003.webp",
+    "mourinho": "assets/mt-redesign/img/mourinho-085eaba93b6aa0.webp"
+  },
+  "proofFaces": {
+    "kroos": "assets/mt-redesign/img/impact-9ed1370db6f56f.webp",
+    "ramos": "assets/mt-redesign/img/impact-58e1a052e6b883.webp",
+    "mora": "assets/mt-redesign/img/impact-105b9c6bdf2084.webp",
+    "luka": "assets/mt-redesign/img/impact-be4caa0036ddd3.webp",
+    "jude": "assets/mt-redesign/img/face-e89431911ae414.webp",
+    "rodrygo": "assets/mt-redesign/img/impact-79738ca6fa489c.webp",
+    "vini": "assets/mt-redesign/img/impact-21082d8f16d4e8.webp"
+  },
+  "mvpMT": [
+    [
+      "Liga",
+      16,
+      "Osasuna",
+      0,
+      "13 dic"
+    ]
+  ],
+  "mvpComunidad": [],
+  "coach": {
+    "name": "José Mourinho",
+    "period": "Agosto de 2026 – actualidad",
+    "games": 24,
+    "wins": 20,
+    "draws": 1,
+    "losses": 3,
+    "gf": 68,
+    "ga": 24,
+    "clean": 6,
+    "highlights": [
+      [
+        "Barcelona",
+        "Victoria en El Clásico",
+        "Camp Nou"
+      ],
+      [
+        "Arsenal",
+        "Victoria ante Arsenal",
+        "Emirates Stadium"
+      ],
+      [
+        "UCL",
+        "Paso perfecto",
+        "Champions League"
+      ]
+    ]
+  }
+};

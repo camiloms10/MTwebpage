@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-08-29T00:00:00.000Z",
+  "updatedAt": "2026-12-18T21:00:00-06:00",
   "platforms": {
     "x": {
       "label": "X (Twitter)",
-      "followers": 146100,
+      "followers": 153000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "skipped"
+      "status": "manual"
     },
     "facebook": {
       "label": "Facebook",
-      "followers": 121100,
+      "followers": 143000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "skipped"
+      "status": "manual"
     },
     "instagram": {
       "label": "Instagram",
-      "followers": 36100,
+      "followers": 128000,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "skipped"
+      "status": "manual"
     },
     "tiktok": {
       "label": "TikTok",
-      "followers": 53700,
+      "followers": 70500,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "skipped"
+      "status": "manual"
     },
     "youtube": {
       "label": "YouTube",
-      "followers": 20000,
+      "followers": 33600,
       "source": "manual",
       "lastCheckedAt": null,
-      "status": "skipped"
+      "status": "manual"
     }
   }
 }
