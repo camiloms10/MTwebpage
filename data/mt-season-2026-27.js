@@ -267,20 +267,20 @@ const DATA = {
     ]
   ],
   "fronts": {
-    "15": "assets/mt-redesign/img/face-8bab96055a5dc8.webp",
-    "10": "assets/mt-redesign/img/face-bf258d00e945c7.webp",
     "5": "assets/mt-redesign/img/face-e89431911ae414.webp",
-    "25": "assets/mt-redesign/img/face-b68b57e47a6719.webp",
     "8": "assets/mt-redesign/img/face-459cf2dcedfd01.webp",
-    "9": "assets/mt-redesign/img/face-7514bbd60593b0.webp"
+    "9": "assets/mt-redesign/img/face-7514bbd60593b0.webp",
+    "10": "assets/mt-redesign/img/face-bf258d00e945c7.webp",
+    "15": "assets/mt-redesign/img/face-8bab96055a5dc8.webp",
+    "25": "assets/mt-redesign/img/face-b68b57e47a6719.webp"
   },
   "portraits": {
-    "15": "assets/mt-redesign/img/player-80ec82fad6ec50.webp",
-    "10": "assets/mt-redesign/img/player-d4d8e399b66f62.webp",
     "5": "assets/mt-redesign/img/player-1ba0cb2ea1b376.webp",
-    "25": "assets/mt-redesign/img/player-045eb26fb54f27.webp",
     "8": "assets/mt-redesign/img/player-73d557601d5462.webp",
-    "9": "assets/mt-redesign/img/player-20466b18ba21b4.webp"
+    "9": "assets/mt-redesign/img/player-20466b18ba21b4.webp",
+    "10": "assets/mt-redesign/img/player-d4d8e399b66f62.webp",
+    "15": "assets/mt-redesign/img/player-80ec82fad6ec50.webp",
+    "25": "assets/mt-redesign/img/player-045eb26fb54f27.webp"
   },
   "logos": {
     "Espanyol": "assets/mt-redesign/img/logo-7a303289b8f3f4.webp",
@@ -353,8 +353,8 @@ const DATA = {
     "wins": 20,
     "draws": 1,
     "losses": 3,
-    "gf": 68,
-    "ga": 24,
+    "gf": 69,
+    "ga": 25,
     "clean": 6,
     "highlights": [
       [
