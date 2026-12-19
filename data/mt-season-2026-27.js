@@ -318,10 +318,13 @@ const DATA = {
     "brand": "assets/mt-redesign/img/brand-c21c368cb57cb4.webp",
     "hero": "assets/mt-redesign/img/hero-07b47805cd43eb.webp",
     "handshake": "assets/mt-redesign/img/handshake-eb2795c68d0003.webp",
-    "mourinho": "assets/mt-redesign/img/mourinho-085eaba93b6aa0.webp"
+    "mourinho": "assets/mt-redesign/img/mourinho-085eaba93b6aa0.webp",
+    "rmCrest": "assets/mt-redesign/img/rmCrest-6f5010b442e911.webp",
+    "aboutSecond": "assets/mt-redesign/img/aboutSecond-a03a8c6c7c620e.webp",
+    "aboutCristiano": "assets/mt-redesign/img/hero-07b47805cd43eb.webp"
   },
   "proofFaces": {
-    "kroos": "assets/mt-redesign/img/impact-9ed1370db6f56f.webp",
+    "kroos": "assets/mt-redesign/img/kroos-6959c8dbf8c5d6.webp",
     "ramos": "assets/mt-redesign/img/impact-58e1a052e6b883.webp",
     "mora": "assets/mt-redesign/img/impact-105b9c6bdf2084.webp",
     "luka": "assets/mt-redesign/img/impact-be4caa0036ddd3.webp",

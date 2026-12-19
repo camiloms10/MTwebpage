@@ -353,3 +353,27 @@
  .proof-grid,.about-grid,.coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
  .top-three{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* About redesign: same visual language as the approved MT site. */
+.about-art.about-pair{padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:13px;background:radial-gradient(ellipse at 35% 20%,#2b2b31,#101012 70%);min-height:350px}
+.about-pair .about-image-tile{aspect-ratio:1;overflow:hidden;border-radius:22px;background:#1c1c20;border:1px solid #ffffff19;box-shadow:0 18px 42px #0005;display:grid;place-items:center}
+.about-pair .about-image-tile:first-child{transform:translateY(14px)}
+.about-pair .about-image-tile:last-child{transform:translateY(-14px)}
+.about-pair .about-image-tile img{width:100%;height:100%;object-fit:contain;border-radius:0;aspect-ratio:auto}
+.about-pair .about-image-pending{font-size:12px;color:#b6b6bd;text-align:center;padding:15px}
+.about-card .about-card-visual{height:120px;width:100%;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:var(--control,var(--bg));margin-bottom:5px}
+.about-card-visual img{width:100%;height:100%;object-fit:contain;max-height:120px}
+.about-card-visual.about-crest img{width:85px;height:98px;object-fit:contain}
+.about-card-visual.about-cr-photo{background:#151518}
+.about-card-visual.about-cr-photo img{width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.about-card.about-community-card .about-card-visual{display:flex;justify-content:center;align-items:center;gap:6px;background:transparent}
+.about-community .about-social-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:21px}
+.about-social-links a{display:flex;align-items:center;justify-content:center;transition:transform .2s;min-width:44px;min-height:44px;border-radius:13px}
+.about-social-links a:hover{transform:translateY(-3px)}
+@media(max-width:700px){.about-art.about-pair{min-height:0;padding:25px;gap:10px}.about-pair .about-image-tile{border-radius:18px}.about-pair .about-image-tile:first-child{transform:translateY(6px)}.about-pair .about-image-tile:last-child{transform:translateY(-6px)}.about-card .about-card-visual{height:110px}.about-card-visual img{max-height:110px}}
+
+
+.about-art.about-pair{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:15px;padding:24px}
+.about-pair .about-image-tile:last-child{aspect-ratio:3/4}
+.about-pair .about-image-tile:last-child img{object-fit:contain;background:#101012}
+@media(max-width:700px){.about-art.about-pair{gap:12px;padding:20px}}
