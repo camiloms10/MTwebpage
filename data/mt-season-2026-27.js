@@ -317,11 +317,14 @@ const DATA = {
   "assets": {
     "brand": "assets/mt-redesign/img/brand-c21c368cb57cb4.webp",
     "hero": "assets/mt-redesign/img/hero-07b47805cd43eb.webp",
-    "handshake": "assets/mt-redesign/img/handshake-eb2795c68d0003.webp",
-    "mourinho": "assets/mt-redesign/img/mourinho-085eaba93b6aa0.webp",
+    "handshake": "assets/mt-redesign/img/handshake-f93077a1bdfcbf.webp",
+    "mourinho": "assets/mt-redesign/img/mourinho-7519bff75bede5.webp",
     "rmCrest": "assets/mt-redesign/img/rmCrest-6f5010b442e911.webp",
     "aboutSecond": "assets/mt-redesign/img/aboutSecond-a03a8c6c7c620e.webp",
-    "aboutCristiano": "assets/mt-redesign/img/hero-07b47805cd43eb.webp"
+    "aboutCristiano": "assets/mt-redesign/img/aboutCristiano-126639e1a2131e.webp",
+    "aboutFans": "assets/mt-redesign/img/aboutFans-03fc475d403520.webp",
+    "liveCover": "assets/mt-redesign/img/liveCover-5164381b5d2e85.webp",
+    "coachBrandOriginal": "assets/mt-redesign/img/coachBrandOriginal-d0061f0d9c4c72.webp"
   },
   "proofFaces": {
     "kroos": "assets/mt-redesign/img/kroos-6959c8dbf8c5d6.webp",
@@ -330,7 +333,8 @@ const DATA = {
     "luka": "assets/mt-redesign/img/impact-be4caa0036ddd3.webp",
     "jude": "assets/mt-redesign/img/face-e89431911ae414.webp",
     "rodrygo": "assets/mt-redesign/img/impact-79738ca6fa489c.webp",
-    "vini": "assets/mt-redesign/img/impact-21082d8f16d4e8.webp"
+    "vini": "assets/mt-redesign/img/impact-21082d8f16d4e8.webp",
+    "brahim": "assets/mt-redesign/img/brahim-876c598e022d1c.webp"
   },
   "mvpMT": [
     [
@@ -369,5 +373,6 @@ const DATA = {
         "Champions League"
       ]
     ]
-  }
+  },
+  "experiences": []
 };
