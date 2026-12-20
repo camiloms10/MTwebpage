@@ -24,12 +24,32 @@ const proof=[
  ['Gilberto Mora','Like','instagram','https://www.instagram.com/reel/DD3Afj4ABEb/'],
  ['Luka Dončić','Retuit','x','https://x.com/madrid_total2/status/1885935198908383549'],
  ['Rodry, Jude y Vini','Interacción','x','https://x.com/madrid_total2/status/1794757800381563138'],
- ['Brahim Díaz','Follow','x','https://x.com/madrid_total2/status/1923457713184366786?a=X4Pt7yf26R1whiYWpro&s=46']
+ ['Brahim Díaz','Follow','x','https://x.com/madrid_total2/status/1923457713184366786?a=X4Pt7yf26R1whiYWpro&s=46'],
+ ["Fátima Bosch","2 Likes","x",[["Like 1","https://x.com/madrid_total2/status/2127576076729647494?a=tLUblRgUT5OqDgY1SH8&s=46"],["Like 2","https://x.com/madrid_total2/status/2125787070048137404?a=fyx1yzNUC3keGjBq9pQ&s=46"]]],
+ ["Joselu Mato","Respuesta y like","x",[["Respuesta","https://x.com/joselumato9/status/2047207084668698804?a=crixu1MSNUmqsifVFcY&s=46"],["Like","https://x.com/madrid_total2/status/2045747597407580333?a=0Mj2R1ZwyaFk4QvbR2g&s=46"]]],
+ ["Jude Bellingham","Respuesta","x","https://x.com/madrid_total2/status/1951444740181991543?a=bpZKjq6NNaP4zo_uKek&s=46"],
+ ["Thibaut Courtois","Like","x","https://x.com/madrid_total2/status/1822403199992574431?a=d31vnDvsC3IJb9yeyUM&s=46"],
+ ["Marcelo","Like","x","https://x.com/madrid_total2/status/1796281055931998350?a=LntSAfTlC8IZbk39H9Y&s=46"],
+ ["DjMaRiiO","Follow","x","https://x.com/madrid_total2/status/1790774464545771790?a=abAUedvLq-dXo_CBBcg&s=46"]
 ];
 const proofPeople=[
- [['kroos','Toni Kroos']],[['jude','Jude Bellingham']],[['ramos','Sergio Ramos']],[['rodrygo','Rodrygo']],[['mora','Gilberto Mora']],[['luka','Luka Dončić']],[['rodrygo','Rodrygo'],['jude','Jude Bellingham'],['vini','Vinicius Jr.']],[['brahim','Brahim Díaz']]
+ [['kroos','Toni Kroos']],[['jude','Jude Bellingham']],[['ramos','Sergio Ramos']],[['rodrygo','Rodrygo']],[['mora','Gilberto Mora']],[['luka','Luka Dončić']],[['rodrygo','Rodrygo'],['jude','Jude Bellingham'],['vini','Vinicius Jr.']],[['brahim','Brahim Díaz']],
+ [["fatima","Fátima Bosch"]],
+ [["joselu","Joselu Mato"]],
+ [["jude","Jude Bellingham"]],
+ [["courtois","Thibaut Courtois"]],
+ [["marcelo","Marcelo"]],
+ [["djmariio","DjMaRiiO"]]
 ];
-$('#proof-grid').innerHTML=proof.map(([name,type,k,url],i)=>`<article class="surface proof"><button class="proof-trigger" type="button" aria-expanded="false" aria-controls="proof-panel-${i}"><div class="proof-top">${mark(k,true)}${k==='x'?'X (Twitter)':'Instagram'}</div><div class="proof-main"><div class="proof-faces ${proofPeople[i].length>1?'group':''}">${proofPeople[i].map(([key,label])=>`<img src="${DATA.proofFaces[key]}" alt="${label}">`).join('')}</div><div class="proof-person"><b>${name}</b><span>${type}</span></div></div><div class="proof-type"><span class="proof-toggle-label">Ver publicación</span><span class="proof-chevron" aria-hidden="true"></span></div></button><div class="proof-panel" id="proof-panel-${i}" hidden><div class="proof-scroll" tabindex="0" aria-label="Publicación de ${name}"><div class="proof-embed"></div></div><a class="proof-link" href="${url}" target="_blank" rel="noopener noreferrer">Abrir en ${k==='x'?'X':'Instagram'} ↗</a></div></article>`).join('');
+const impactPortraits={...DATA.proofFaces,...{"fatima":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/F%C3%A1tima_Bosch_coronation_on_GrandTV%2C_headshot.jpg/250px-F%C3%A1tima_Bosch_coronation_on_GrandTV%2C_headshot.jpg","joselu":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Joselu%2C_16_September_2024.jpg/250px-Joselu%2C_16_September_2024.jpg","courtois":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Thibaut_Courtois_WC2022.jpg/250px-Thibaut_Courtois_WC2022.jpg","marcelo":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Marcelo_Vieira_in_2022.jpg/250px-Marcelo_Vieira_in_2022.jpg"}};
+const proofPosts=p=>Array.isArray(p[3])?p[3]:[[p[1],p[3]]];
+const proofInitials=label=>label.trim().split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase();
+const proofAvatar=([key,label])=>`<span class="proof-avatar"><span class="proof-initials" aria-hidden="true">${key==='djmariio'?'DJ':esc(proofInitials(label))}</span>${impactPortraits[key]?`<img src="${esc(impactPortraits[key])}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`;
+$('#proof-grid').innerHTML=proof.map((p,i)=>{
+ const [name,type,k]=p,posts=proofPosts(p),multi=posts.length>1,platform=k==='x'?'X':'Instagram';
+ return `<article class="surface proof"><button class="proof-trigger" type="button" aria-expanded="false" aria-controls="proof-panel-${i}"><div class="proof-top">${mark(k,true)}${k==='x'?'X (Twitter)':'Instagram'}</div><div class="proof-main"><div class="proof-faces ${proofPeople[i].length>1?'group':''}">${proofPeople[i].map(proofAvatar).join('')}</div><div class="proof-person"><b>${esc(name)}</b><span>${esc(type)}</span></div></div><div class="proof-type"><span class="proof-toggle-label">Ver ${multi?'publicaciones':'publicación'}</span><span class="proof-chevron" aria-hidden="true"></span></div></button><div class="proof-panel" id="proof-panel-${i}" hidden><div class="proof-scroll" tabindex="0" aria-label="Publicaciones de ${esc(name)}">${posts.map(([label,url])=>`<div class="proof-post">${multi?`<div class="proof-post-label">${esc(label)}</div>`:''}<div class="proof-embed"></div></div>`).join('')}</div><div class="proof-links">${posts.map(([label,url])=>`<a class="proof-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${multi?esc(label)+' en '+platform:'Abrir en '+platform} ↗</a>`).join('')}</div></div></article>`;
+}).join('');
+$$('.proof-avatar img').forEach(img=>{const fallback=()=>img.hidden=true;img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()});
 const scripts={};
 function widgetScript(name,url){
  if(scripts[name])return scripts[name];
@@ -39,7 +59,10 @@ function widgetScript(name,url){
  return scripts[name];
 }
 async function showProof(card,i){
- const [name,type,k,url]=proof[i],box=card.querySelector('.proof-embed');
+ const p=proof[i],k=p[2],posts=proofPosts(p),boxes=[...card.querySelectorAll('.proof-embed')];
+ await Promise.all(posts.map(([,url],n)=>showProofPost(k,url,boxes[n])));
+}
+async function showProofPost(k,url,box){
  if(box.dataset.loaded)return;box.dataset.loaded='true';
  // Network-dependent authentic embed; keep the original post link visible regardless of provider availability.
  box.innerHTML='<p class="proof-loading">Cargando publicación…</p>';
@@ -64,7 +87,7 @@ async function showProof(card,i){
 }
 $$('.proof-trigger').forEach((button,i)=>button.addEventListener('click',()=>{
  const card=button.closest('.proof'),panel=card.querySelector('.proof-panel'),open=button.getAttribute('aria-expanded')!=='true';
- panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.querySelector('.proof-toggle-label').textContent=open?'Ocultar publicación':'Ver publicación';card.classList.toggle('expanded',open);if(open)showProof(card,i);
+ panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.querySelector('.proof-toggle-label').textContent=(open?'Ocultar ':'Ver ')+(proofPosts(proof[i]).length>1?'publicaciones':'publicación');card.classList.toggle('expanded',open);if(open)showProof(card,i);
 }));
 
 let competition='all',mvpTab='oficial';
