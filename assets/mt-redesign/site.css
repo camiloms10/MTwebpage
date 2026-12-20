@@ -432,3 +432,15 @@
 .mt-photo-origin{position:absolute;right:9px;bottom:9px;z-index:2;padding:4px 7px;border-radius:7px;background:rgba(12,12,16,.58);color:#fff;font-size:10px;font-weight:600;letter-spacing:.015em;line-height:1.25;white-space:nowrap;}
 .pageintro::after{content:"madridtotal.mx";display:block;font-size:11px;font-weight:600;letter-spacing:.015em;color:var(--muted,#76767d);margin-top:14px;}
 @media(max-width:600px){.mt-origin,.mt-origin-table{font-size:10px!important}.mvp-card .mt-origin{margin-top:5px}.mt-photo-origin{right:5px;bottom:5px;font-size:9px;padding:3px 5px}}
+
+/* V19 — mobile hero: reserve real layout space for the follower link. */
+@media(max-width:760px){
+ #inicio.hero{height:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding-bottom:18px}
+ #inicio .hero-content{width:100%;min-width:0;flex:none}
+ #inicio .hero-bottom{position:relative;inset:auto;flex:none;align-self:flex-start;width:max-content;max-width:100%;margin:0;padding:11px 14px;border-radius:16px}
+ #inicio .hero-bottom-copy{min-width:0}
+ #inicio .hero-bottom-copy small{white-space:normal}
+}
+@media(max-width:599px){
+ #inicio.hero{padding:25px 20px 15px;min-height:470px}
+}
