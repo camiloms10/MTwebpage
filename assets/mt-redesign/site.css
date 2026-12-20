@@ -444,3 +444,7 @@
 @media(max-width:599px){
  #inicio.hero{padding:25px 20px 15px;min-height:470px}
 }
+
+/* V20 — align the MVP counter independent of one- or two-line player names. */
+#home-top .mini-player > span{display:block;line-height:1.45;min-block-size:2.9em;flex-shrink:0}
+#home-top .mini-player > b{flex-shrink:0}
