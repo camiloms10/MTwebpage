@@ -415,3 +415,20 @@
 
 .hero-bottom{display:flex;align-items:center;gap:12px}.hero-bottom .hero-bottom-logo{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;border-radius:11px;box-shadow:0 0 0 1px #ffffff25}.hero-bottom-copy{min-width:0}.hero-bottom-copy small{display:block;white-space:nowrap;margin-top:3px}@media(max-width:760px){.hero-bottom{gap:9px}.hero-bottom .hero-bottom-logo{width:35px;height:35px;flex-basis:35px;border-radius:9px}.hero-bottom-copy small{margin-top:2px}}
 .mt-gallery-empty{grid-column:1/-1;padding:26px}.mt-gallery-empty h4{font-size:19px;margin-bottom:6px}
+
+/* V17 — firma editorial integrada */
+.mt-origin,.mt-origin-table{font-size:11px!important;font-weight:600!important;letter-spacing:.015em;line-height:1.3;color:var(--muted,#76767d);display:block;white-space:nowrap;opacity:.86;}
+.mvp-card .mt-origin{margin-top:8px;align-self:flex-start;}
+.ranking-row .mt-origin,.game-row .mt-origin{display:none;}
+.ranking-row:nth-of-type(3n+2) .mt-origin,.game-row:nth-of-type(3n+1) .mt-origin{display:block;margin-top:5px;}
+.mt-origin-table{text-align:right;padding:11px 0 9px;}
+.ranking-row:has(+.mt-origin-table),.game-row:has(+.mt-origin-table){border-bottom:0;}
+.coach-hero-copy>.mt-origin{margin-top:14px;color:#e1e1e8;}
+.coach-results>.mt-origin{text-align:right;margin-top:17px;}
+.mt-metric-value{display:flex;flex-direction:column;gap:8px;}
+.coach-highlight .mt-origin{margin-top:auto;}
+.hero-bottom-copy .mt-origin{color:inherit;opacity:.75;font-size:10px!important;margin-top:5px;}
+.about-image-tile,.mt-gallery-cover{position:relative;}
+.mt-photo-origin{position:absolute;right:9px;bottom:9px;z-index:2;padding:4px 7px;border-radius:7px;background:rgba(12,12,16,.58);color:#fff;font-size:10px;font-weight:600;letter-spacing:.015em;line-height:1.25;white-space:nowrap;}
+.pageintro::after{content:"madridtotal.mx";display:block;font-size:11px;font-weight:600;letter-spacing:.015em;color:var(--muted,#76767d);margin-top:14px;}
+@media(max-width:600px){.mt-origin,.mt-origin-table{font-size:10px!important}.mvp-card .mt-origin{margin-top:5px}.mt-photo-origin{right:5px;bottom:5px;font-size:9px;padding:3px 5px}}
