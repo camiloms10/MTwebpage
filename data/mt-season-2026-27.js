@@ -361,13 +361,13 @@ const DATA = {
   "coach": {
     "name": "José Mourinho",
     "period": "Agosto de 2026 – actualidad",
-    "games": 24,
-    "wins": 20,
+    "games": 25,
+    "wins": 21,
     "draws": 1,
     "losses": 3,
-    "gf": 69,
+    "gf": 72,
     "ga": 25,
-    "clean": 6,
+    "clean": 7,
     "highlights": [
       [
         "Barcelona",
