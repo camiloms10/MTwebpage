@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const photo=(p,kind='face')=>`<img class="${kind}" src="${(kind==='face'?DATA.fronts:DATA.portraits)[DATA.ids[p]]}" alt="">`;
-const emblem=k=>`<img src="${DATA.logos[k]}" alt="">`;
+const emblem=k=>DATA.logos[k]?`<img src="${DATA.logos[k]}" alt="">`: '';
 $$('[data-img]').forEach(e=>e.src=DATA.assets[e.dataset.img]);$$('[data-logo]').forEach(e=>e.src=DATA.logos[e.dataset.logo]);
 const social=[
  ['X','x','𝕏','153k','https://x.com/madrid_total2?s=21'],

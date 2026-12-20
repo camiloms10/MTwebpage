@@ -21,7 +21,8 @@ const DATA = {
     "Liga-12": "away",
     "Liga-23": "away",
     "Liga-15": "away",
-    "UCL-6": "away"
+    "UCL-6": "away",
+    "Liga-17": "away"
   },
   "scores": {
     "Liga-1": [
@@ -106,6 +107,10 @@ const DATA = {
     ],
     "Liga-16": [
       5,
+      0
+    ],
+    "Liga-17": [
+      3,
       0
     ]
   },
@@ -264,6 +269,13 @@ const DATA = {
       "Osasuna",
       0,
       "13 dic"
+    ],
+    [
+      "Liga",
+      17,
+      "RC Deportivo",
+      1,
+      "20 dic"
     ]
   ],
   "fronts": {
