@@ -41,7 +41,7 @@ const proofPeople=[
  [["marcelo","Marcelo"]],
  [["djmariio","DjMaRiiO"]]
 ];
-const impactPortraits={...DATA.proofFaces,...{"fatima":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/F%C3%A1tima_Bosch_coronation_on_GrandTV%2C_headshot.jpg/250px-F%C3%A1tima_Bosch_coronation_on_GrandTV%2C_headshot.jpg","joselu":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Joselu%2C_16_September_2024.jpg/250px-Joselu%2C_16_September_2024.jpg","courtois":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Thibaut_Courtois_WC2022.jpg/250px-Thibaut_Courtois_WC2022.jpg","marcelo":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Marcelo_Vieira_in_2022.jpg/250px-Marcelo_Vieira_in_2022.jpg"}};
+const impactPortraits=DATA.proofFaces;
 const proofPosts=p=>Array.isArray(p[3])?p[3]:[[p[1],p[3]]];
 const proofInitials=label=>label.trim().split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase();
 const proofAvatar=([key,label])=>`<span class="proof-avatar"><span class="proof-initials" aria-hidden="true">${key==='djmariio'?'DJ':esc(proofInitials(label))}</span>${impactPortraits[key]?`<img src="${esc(impactPortraits[key])}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`;
@@ -90,7 +90,7 @@ $$('.proof-trigger').forEach((button,i)=>button.addEventListener('click',()=>{
  panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.querySelector('.proof-toggle-label').textContent=(open?'Ocultar ':'Ver ')+(proofPosts(proof[i]).length>1?'publicaciones':'publicación');card.classList.toggle('expanded',open);if(open)showProof(card,i);
 }));
 
-let competition='all',mvpTab='oficial';
+let competition='all',mvpTab='oficial',historyPlayer='all';
 const mvpRows=tab=>tab==='oficial'?DATA.matches:tab==='mt'?DATA.mvpMT:DATA.mvpComunidad;
 function standings(comp,rows=DATA.matches){const subset=rows.filter(m=>comp==='all'||m[0]===comp);return DATA.players.map((n,i)=>({n,i,v:subset.filter(m=>m[3]===i).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v||a.i-b.i)}
 const all=standings('all');
@@ -127,7 +127,7 @@ function renderMVP(){
  $('#mvp-content').hidden=false;$('#mvp-empty').hidden=!empty;
  $('#mvp-empty h2').textContent=mvpTab==='comunidad'?'Próximamente':'Sin MVPs registrados';
  $('#empty-message').textContent=mvpTab==='comunidad'?'Aquí aparecerán los MVPs elegidos por la comunidad.':'No hay MVPs de '+(mvpTab==='mt'?'Madrid Total':'esta temporada')+' registrados en esta competición.';
- ['#top-three','#rank-title','#ranking','#match-title','#matches','#match-summary'].forEach(sel=>$(sel).hidden=empty);
+ ['#top-three','#rank-title','#ranking','#history-controls','#match-title','#matches','#match-summary'].forEach(sel=>$(sel).hidden=empty);
  $('#top-three').classList.toggle('single-mvp',list.length===1);
  if(empty){$('#rank-context').textContent=label+' · 0 MVPs registrados';return;}
  let rank=x=>list.findIndex(p=>p.v===x.v)+1;
@@ -135,12 +135,17 @@ function renderMVP(){
  $('#rank-title').textContent=competition==='all'?'Ranking de temporada 2026/27':'Ranking 2026/27 · '+label;
  $('#top-three').innerHTML=list.slice(0,3).map(x=>`<article class="surface mvp-card ${x.v===max?'leader':''}">${photo(x.i,'portrait')}<div class="mvp-rank">${x.v===max?'★ 01 · '+(lead>1?'COLÍDER':'LÍDER'):String(rank(x)).padStart(2,'0')+' · POSICIÓN'}</div><div class="num">${x.v}<small> MVP</small></div><h3>${esc(x.n)}</h3><small class="mt-origin">madridtotal.mx</small></article>`).join('');
  $('#ranking').innerHTML='<div class="ranking-head" aria-hidden="true"><span>#</span><span>Jugador</span>'+rankingColumnHeads()+'<span>Total</span></div>'+list.map(x=>`<div class="ranking-row"><span class="rank-label ${x.v===max?'gold':''}">${String(rank(x)).padStart(2,'0')}</span><div class="player">${photo(x.i)}<div class="playerinfo"><b>${esc(x.n)}</b><div class="progress"><i style="width:${x.v/max*100}%"></i></div><small class="mt-origin">madridtotal.mx</small></div></div>${rankingBreakdown(x.i,subset)}<span class="count" aria-label="${x.v} MVPs en total">${x.v}</span></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
- $('#matches').innerHTML=[...subset].reverse().map(([c,j,r,p,d,poll])=>`<div class="game-row"><div class="identity">${emblem(c)}<span>${c==='Liga'?'LaLiga':'UCL'} · Fecha ${j}<small class="match-date">${d}</small>${mvpTab==='comunidad'&&poll?`<small class="match-date"><a href="${esc(poll.url)}" target="_blank" rel="noopener noreferrer">Encuesta en X ↗</a> · ${esc(poll.percent)} % de ${esc(poll.votes)} votos</small>`:''}<small class="mt-origin">madridtotal.mx</small></span></div><div class="match-opponent-and-score"><div class="identity">${emblem(r)}<span>${esc(r)}</span></div>${matchScore(c,j,r)}</div><div class="player"><button type="button" class="mt-mvp-open" data-mvp-card="${esc(mvpTab+'-'+c.toLowerCase()+'-'+j)}" aria-label="Ver tarjeta MVP de ${esc(DATA.players[p])}" title="Ver tarjeta MVP"><b>${esc(DATA.players[p])}</b><span aria-hidden="true">↗</span></button>${photo(p)}</div></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
- $('#match-summary').textContent=competition==='all'?`${subset.length} ${subset.length===1?'partido registrado':'partidos registrados'} · ${subset.filter(m=>m[0]==='Liga').length} de LaLiga · ${subset.filter(m=>m[0]==='UCL').length} de Champions League.`:`${subset.length} ${subset.length===1?'partido registrado':'partidos registrados'} · ${label}.`;
+ const select=$('#mvp-player-filter');
+ if(historyPlayer!=='all'&&!subset.some(m=>String(m[3])===historyPlayer))historyPlayer='all';
+ select.innerHTML='<option value="all">Todos los jugadores</option>'+list.map(x=>'<option value="'+x.i+'">'+esc(x.n)+'</option>').join('');select.value=historyPlayer;
+ const matchSubset=historyPlayer==='all'?subset:subset.filter(m=>String(m[3])===historyPlayer);
+ $('#matches').innerHTML=[...matchSubset].reverse().map(([c,j,r,p,d,poll])=>`<div class="game-row"><div class="identity">${emblem(c)}<span>${c==='Liga'?'LaLiga':'UCL'} · Fecha ${j}<small class="match-date">${d}</small>${mvpTab==='comunidad'&&poll?`<small class="match-date"><a href="${esc(poll.url)}" target="_blank" rel="noopener noreferrer">Encuesta en X ↗</a> · ${esc(poll.percent)} % de ${esc(poll.votes)} votos</small>`:''}<small class="mt-origin">madridtotal.mx</small></span></div><div class="match-opponent-and-score"><div class="identity">${emblem(r)}<span>${esc(r)}</span></div>${matchScore(c,j,r)}</div><div class="player"><button type="button" class="mt-mvp-open" data-mvp-card="${esc(mvpTab+'-'+c.toLowerCase()+'-'+j)}" aria-label="Ver tarjeta MVP de ${esc(DATA.players[p])}" title="Ver tarjeta MVP"><b>${esc(DATA.players[p])}</b><span aria-hidden="true">↗</span></button>${photo(p)}</div></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
+ $('#match-summary').textContent=(historyPlayer==='all'?'':DATA.players[Number(historyPlayer)]+' · ')+matchSubset.length+' '+(matchSubset.length===1?'partido registrado':'partidos registrados')+' · '+label+'.';
 }
 function activate(sel,el){$$(sel).forEach(b=>{b.classList.toggle('active',b===el);b.setAttribute('aria-pressed',String(b===el))})}
 $$('[data-comp]').forEach(b=>b.addEventListener('click',()=>{competition=b.dataset.comp;activate('[data-comp]',b);renderMVP()}));
 $$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{mvpTab=b.dataset.tab;activate('[data-tab]',b);renderMVP()}));
+$('#mvp-player-filter').addEventListener('change',e=>{historyPlayer=e.target.value;renderMVP()});
 renderMVP();
 const coach=DATA.coach;
 const pct=(n,total)=>(n/total*100).toFixed(1);
@@ -150,7 +155,7 @@ $('#coach-dashboard').innerHTML=`
 <section class="coach-hero"><div class="coach-hero-copy"><div class="eyebrow">Segunda etapa</div><h2>${coach.name}</h2><p class="coach-period">${coach.period}</p><div class="coach-wins"><strong>${pct(coach.wins,coach.games)}%</strong><span>de victorias</span></div><small class="mt-origin">madridtotal.mx</small></div><figure class="coach-image"><img src="${DATA.assets.mourinho}" alt="Retrato de José Mourinho"><figcaption></figcaption></figure></section>
 <section class="coach-section"><h2>Balance de partidos</h2><div class="surface coach-results"><div class="coach-results-title"><strong>${coach.games} partidos</strong><span>Todas las competiciones</span></div><div class="coach-bar" role="img" aria-label="${coach.wins} victorias, ${coach.draws} empate, ${coach.losses} derrotas">${outcomes.map(x=>`<i style="width:${pct(x[1],coach.games)}%"></i>`).join('')}</div><div class="coach-outcomes">${outcomes.map(([label,value,color])=>`<div class="coach-outcome" style="--dot:${color}"><i></i><div><strong>${value}</strong><small>${label}</small></div></div>`).join('')}</div><small class="mt-origin">madridtotal.mx</small></div></section>
 <section class="coach-section"><h2>Rendimiento ofensivo y defensivo</h2><div class="coach-metrics">${metrics.map(([label,value],i)=>`<article class="surface coach-metric ${i===2?'gold-metric':''}"><span>${label}</span><div class="mt-metric-value"><strong>${value}</strong><small class="mt-origin">madridtotal.mx</small></div></article>`).join('')}</div></section>
-<section class="coach-section"><h2>Momentos destacados</h2><div class="coach-highlights">${coach.highlights.map(([logo,title,place])=>`<article class="surface coach-highlight">${emblem(logo)}<b>${title}</b><span>${place}</span><small class="mt-origin">madridtotal.mx</small></article>`).join('')}</div></section><p class="coach-source">Estadísticas recopiladas partido a partido por Madrid Total · corte al 18 de diciembre de 2026 · madridtotal.mx</p>`;
+<section class="coach-section"><h2>Momentos destacados</h2><div class="coach-highlights">${coach.highlights.map(([logo,title,place])=>`<article class="surface coach-highlight">${emblem(logo)}<b>${title}</b><span>${place}</span><small class="mt-origin">madridtotal.mx</small></article>`).join('')}</div></section><p class="coach-source">Estadísticas recopiladas partido a partido por Madrid Total · corte al 20 de diciembre de 2026 · madridtotal.mx</p>`;
 
 const EN_FRIO_ENABLED=false;document.body.classList.toggle('en-frio-disabled',!EN_FRIO_ENABLED);
 const homeAnchors=['inicio','redes','impacto','partners','fantasy','latest-home'];

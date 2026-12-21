@@ -347,7 +347,12 @@ const DATA = {
     "jude": "assets/mt-redesign/img/face-e89431911ae414.webp",
     "rodrygo": "assets/mt-redesign/img/impact-79738ca6fa489c.webp",
     "vini": "assets/mt-redesign/img/impact-21082d8f16d4e8.webp",
-    "brahim": "assets/mt-redesign/img/brahim-876c598e022d1c.webp"
+    "brahim": "assets/mt-redesign/img/brahim-876c598e022d1c.webp",
+    "fatima": "assets/mt-redesign/img/impact-fatima-90a5dcf23fd2.jpg",
+    "joselu": "assets/mt-redesign/img/impact-joselu-3c7ad5a27695.jpg",
+    "courtois": "assets/mt-redesign/img/impact-courtois-fe32f11a1e0e.jpg",
+    "marcelo": "assets/mt-redesign/img/impact-marcelo-b434d2d9fb02.jpg",
+    "djmariio": "assets/mt-redesign/img/impact-djmariio-fec1fe9532bb.jpg"
   },
   "mvpMT": [
     [
