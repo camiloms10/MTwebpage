@@ -356,6 +356,13 @@ const DATA = {
       "Osasuna",
       0,
       "13 dic"
+    ],
+    [
+      "Liga",
+      17,
+      "RC Deportivo",
+      3,
+      "20 dic"
     ]
   ],
   "mvpComunidad": [
