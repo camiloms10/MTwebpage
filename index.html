@@ -5,7 +5,7 @@
 
 <script>(()=>{const root=document.documentElement;const query=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null;let saved=null;try{saved=localStorage.getItem('mt-theme-preference')}catch{}if(saved!=='light'&&saved!=='dark')saved=null;const systemTheme=()=>query?.matches?'dark':'light';const apply=()=>{root.dataset.theme=saved||systemTheme();};apply();window.mtTheme={get mode(){return root.dataset.theme},get preference(){return saved},toggle(){saved=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mt-theme-preference',saved)}catch{}apply();return saved},onSystemChange(fn){const change=()=>{if(!saved){apply();fn()}};if(query?.addEventListener)query.addEventListener('change',change);else if(query?.addListener)query.addListener(change);}}})();
 </script>
-<link rel="stylesheet" href="assets/mt-redesign/site.css?v=21"><link rel="stylesheet" href="assets/mt-redesign/mvp-card.css?v=1"></head>
+<link rel="stylesheet" href="assets/mt-redesign/site.css?v=21"><link rel="stylesheet" href="assets/mt-redesign/mvp-card.css?v=2"></head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
 <main class="shell">
@@ -38,10 +38,14 @@
 <header class="mt-mvp-dialog-top"><h2 id="mt-mvp-card-title">Tarjeta MVP</h2><form method="dialog"><button type="submit" class="mt-mvp-close" autofocus aria-label="Cerrar tarjeta">×</button></form></header>
 <canvas id="mt-mvp-card-image" width="1080" height="1080" role="img" hidden></canvas>
 <div class="mt-mvp-dialog-actions"><button type="button" id="mt-mvp-save" disabled>Guardar imagen</button><button type="button" id="mt-mvp-copy">Copiar enlace</button></div>
-<a id="mt-mvp-source" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver encuesta original en X</a>
+<section id="mt-mvp-post" class="mt-mvp-post" aria-labelledby="mt-mvp-post-title" hidden>
+<h3 id="mt-mvp-post-title">Encuesta original en X</h3>
+<div id="mt-mvp-post-preview" class="mt-mvp-post-preview"><p id="mt-mvp-post-text"></p><div id="mt-mvp-poll-options"></div><p id="mt-mvp-post-state" role="status"></p></div>
+<div id="mt-mvp-post-embed" class="mt-mvp-post-embed"></div>
+<a id="mt-mvp-source" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver encuesta original en X</a></section>
 <p id="mt-mvp-status" role="status" aria-live="polite"></p><input type="url" id="mt-mvp-url" readonly aria-label="Enlace directo a la tarjeta" hidden>
 </dialog>
-<script defer src="data/mt-season-2026-27.js?v=20"></script>
+<script defer src="data/mt-season-2026-27.js?v=21"></script>
 <script defer src="assets/mt-redesign/site.js?v=24"></script>
-<script defer src="assets/mt-redesign/mvp-card.js?v=1"></script>
+<script defer src="assets/mt-redesign/mvp-card.js?v=2"></script>
 </body></html>

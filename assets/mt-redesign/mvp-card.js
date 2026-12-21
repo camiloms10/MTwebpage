@@ -100,16 +100,61 @@
    const a=document.createElement('a');a.href=href;a.download=fileName(current);document.body.append(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(href),1500);
  }
+
+ const post={section:find('#mt-mvp-post'),preview:find('#mt-mvp-post-preview'),text:find('#mt-mvp-post-text'),options:find('#mt-mvp-poll-options'),status:find('#mt-mvp-post-state'),embed:find('#mt-mvp-post-embed')};
+ let postTimeout=0;
+ const clearPost=()=>{
+   clearTimeout(postTimeout);post.section.hidden=true;ui.source.hidden=true;
+   ui.source.removeAttribute('href');post.embed.replaceChildren();post.options.replaceChildren();
+   post.status.textContent='';post.text.textContent='';
+ };
+ async function showPost(rec,run){
+   clearPost();
+   const poll=rec.row[5];if(rec.tab!=='comunidad'||!poll?.url)return;
+   let url,id;
+   try{
+     url=new URL(poll.url);
+     if(url.protocol!=='https:'||!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(url.hostname))return;
+     id=url.pathname.match(/^\/(?:[A-Za-z0-9_]+|i\/web)\/status\/(\d+)\/?$/)?.[1];if(!id)return;
+   }catch{return;}
+   post.section.hidden=false;post.preview.hidden=false;ui.source.hidden=false;ui.source.href=url.href;
+   post.text.textContent=poll.text||'Encuesta de @madrid_total2 para elegir al MVP.';
+   if(Array.isArray(poll.options)){
+     const list=document.createElement('ul');
+     for(const [name,percent] of poll.options){
+       const row=document.createElement('li'),title=document.createElement('span'),value=document.createElement('strong');
+       title.textContent=name;value.textContent=percent+' %';row.append(title,value);list.append(row);
+     }
+     const total=document.createElement('small');total.textContent=poll.votes+' votos · resultados finales';post.options.append(list,total);
+   }
+   const active=()=>run===revision&&dialog.open;
+   const unavailable=()=>{if(active())post.status.textContent='El tuit no se pudo mostrar aquí. Puedes abrirlo directamente en X.';};
+   post.status.textContent='Cargando el tuit…';postTimeout=setTimeout(unavailable,7000);
+   const mount=document.createElement('div');post.embed.append(mount);
+   try{
+     await widgetScript('x','https://platform.twitter.com/widgets.js');
+     if(!active())return;
+     const widget=window.twttr?.widgets;
+     if(!widget?.createTweet)throw Error('No se cargó el reproductor de X');
+     const rendered=await widget.createTweet(id,mount,{theme:'light',dnt:true,align:'center',lang:'es',conversation:'none'});
+     if(!active())return;
+     if(!rendered)throw Error('Tuit no disponible');
+     const iframe=mount.querySelector('iframe');if(iframe)iframe.title='Encuesta original del MVP en X';
+     post.preview.hidden=true;post.status.textContent='';
+   }catch{
+     if(active()){mount.remove();unavailable();}
+   }finally{if(active())clearTimeout(postTimeout);}
+ }
+
  function openCard(key,trigger,updateAddress=true){
    const rec=records.get(key);if(!rec)return;
    current=rec;lastTrigger=trigger;png=null;
    const run=++revision,[c,j,r,p,d,poll]=rec.row;
    ui.status.textContent='Preparando imagen…';ui.fallback.hidden=true;ui.save.disabled=true;ui.canvas.hidden=true;
    ui.title.textContent=tabs[rec.tab]+' · '+DATA.players[p];
-   ui.source.hidden=!poll?.url;
-   if(poll?.url)ui.source.href=poll.url;
    ui.canvas.setAttribute('aria-label',DATA.players[p]+', '+tabs[rec.tab]+' ante '+r+(poll?', '+poll.percent+' % de '+poll.votes+' votos':''));
    if(!dialog.open)dialog.showModal();
+   showPost(rec,run);
    if(updateAddress)setAddress(key);
    draw(rec).then(canvas=>{
      if(run!==revision)return;
@@ -125,7 +170,7 @@
     catch{if(current!==rec)return;ui.fallback.hidden=false;ui.fallback.value=url;ui.fallback.focus();ui.fallback.select();ui.status.textContent='Copia el enlace de la tarjeta.';}
  });
  dialog.addEventListener('close',()=>{
-   ++revision;current=null;png=null;
+   ++revision;current=null;png=null;clearPost();
    setAddress(null);if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});lastTrigger=null;
  });
  list.addEventListener('click',e=>{

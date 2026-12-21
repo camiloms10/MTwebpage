@@ -16,3 +16,15 @@
 #mt-mvp-source{display:inline-block;padding:5px 0;color:#464b5a;font-size:.86rem;text-decoration:underline;text-underline-offset:2px}
 #mt-mvp-status{font-size:.86rem;color:#4d515e;margin:0;line-height:1.45}#mt-mvp-url{box-sizing:border-box;width:100%;padding:8px;font:inherit;margin-top:4px}
 @media(max-width:380px){.mt-mvp-dialog{padding:9px;border-radius:18px}.mt-mvp-dialog-actions{gap:6px}.mt-mvp-dialog-actions button{padding-inline:10px}}
+
+.mt-mvp-post{border-top:1px solid #dedfe6;margin-top:13px;padding-top:13px}
+.mt-mvp-post h3{margin:0 0 8px;font:700 1rem/1.3 system-ui}
+.mt-mvp-post-preview{border:1px solid #dedfe6;background:#fff;border-radius:14px;padding:12px;color:#222631;font-size:.9rem}
+#mt-mvp-post-text{font-weight:650;margin:0 0 8px;line-height:1.45}
+#mt-mvp-poll-options ul{padding:0;margin:0 0 6px;list-style:none}
+#mt-mvp-poll-options li{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+#mt-mvp-poll-options small,#mt-mvp-post-state{color:#515564}
+#mt-mvp-post-state{font-size:.82rem;margin:8px 0 0}
+.mt-mvp-post-embed{display:flex;justify-content:center;min-width:0}
+.mt-mvp-post-embed>div{width:100%;min-width:0}
+.mt-mvp-post-embed iframe{max-width:100%!important}

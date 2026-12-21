@@ -368,7 +368,26 @@ const DATA = {
       {
         "percent": 35,
         "votes": 776,
-        "url": "https://x.com/madrid_total2/status/2134768325242871857?a=Wk7ip2LyAB-3LcE4Ir0&s=46"
+        "url": "https://x.com/madrid_total2/status/2134768325242871857?a=Wk7ip2LyAB-3LcE4Ir0&s=46",
+        "text": "Quién es para ti el MVP DEL REAL MADRID VS CORUÑA:",
+        "options": [
+          [
+            "Yan Diomande",
+            35
+          ],
+          [
+            "Kylian Mbappé",
+            31
+          ],
+          [
+            "Thibaut Courtois",
+            24
+          ],
+          [
+            "Jude Bellingham",
+            10
+          ]
+        ]
       }
     ]
   ],
