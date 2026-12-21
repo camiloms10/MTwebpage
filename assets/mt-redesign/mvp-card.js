@@ -10,10 +10,15 @@
  const records=new Map();
  for(const [tab,rows] of Object.entries(byTab)) for(const row of rows) records.set(keyFor(tab,row[0],row[1]),{tab,row});
  const imageCache=new Map();
+ const exportSide=3840;
  function loadImage(path) {
    if(!path)return Promise.resolve(null);
    if(!imageCache.has(path))imageCache.set(path,new Promise(resolve=>{
-    const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>{imageCache.delete(path);resolve(null)};i.src=path;
+    const i=new Image();
+    if(path.startsWith('https://assets.realmadrid.com/')){i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';}
+    const settle=value=>{clearTimeout(timer);i.onload=null;i.onerror=null;if(!value)imageCache.delete(path);resolve(value);};
+    const timer=setTimeout(()=>settle(null),9000);
+    i.onload=()=>settle(i);i.onerror=()=>settle(null);i.src=path;
    }));
    return imageCache.get(path);
  }
@@ -51,16 +56,15 @@
  }
  async function draw(rec){
    const {tab,row}=rec,[c,j,r,p,d,poll]=row;
-   const k=keyFor(tab,c,j),number=DATA.ids[p];
-   const [sample,player,brand,opponent,real]=await Promise.all([
-     loadImage(k==='comunidad-liga-17'?'assets/mt-redesign/img/mvp-comunidad-liga-17.webp':null),
-     loadImage(DATA.portraits[number]||DATA.fronts[number]),loadImage(DATA.assets.brand),
-     loadImage(DATA.logos[r]),loadImage(DATA.assets.rmCrest),
+   const number=DATA.ids[p],hdPath=DATA.mvpPortraitsHD?.[number];
+   const [hd,brand,opponent,real]=await Promise.all([
+     loadImage(hdPath),loadImage(DATA.assets.brand),loadImage(DATA.logos[r]),loadImage(DATA.assets.rmCrest),
      document.fonts?.load('bold 17px MTMontserrat').catch(()=>[])
    ]);
-   const canvas=document.createElement('canvas');canvas.width=canvas.height=1080;
+   const player=hd||await loadImage(DATA.portraits[number]||DATA.fronts[number]);
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=exportSide;
    const x=canvas.getContext('2d');
-   if(sample){x.drawImage(sample,0,0,1080,1080);return canvas;}
+   x.scale(exportSide/1080,exportSide/1080);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
    const gold='#efd58c',soft='#b9bdc9';
    const g=x.createRadialGradient(760,290,0,650,420,890);g.addColorStop(0,'#29231f');g.addColorStop(1,'#0c0e14');x.fillStyle=g;x.fillRect(0,0,1080,1080);
    if(brand){x.save();box(x,60,49,54,54,12,'#111');x.clip();contain(x,brand,60,49,54,54);x.restore();}
@@ -92,7 +96,7 @@
    put(x,wm,69,491,17,'rgba(232,235,244,.40)','left',mont);
    box(x,832,676,170,35,17,'rgba(12,15,23,.47)');put(x,wm,917,684,17,'rgba(255,255,255,.86)','center',mont);
    put(x,wm,990,816,17,'rgba(232,235,244,.42)','right',mont);
-   return canvas;
+   return {canvas,portraitOk:!!hd||!hdPath};
  }
  function saveCard(){
    if(!current||!png)return;
@@ -156,10 +160,11 @@
    if(!dialog.open)dialog.showModal();
    showPost(rec,run);
    if(updateAddress)setAddress(key);
-   draw(rec).then(canvas=>{
+   draw(rec).then(({canvas,portraitOk})=>{
      if(run!==revision)return;
-     ui.canvas.getContext('2d').drawImage(canvas,0,0);
-     ui.canvas.hidden=false;ui.status.textContent='';
+     ui.canvas.getContext('2d').drawImage(canvas,0,0,ui.canvas.width,ui.canvas.height);
+     ui.canvas.hidden=false;ui.status.textContent=portraitOk?'':'No cargó el retrato en alta resolución. Cierra y vuelve a abrir la ficha para reintentar.';
+     if(!portraitOk)return;
      canvas.toBlob(blob=>{if(run!==revision)return;png=blob;ui.save.disabled=!blob;if(!blob)ui.status.textContent='No se pudo preparar la descarga.';},'image/png');
    }).catch(()=>{if(run===revision)ui.status.textContent='No se pudo preparar la imagen.';});
  }

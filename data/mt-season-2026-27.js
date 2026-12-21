@@ -419,5 +419,13 @@ const DATA = {
       ]
     ]
   },
-  "experiences": []
+  "experiences": [],
+  "mvpPortraitsHD": {
+    "5": "https://assets.realmadrid.com/is/image/realmadrid/BELLINGHAM_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
+    "8": "https://assets.realmadrid.com/is/image/realmadrid/VALVERDE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
+    "9": "https://assets.realmadrid.com/is/image/realmadrid/ENDRICK_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
+    "10": "https://assets.realmadrid.com/is/image/realmadrid/MBAPPE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
+    "15": "https://assets.realmadrid.com/is/image/realmadrid/ARDA_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
+    "25": "https://assets.realmadrid.com/is/image/realmadrid/YAN-DIOMANDE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92"
+  }
 };
