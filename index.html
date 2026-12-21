@@ -51,6 +51,51 @@ html.mt-app-mode[data-theme="dark"]{--mt-app-glass:rgba(28,28,32,.9);--mt-app-st
 }
 @media(max-width:360px){.mt-app-mode .topbar .brand{font-size:14px}.mt-app-mode .topbar .brand img{width:30px;height:30px}.mt-app-preview-switch{font-size:10px;padding:5px}.mt-app-dock button,.mt-app-dock a{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.mt-app-dock button,.mt-app-dock a{transition:none}}
+
+/* Liquid selection in the installed app. Responsive by viewport, not device identifiers. */
+html.mt-app-mode{--mt-app-glass:rgba(250,250,252,.73);--mt-dock-w:72px;--mt-dock-gap:10px}
+html.mt-app-mode[data-theme="dark"]{--mt-app-glass:rgba(29,29,34,.70)}
+.mt-app-mode .mt-app-dock{isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;padding:5px;background:var(--mt-app-glass);-webkit-backdrop-filter:blur(26px) saturate(1.95);backdrop-filter:blur(26px) saturate(1.95);border:1px solid rgba(255,255,255,.45);box-shadow:0 10px 38px #0002,0 2px 8px #0001,inset 0 1px 1px #fff9,inset 0 -1px 1px #ffffff32}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock{border-color:#ffffff26;box-shadow:0 12px 45px #0006,0 2px 8px #0003,inset 0 1px 1px #ffffff32,inset 0 -1px 1px #ffffff0d}
+.mt-app-mode .mt-app-dock::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(142deg,rgba(255,255,255,.17),transparent 46%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.08))}
+.mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{position:relative;z-index:2;background:transparent!important;outline-offset:-3px}
+.mt-app-mode .mt-app-dock .mt-liquid-drop{position:absolute;left:0;top:0;width:1px;height:1px;z-index:1;pointer-events:none;border-radius:999px;opacity:0;transform:translate3d(0,0,0);will-change:transform,width,height;overflow:hidden;background:linear-gradient(155deg,#ffffffb0 0%,#ffffff66 29%,#ffffff26 70%,#ffffff70 100%);border:1px solid #ffffffb8;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 5px #eff0faaa,inset 2px 0 7px #ffffff7a,0 3px 12px #59596b26;transition:opacity .12s}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:linear-gradient(150deg,#ffffff43 0%,#ffffff1b 34%,#ffffff11 62%,#ffffff31 100%);border-color:#ffffff66;box-shadow:inset 0 1px 2px #ffffff75,inset 0 -2px 5px #ffffff14,inset 2px 0 6px #ffffff20,0 3px 12px #0004}
+.mt-app-mode .mt-app-dock .mt-liquid-drop::after{content:"";position:absolute;inset:2px;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,#ffffff33,transparent 38%,transparent 66%,#ffffff29);opacity:.9}
+.mt-app-mode .mt-app-dock[data-liquid-drag="true"] a[aria-current="page"],.mt-app-mode .mt-app-dock[data-liquid-drag="true"] button[aria-current="page"]{color:var(--mt-app-muted);font-weight:600}
+.mt-app-mode .mt-app-dock[data-liquid-drag="true"] [aria-current="page"] .mt-app-icon{color:inherit}
+.mt-app-mode .mt-app-dock [data-liquid-near="true"]{color:var(--mt-app-ink)!important;font-weight:750!important}
+.mt-app-mode .mt-app-dock [data-liquid-near="true"] .mt-app-icon{color:var(--mt-app-gold)!important}
+.mt-app-mode .mt-app-dock[data-liquid-drag="true"] a:active,.mt-app-mode .mt-app-dock[data-liquid-drag="true"] button:active{transform:none}
+.mt-app-mode .mt-app-dock .mt-app-icon{transition:color .18s,transform .22s}
+.mt-app-mode .mt-app-dock [data-liquid-near="true"] .mt-app-icon{transform:scale(1.06)}
+/* The Duo's narrow exterior display and landscape layouts use a trailing rail. */
+@media (max-width:520px),(orientation:landscape) {
+ html.mt-app-mode{--mt-rail:calc(var(--mt-dock-w) + var(--mt-dock-gap) + env(safe-area-inset-right,0px));--mt-app-dock-space:calc(18px + var(--mt-app-safe-bottom))}
+ .mt-app-mode body{padding-right:var(--mt-rail);padding-bottom:var(--mt-app-dock-space)}
+ .mt-app-mode .topbar{padding-right:0}
+ .mt-app-mode .mt-app-dock{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;width:var(--mt-dock-w);height:min(352px,calc(100dvh - 22px - var(--mt-app-safe-top) - var(--mt-app-safe-bottom)));max-height:352px;left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:50%;bottom:auto;transform:translateY(-50%);border-radius:29px}
+ .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{min-height:0;height:100%;padding:3px 0;font-size:9px;border-radius:23px;gap:4px}
+ .mt-app-mode .mt-app-dock .mt-app-icon{font-size:23px;line-height:23px;height:23px}
+ .mt-app-mode .mt-app-more:not([hidden]){align-items:center;justify-content:flex-end;padding-right:calc(var(--mt-rail) + 10px)}
+ .mt-app-mode .mt-app-more-panel{max-width:420px;max-height:calc(100dvh - 24px - var(--mt-app-safe-top) - var(--mt-app-safe-bottom));overflow:auto}
+}
+/* Keep the right rail usable on the narrow exterior screen. */
+@media (max-width:520px){
+ html.mt-app-mode{--mt-dock-w:66px;--mt-dock-gap:7px}
+ .mt-app-mode .shell{width:calc(100% - 18px - env(safe-area-inset-left,0px));max-width:100%}
+ .mt-app-mode .topbar .brand{font-size:15px}
+ .mt-app-mode .topbar .brand img{width:30px;height:30px}
+ .mt-app-mode .topbar .nav-actions{gap:5px}
+ .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{font-size:8px;letter-spacing:-.02em}
+}
+@media (max-height:390px) and (orientation:landscape){
+ .mt-app-mode .mt-app-dock{gap:2px;padding:4px;border-radius:24px}
+ .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{gap:1px}
+ .mt-app-mode .mt-app-dock .mt-app-icon{font-size:20px;height:20px;line-height:20px}
+}
+@media(prefers-reduced-motion:reduce){.mt-app-mode .mt-app-dock .mt-liquid-drop,.mt-app-mode .mt-app-dock .mt-app-icon{transition:none}}
+
 </style></head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
@@ -110,6 +155,89 @@ html.mt-app-mode[data-theme="dark"]{--mt-app-glass:rgba(28,28,32,.9);--mt-app-st
  function getAppActive(hash){return ['inicio','mvps','entrenadores','quien-soy'].includes(hash)?hash:'more'}
  apply();
 })();
+</script>
+<script>
+(()=>{
+ const root=document.documentElement,dock=document.querySelector('.mt-app-dock');if(!dock)return;
+ const tabs=[...dock.querySelectorAll('[data-app-tab]')];if(!tabs.length)return;
+ const drop=document.createElement('div');drop.className='mt-liquid-drop';drop.setAttribute('aria-hidden','true');dock.prepend(drop);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let pointer=null,dragging=false,nearest=null,lastPointer=0,lastTime=0,velocity=0,suppressUntil=0;
+ let current=null,target=null,raf=0,lastFrame=0;
+ const rail=()=>dock.clientHeight>dock.clientWidth*1.5;
+ const active=()=>tabs.find(t=>t.getAttribute('aria-expanded')==='true')||tabs.find(t=>t.getAttribute('aria-current')==='page')||tabs[0];
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function bounds(tab){
+  const r=tab.getBoundingClientRect(),d=dock.getBoundingClientRect();
+  return {x:r.left-d.left-dock.clientLeft,y:r.top-d.top-dock.clientTop,w:r.width,h:r.height};
+ }
+ function paint(g){
+  drop.style.width=Math.max(1,g.w)+'px';drop.style.height=Math.max(1,g.h)+'px';
+  drop.style.transform='translate3d('+g.x+'px,'+g.y+'px,0)';drop.style.opacity='1';
+ }
+ function step(t){
+  raf=0;if(!target||!current)return;
+  const dt=lastFrame?Math.min(32,t-lastFrame):16;lastFrame=t;
+  const smoothing=1-Math.exp(-dt/(dragging?38:73));
+  let remain=0;for(const k of ['x','y','w','h']){current[k]+=(target[k]-current[k])*smoothing;remain+=Math.abs(target[k]-current[k]);}
+  if(remain<.25){current={...target};paint(current);lastFrame=0;return}
+  paint(current);raf=requestAnimationFrame(step);
+ }
+ function move(g,immediate=false){
+  target={...g};
+  if(immediate||!current||reduced.matches){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0;current={...g};paint(current);return}
+  if(!raf)raf=requestAnimationFrame(step);
+ }
+ function sync(immediate=false){
+  if(!root.classList.contains('mt-app-mode')||!dock.offsetWidth){drop.style.opacity='0';current=null;return}
+  if(!dragging)move(bounds(active()),immediate);
+ }
+ function findNearest(e){
+  const vertical=rail(),coordinate=vertical?e.clientY:e.clientX;
+  return tabs.reduce((best,tab)=>{const r=tab.getBoundingClientRect(),mid=vertical?r.top+r.height/2:r.left+r.width/2;return !best||Math.abs(coordinate-mid)<best.dist?{tab,dist:Math.abs(coordinate-mid)}:best},null).tab;
+ }
+ function moveFinger(e){
+  const box=bounds(nearest),d=dock.getBoundingClientRect(),vertical=rail();
+  const now=e.timeStamp||performance.now(),coord=vertical?e.clientY:e.clientX;
+  const delta=(coord-lastPointer)/Math.max(8,now-lastTime);velocity=velocity*.55+delta*.45;lastPointer=coord;lastTime=now;
+  const stretch=reduced.matches?0:Math.min(24,Math.abs(velocity)*15+7);
+  let w=box.w+(vertical?-stretch*.25:stretch),h=box.h+(vertical?stretch:-stretch*.25);
+  w=Math.min(w,dock.clientWidth-4);h=Math.min(h,dock.clientHeight-4);
+  let x=vertical?box.x+(box.w-w)/2:clamp(e.clientX-d.left-dock.clientLeft-w/2,2,dock.clientWidth-w-2);
+  let y=vertical?clamp(e.clientY-d.top-dock.clientTop-h/2,2,dock.clientHeight-h-2):box.y+(box.h-h)/2;
+  move({x,y,w,h});
+ }
+ function near(tab){nearest=tab;for(const t of tabs){if(t===tab)t.dataset.liquidNear='true';else delete t.dataset.liquidNear}}
+ function clearNear(){for(const t of tabs)delete t.dataset.liquidNear;nearest=null;delete dock.dataset.liquidDrag}
+ dock.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary||!root.classList.contains('mt-app-mode'))return;
+  if(!e.target.closest('[data-app-tab]'))return;
+  pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;velocity=0;lastPointer=rail()?e.clientY:e.clientX;lastTime=e.timeStamp||performance.now();
+ });
+ dock.addEventListener('pointermove',e=>{
+  if(!pointer||e.pointerId!==pointer.id)return;
+  const movement=rail()?Math.abs(e.clientY-pointer.y):Math.abs(e.clientX-pointer.x);
+  if(!dragging&&movement<6)return;
+  if(!dragging){dragging=true;dock.dataset.liquidDrag='true';try{dock.setPointerCapture(e.pointerId)}catch{}}
+  e.preventDefault();near(findNearest(e));moveFinger(e);
+ });
+ function finish(e,cancel=false){
+  if(!pointer||e.pointerId!==pointer.id)return;
+  const was=dragging,chosen=nearest;pointer=null;dragging=false;velocity=0;
+  if(was){suppressUntil=performance.now()+350;e.preventDefault();clearNear();
+   if(chosen&&!cancel){move(bounds(chosen));chosen.click();requestAnimationFrame(()=>sync())}else sync();
+  }
+  try{if(dock.hasPointerCapture(e.pointerId))dock.releasePointerCapture(e.pointerId)}catch{}
+ }
+ dock.addEventListener('pointerup',e=>finish(e));dock.addEventListener('pointercancel',e=>finish(e,true));dock.addEventListener('lostpointercapture',e=>finish(e,true));
+ dock.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('hashchange',()=>requestAnimationFrame(()=>sync()));
+ window.addEventListener('resize',()=>requestAnimationFrame(()=>sync(true)));
+ const observer=new MutationObserver(()=>sync());observer.observe(dock,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-expanded']});observer.observe(root,{attributes:true,attributeFilter:['class']});
+ if('ResizeObserver'in window)new ResizeObserver(()=>sync(true)).observe(dock);
+ requestAnimationFrame(()=>sync(true));
+})();
+
 </script>
 </body></html>
 
