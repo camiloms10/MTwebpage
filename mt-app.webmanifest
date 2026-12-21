@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Madrid Total",
+  "short_name": "Madrid Total",
+  "lang": "es-MX",
+  "start_url": "/#inicio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "/assets/mt-redesign/img/brand-c21c368cb57cb4.webp",
+      "sizes": "300x300",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
