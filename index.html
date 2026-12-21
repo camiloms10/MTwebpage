@@ -71,28 +71,28 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
 .mt-app-mode .mt-app-dock [data-liquid-near="true"] .mt-app-icon{transform:scale(1.06)}
 /* The Duo's narrow exterior display and landscape layouts use a trailing rail. */
 @media (max-width:520px),(orientation:landscape) {
- html.mt-app-mode{--mt-dock-right:max(6px,calc((env(safe-area-inset-right,0px) - var(--mt-dock-w)) / 2));--mt-rail:max(env(safe-area-inset-right,0px),calc(var(--mt-dock-w) + var(--mt-dock-gap) + var(--mt-dock-right)));--mt-rail-start:max(var(--mt-app-safe-top),clamp(0px,calc(5 * (env(safe-area-inset-right,0px) - 48px)),170px));--mt-rail-height:min(352px,calc(100dvh - var(--mt-rail-start) - var(--mt-app-safe-bottom) - 20px));--mt-app-dock-space:calc(18px + var(--mt-app-safe-bottom))}
- .mt-app-mode body{padding-right:var(--mt-rail);padding-bottom:var(--mt-app-dock-space)}
- .mt-app-mode .topbar{padding-right:0}
- .mt-app-mode .mt-app-dock{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;width:var(--mt-dock-w);height:var(--mt-rail-height);max-height:352px;left:auto;right:var(--mt-dock-right);top:max(calc((100dvh - var(--mt-rail-height)) / 2),calc(var(--mt-rail-start) + 8px));bottom:auto;transform:none;border-radius:29px}
- .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{min-height:0;height:100%;padding:3px 0;font-size:9px;border-radius:23px;gap:4px}
- .mt-app-mode .mt-app-dock .mt-app-icon{font-size:23px;line-height:23px;height:23px}
- .mt-app-mode .mt-app-more:not([hidden]){align-items:center;justify-content:flex-end;padding-right:calc(var(--mt-rail) + 10px)}
- .mt-app-mode .mt-app-more-panel{max-width:420px;max-height:calc(100dvh - 24px - var(--mt-app-safe-top) - var(--mt-app-safe-bottom));overflow:auto}
+ html.mt-app-mode.mt-duo-device{--mt-dock-right:max(6px,calc((env(safe-area-inset-right,0px) - var(--mt-dock-w)) / 2));--mt-rail:max(env(safe-area-inset-right,0px),calc(var(--mt-dock-w) + var(--mt-dock-gap) + var(--mt-dock-right)));--mt-rail-start:max(var(--mt-app-safe-top),clamp(0px,calc(5 * (env(safe-area-inset-right,0px) - 48px)),170px));--mt-rail-height:min(352px,calc(100dvh - var(--mt-rail-start) - var(--mt-app-safe-bottom) - 20px));--mt-app-dock-space:calc(18px + var(--mt-app-safe-bottom))}
+ .mt-app-mode.mt-duo-device body{padding-right:var(--mt-rail);padding-bottom:var(--mt-app-dock-space)}
+ .mt-app-mode.mt-duo-device .topbar{padding-right:0}
+ .mt-app-mode.mt-duo-device .mt-app-dock{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;width:var(--mt-dock-w);height:var(--mt-rail-height);max-height:352px;left:auto;right:var(--mt-dock-right);top:max(calc((100dvh - var(--mt-rail-height)) / 2),calc(var(--mt-rail-start) + 8px));bottom:auto;transform:none;border-radius:29px}
+ .mt-app-mode.mt-duo-device .mt-app-dock a,.mt-app-mode.mt-duo-device .mt-app-dock button{min-height:0;height:100%;padding:3px 0;font-size:9px;border-radius:23px;gap:4px}
+ .mt-app-mode.mt-duo-device .mt-app-dock .mt-app-icon{font-size:23px;line-height:23px;height:23px}
+ .mt-app-mode.mt-duo-device .mt-app-more:not([hidden]){align-items:center;justify-content:flex-end;padding-right:calc(var(--mt-rail) + 10px)}
+ .mt-app-mode.mt-duo-device .mt-app-more-panel{max-width:420px;max-height:calc(100dvh - 24px - var(--mt-app-safe-top) - var(--mt-app-safe-bottom));overflow:auto}
 }
 /* Keep the right rail usable on the narrow exterior screen. */
 @media (max-width:520px){
- html.mt-app-mode{--mt-dock-w:66px;--mt-dock-gap:7px}
- .mt-app-mode .shell{width:calc(100% - 18px - env(safe-area-inset-left,0px));max-width:100%}
- .mt-app-mode .topbar .brand{font-size:15px}
- .mt-app-mode .topbar .brand img{width:30px;height:30px}
- .mt-app-mode .topbar .nav-actions{gap:5px}
- .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{font-size:8px;letter-spacing:-.02em}
+ html.mt-app-mode.mt-duo-device{--mt-dock-w:66px;--mt-dock-gap:7px}
+ .mt-app-mode.mt-duo-device .shell{width:calc(100% - 18px - env(safe-area-inset-left,0px));max-width:100%}
+ .mt-app-mode.mt-duo-device .topbar .brand{font-size:15px}
+ .mt-app-mode.mt-duo-device .topbar .brand img{width:30px;height:30px}
+ .mt-app-mode.mt-duo-device .topbar .nav-actions{gap:5px}
+ .mt-app-mode.mt-duo-device .mt-app-dock a,.mt-app-mode.mt-duo-device .mt-app-dock button{font-size:8px;letter-spacing:-.02em}
 }
 @media (max-height:390px) and (orientation:landscape){
- .mt-app-mode .mt-app-dock{gap:2px;padding:4px;border-radius:24px}
- .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{gap:1px}
- .mt-app-mode .mt-app-dock .mt-app-icon{font-size:20px;height:20px;line-height:20px}
+ .mt-app-mode.mt-duo-device .mt-app-dock{gap:2px;padding:4px;border-radius:24px}
+ .mt-app-mode.mt-duo-device .mt-app-dock a,.mt-app-mode.mt-duo-device .mt-app-dock button{gap:1px}
+ .mt-app-mode.mt-duo-device .mt-app-dock .mt-app-icon{font-size:20px;height:20px;line-height:20px}
 }
 @media(prefers-reduced-motion:reduce){.mt-app-mode .mt-app-dock .mt-liquid-drop,.mt-app-mode .mt-app-dock .mt-app-icon{transition:none}}
 
@@ -112,7 +112,25 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
 .mt-app-mode .mt-app-dock .mt-liquid-drop::after{z-index:3;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 27% 0%,#ffffff44,transparent 27%),radial-gradient(ellipse at 74% 100%,#e6d1ff36,transparent 29%),linear-gradient(132deg,#ffffff0b,transparent 40%,transparent 74%,#ffffff16);box-shadow:inset 0 0 4px #ffffff4a;opacity:calc(.35 + var(--mt-lift)*.65)}
 .mt-app-mode .mt-app-dock[data-liquid-drag="true"] a:active,.mt-app-mode .mt-app-dock[data-liquid-drag="true"] button:active{transform:none!important}
 
-</style></head>
+</style><script>
+/* Detect Duo by physical screen proportions, never by viewport width alone. */
+(()=>{
+ const root=document.documentElement;
+ function updateDuo(){
+  const s=window.screen, short=Math.min(s.width,s.height), long=Math.max(s.width,s.height);
+  const ratio=long?short/long:0;
+  const iphone=/\biPhone\b/i.test(navigator.userAgent);
+  const duo=iphone&&ratio>=0.64&&ratio<=0.76;
+  root.classList.toggle('mt-duo-device',duo);
+ }
+ updateDuo();
+ window.addEventListener('resize',updateDuo,{passive:true});
+ window.addEventListener('orientationchange',updateDuo);
+ window.addEventListener('pageshow',updateDuo);
+ window.visualViewport?.addEventListener('resize',updateDuo,{passive:true});
+})();
+</script>
+</head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
 <main class="shell">
