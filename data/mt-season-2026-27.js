@@ -357,7 +357,20 @@ const DATA = {
       "13 dic"
     ]
   ],
-  "mvpComunidad": [],
+  "mvpComunidad": [
+    [
+      "Liga",
+      17,
+      "RC Deportivo",
+      3,
+      "20 dic",
+      {
+        "percent": 35,
+        "votes": 776,
+        "url": "https://x.com/madrid_total2/status/2134768325242871857?a=Wk7ip2LyAB-3LcE4Ir0&s=46"
+      }
+    ]
+  ],
   "coach": {
     "name": "José Mourinho",
     "period": "Agosto de 2026 – actualidad",
