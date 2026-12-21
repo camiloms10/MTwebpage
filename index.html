@@ -96,6 +96,22 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
 }
 @media(prefers-reduced-motion:reduce){.mt-app-mode .mt-app-dock .mt-liquid-drop,.mt-app-mode .mt-app-dock .mt-app-icon{transition:none}}
 
+/* Raised liquid lens: a free-moving, optically magnified selection, not a row highlight. */
+.mt-app-mode .mt-app-dock{overflow:visible;-webkit-touch-callout:none}
+.mt-app-mode .mt-app-dock .mt-liquid-drop{--mt-lift:0;border:1px solid #ffffffb0;box-sizing:border-box;background:linear-gradient(155deg,#ffffff80,#ffffff30);box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 3px #ffffff45,0 2px 6px #0001}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:linear-gradient(155deg,#ffffff19,#ffffff09);border-color:#ffffff20;box-shadow:inset 0 1px 2px #ffffff30,inset 0 -1px 3px #ffffff10,0 2px 6px #0003}
+.mt-app-mode .mt-app-dock[data-liquid-lift="true"] .mt-liquid-drop{z-index:3;box-shadow:0 8px 24px #0002,0 2px 6px #0002,inset 0 1px 3px #fff9}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock[data-liquid-lift="true"] .mt-liquid-drop{border-color:#ffffff20;box-shadow:0 8px 24px #0007,0 2px 6px #0005,inset 0 1px 3px #ffffff35}
+.mt-app-mode .mt-liquid-refraction{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:var(--mt-lift);background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(234,235,239,.97));-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5)}
+html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-gradient(145deg,rgba(37,37,42,.97),rgba(17,17,20,.97))}
+.mt-app-mode .mt-liquid-optics{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.mt-app-mode .mt-liquid-optic-item{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mt-app-muted);font-weight:600;white-space:nowrap;text-align:center;overflow:visible}
+.mt-app-mode .mt-liquid-optic-item.is-near{color:var(--mt-app-ink);font-weight:750}
+.mt-app-mode .mt-liquid-optic-item.is-near .mt-app-icon{color:var(--mt-app-gold)}
+.mt-app-mode .mt-app-dock .mt-liquid-drop::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;padding:2px;opacity:var(--mt-lift);background:conic-gradient(from 30deg,transparent 0deg,#a9d3ff94 25deg,#fff9 44deg,transparent 74deg,#bf9dfb5c 102deg,transparent 142deg,#ffc99e99 172deg,#ffffffb0 189deg,#88c9ff88 205deg,transparent 236deg,#b8ddff66 275deg,transparent 315deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.mt-app-mode .mt-app-dock .mt-liquid-drop::after{z-index:3;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 27% 0%,#ffffff44,transparent 27%),radial-gradient(ellipse at 74% 100%,#e6d1ff36,transparent 29%),linear-gradient(132deg,#ffffff0b,transparent 40%,transparent 74%,#ffffff16);box-shadow:inset 0 0 4px #ffffff4a;opacity:calc(.35 + var(--mt-lift)*.65)}
+.mt-app-mode .mt-app-dock[data-liquid-drag="true"] a:active,.mt-app-mode .mt-app-dock[data-liquid-drag="true"] button:active{transform:none!important}
+
 </style></head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
@@ -160,7 +176,10 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
 (()=>{
  const root=document.documentElement,dock=document.querySelector('.mt-app-dock');if(!dock)return;
  const tabs=[...dock.querySelectorAll('[data-app-tab]')];if(!tabs.length)return;
- const drop=document.createElement('div');drop.className='mt-liquid-drop';drop.setAttribute('aria-hidden','true');dock.prepend(drop);
+ const drop=document.createElement('div');drop.className='mt-liquid-drop';drop.setAttribute('aria-hidden','true');
+ const lens=document.createElement('div');lens.className='mt-liquid-refraction';
+ const optics=document.createElement('div');optics.className='mt-liquid-optics';lens.append(optics);drop.append(lens);dock.prepend(drop);
+ const copies=tabs.map(tab=>{const copy=document.createElement('div');copy.className='mt-liquid-optic-item';for(const child of tab.childNodes)copy.append(child.cloneNode(true));optics.append(copy);return copy});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let pointer=null,dragging=false,nearest=null,lastPointer=0,lastTime=0,velocity=0,suppressUntil=0;
  let current=null,target=null,raf=0,lastFrame=0;
@@ -169,18 +188,28 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function bounds(tab){
   const r=tab.getBoundingClientRect(),d=dock.getBoundingClientRect();
-  return {x:r.left-d.left-dock.clientLeft,y:r.top-d.top-dock.clientTop,w:r.width,h:r.height};
+  return {x:r.left-d.left-dock.clientLeft,y:r.top-d.top-dock.clientTop,w:r.width,h:r.height,lift:0};
+ }
+ function opticalLayout(){
+  tabs.forEach((tab,i)=>{const b=bounds(tab),s=getComputedStyle(tab),c=copies[i];
+   Object.assign(c.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px',fontFamily:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,letterSpacing:s.letterSpacing,gap:s.gap,padding:s.padding});
+   c.classList.toggle('is-near',tab===(nearest||active()));
+  });
  }
  function paint(g){
   drop.style.width=Math.max(1,g.w)+'px';drop.style.height=Math.max(1,g.h)+'px';
   drop.style.transform='translate3d('+g.x+'px,'+g.y+'px,0)';drop.style.opacity='1';
+  const lift=clamp(g.lift,0,1),scale=1+.17*lift;
+  drop.style.setProperty('--mt-lift',lift.toFixed(3));
+  optics.style.transform='translate3d('+(g.w/2-(g.x+g.w/2)*scale)+'px,'+(g.h/2-(g.y+g.h/2)*scale)+'px,0) scale('+scale+')';
+  if(lift>.015||pointer)dock.dataset.liquidLift='true';else delete dock.dataset.liquidLift;
  }
  function step(t){
   raf=0;if(!target||!current)return;
   const dt=lastFrame?Math.min(32,t-lastFrame):16;lastFrame=t;
-  const smoothing=1-Math.exp(-dt/(dragging?38:73));
-  let remain=0;for(const k of ['x','y','w','h']){current[k]+=(target[k]-current[k])*smoothing;remain+=Math.abs(target[k]-current[k]);}
-  if(remain<.25){current={...target};paint(current);lastFrame=0;return}
+  const smoothing=1-Math.exp(-dt/(pointer?24:54));
+  let remain=0;for(const k of ['x','y','w','h','lift']){current[k]+=(target[k]-current[k])*smoothing;remain+=Math.abs(target[k]-current[k])*(k==='lift'?40:1);}
+  if(remain<.2){current={...target};paint(current);lastFrame=0;return}
   paint(current);raf=requestAnimationFrame(step);
  }
  function move(g,immediate=false){
@@ -189,8 +218,8 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
   if(!raf)raf=requestAnimationFrame(step);
  }
  function sync(immediate=false){
-  if(!root.classList.contains('mt-app-mode')||!dock.offsetWidth){drop.style.opacity='0';current=null;return}
-  if(!dragging)move(bounds(active()),immediate);
+  if(!root.classList.contains('mt-app-mode')||!dock.offsetWidth){drop.style.opacity='0';current=null;target=null;delete dock.dataset.liquidLift;return}
+  if(!pointer){opticalLayout();move(bounds(active()),immediate)}
  }
  function findNearest(e){
   const vertical=rail(),coordinate=vertical?e.clientY:e.clientX;
@@ -200,37 +229,42 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
   const box=bounds(nearest),d=dock.getBoundingClientRect(),vertical=rail();
   const now=e.timeStamp||performance.now(),coord=vertical?e.clientY:e.clientX;
   const delta=(coord-lastPointer)/Math.max(8,now-lastTime);velocity=velocity*.55+delta*.45;lastPointer=coord;lastTime=now;
-  const stretch=reduced.matches?0:Math.min(24,Math.abs(velocity)*15+7);
-  let w=box.w+(vertical?-stretch*.25:stretch),h=box.h+(vertical?stretch:-stretch*.25);
-  w=Math.min(w,dock.clientWidth-4);h=Math.min(h,dock.clientHeight-4);
-  let x=vertical?box.x+(box.w-w)/2:clamp(e.clientX-d.left-dock.clientLeft-w/2,2,dock.clientWidth-w-2);
-  let y=vertical?clamp(e.clientY-d.top-dock.clientTop-h/2,2,dock.clientHeight-h-2):box.y+(box.h-h)/2;
-  move({x,y,w,h});
+  const stretch=reduced.matches?0:Math.min(19,Math.abs(velocity)*12);
+  let w=vertical?Math.max(box.w,box.h)*1.42-stretch*.14:Math.max(box.w+20,box.h*1.42)+stretch;
+  let h=vertical?Math.max(box.w,box.h)*1.42+stretch:Math.max(box.h*1.43,Math.min(box.w,84))-stretch*.14;
+  const ox=d.left+dock.clientLeft,oy=d.top+dock.clientTop,vw=window.innerWidth,vh=window.innerHeight;
+  w=Math.min(w,vw-8);h=Math.min(h,vh-8);
+  let cx=vertical?box.x+box.w/2:clamp(e.clientX-ox,box.w/2,dock.clientWidth-box.w/2);
+  let cy=vertical?clamp(e.clientY-oy,box.h/2,dock.clientHeight-box.h/2):box.y+box.h/2;
+  // Keep the lens visible, including on a rail positioned at the extreme safe-area edge.
+  let x=clamp(cx-w/2,4-ox,vw-ox-w-4),y=clamp(cy-h/2,4-oy,vh-oy-h-4);
+  move({x,y,w,h,lift:1});
  }
- function near(tab){nearest=tab;for(const t of tabs){if(t===tab)t.dataset.liquidNear='true';else delete t.dataset.liquidNear}}
+ function near(tab){nearest=tab;for(const t of tabs){if(t===tab)t.dataset.liquidNear='true';else delete t.dataset.liquidNear}copies.forEach((c,i)=>c.classList.toggle('is-near',tabs[i]===tab))}
  function clearNear(){for(const t of tabs)delete t.dataset.liquidNear;nearest=null;delete dock.dataset.liquidDrag}
  dock.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary||!root.classList.contains('mt-app-mode'))return;
+  if(e.button!==0||!e.isPrimary||pointer||!root.classList.contains('mt-app-mode'))return;
   if(!e.target.closest('[data-app-tab]'))return;
-  pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;velocity=0;lastPointer=rail()?e.clientY:e.clientX;lastTime=e.timeStamp||performance.now();
+  suppressUntil=0;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;velocity=0;lastPointer=rail()?e.clientY:e.clientX;lastTime=e.timeStamp||performance.now();
+  opticalLayout();near(findNearest(e));dock.dataset.liquidDrag='true';moveFinger(e);
  });
- dock.addEventListener('pointermove',e=>{
+ window.addEventListener('pointermove',e=>{
   if(!pointer||e.pointerId!==pointer.id)return;
   const movement=rail()?Math.abs(e.clientY-pointer.y):Math.abs(e.clientX-pointer.x);
-  if(!dragging&&movement<6)return;
-  if(!dragging){dragging=true;dock.dataset.liquidDrag='true';try{dock.setPointerCapture(e.pointerId)}catch{}}
-  e.preventDefault();near(findNearest(e));moveFinger(e);
- });
+  if(!dragging&&movement<5)return;
+  if(!dragging){dragging=true;try{dock.setPointerCapture(e.pointerId)}catch{}}
+  if(e.cancelable)e.preventDefault();near(findNearest(e));moveFinger(e);
+ },{passive:false});
  function finish(e,cancel=false){
   if(!pointer||e.pointerId!==pointer.id)return;
-  const was=dragging,chosen=nearest;pointer=null;dragging=false;velocity=0;
-  if(was){suppressUntil=performance.now()+350;e.preventDefault();clearNear();
-   if(chosen&&!cancel){move(bounds(chosen));chosen.click();requestAnimationFrame(()=>sync())}else sync();
-  }
+  const movement=rail()?Math.abs(e.clientY-pointer.y):Math.abs(e.clientX-pointer.x);
+  const was=dragging||(!cancel&&movement>=5),chosen=cancel?null:findNearest(e);
+  pointer=null;dragging=false;velocity=0;clearNear();
+  if(was&&!cancel){suppressUntil=performance.now()+450;if(e.cancelable)e.preventDefault();move(bounds(chosen));chosen.click();requestAnimationFrame(()=>sync())}else sync();
   try{if(dock.hasPointerCapture(e.pointerId))dock.releasePointerCapture(e.pointerId)}catch{}
  }
- dock.addEventListener('pointerup',e=>finish(e));dock.addEventListener('pointercancel',e=>finish(e,true));dock.addEventListener('lostpointercapture',e=>finish(e,true));
- dock.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('pointerup',e=>finish(e));window.addEventListener('pointercancel',e=>finish(e,true));dock.addEventListener('lostpointercapture',e=>finish(e,true));
+ dock.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<suppressUntil){suppressUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
  window.addEventListener('hashchange',()=>requestAnimationFrame(()=>sync()));
  window.addEventListener('resize',()=>requestAnimationFrame(()=>sync(true)));
  const observer=new MutationObserver(()=>sync());observer.observe(dock,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-expanded']});observer.observe(root,{attributes:true,attributeFilter:['class']});
