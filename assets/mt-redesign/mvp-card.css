@@ -1,0 +1,18 @@
+@font-face{font-family:MTMontserrat;src:url("img/montserrat-mt.woff") format("woff");font-weight:700;font-display:swap}
+.game-row:has(.mt-mvp-open){cursor:pointer}
+.mt-mvp-open{border:0;padding:4px 0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left;display:inline-flex;gap:.35em;align-items:baseline;min-width:0}
+.mt-mvp-open span{opacity:.7;font-size:.8em}.mt-mvp-open:hover b{text-decoration:underline;text-underline-offset:3px}
+.mt-mvp-open:focus-visible,.mt-mvp-dialog :focus-visible{outline:3px solid #a78442;outline-offset:3px}
+.mt-mvp-dialog{box-sizing:border-box;width:min(calc(100% - 22px),580px);max-height:calc(100dvh - 22px);border:1px solid #d8d9e0;border-radius:25px;padding:14px;background:#f9f9fb;color:#17191e;box-shadow:0 28px 84px #10111788;overflow:auto;overscroll-behavior:contain;margin:auto}
+.mt-mvp-dialog::backdrop{background:#101119c4;backdrop-filter:blur(6px)}
+.mt-mvp-dialog[open]{display:block}.mt-mvp-dialog [hidden]{display:none!important}
+.mt-mvp-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 10px}
+.mt-mvp-dialog-top h2{font:700 .95rem/1.25 system-ui;margin:0}
+.mt-mvp-dialog-top form{margin:0}.mt-mvp-close{border:0;width:44px;height:44px;border-radius:50%;color:#17191e;background:#e9e9ef;cursor:pointer;font:400 1.5rem/1 system-ui}
+#mt-mvp-card-image{width:100%;height:auto;display:block;border-radius:15px;background:#181a20}
+.mt-mvp-dialog-actions{display:flex;gap:9px;margin:12px 0 8px;flex-wrap:wrap}
+.mt-mvp-dialog-actions button{flex:1 1 auto;border:1px solid #d5d6de;border-radius:99px;color:#17191e;background:#fff;min-height:45px;padding:10px 15px;cursor:pointer;font:700 .93rem/1.2 system-ui}
+.mt-mvp-dialog-actions button:first-child{color:white;background:#17191e;border-color:#17191e}.mt-mvp-dialog-actions button:disabled{opacity:.5;cursor:wait}
+#mt-mvp-source{display:inline-block;padding:5px 0;color:#464b5a;font-size:.86rem;text-decoration:underline;text-underline-offset:2px}
+#mt-mvp-status{font-size:.86rem;color:#4d515e;margin:0;line-height:1.45}#mt-mvp-url{box-sizing:border-box;width:100%;padding:8px;font:inherit;margin-top:4px}
+@media(max-width:380px){.mt-mvp-dialog{padding:9px;border-radius:18px}.mt-mvp-dialog-actions{gap:6px}.mt-mvp-dialog-actions button{padding-inline:10px}}
