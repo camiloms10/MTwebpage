@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madrid Total Web</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Madrid Total Web</title>
 <meta property="og:title" content="Madrid Total Web">
 <meta name="twitter:title" content="Madrid Total Web">
 <meta name="description" content="Madrid Total: análisis, opinión, MVPs y estadísticas del Real Madrid. Una voz madridista con criterio propio.">
@@ -7,7 +7,51 @@
 
 <script>(()=>{const root=document.documentElement;const query=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null;let saved=null;try{saved=localStorage.getItem('mt-theme-preference')}catch{}if(saved!=='light'&&saved!=='dark')saved=null;const systemTheme=()=>query?.matches?'dark':'light';const apply=()=>{root.dataset.theme=saved||systemTheme();};apply();window.mtTheme={get mode(){return root.dataset.theme},get preference(){return saved},toggle(){saved=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mt-theme-preference',saved)}catch{}apply();return saved},onSystemChange(fn){const change=()=>{if(!saved){apply();fn()}};if(query?.addEventListener)query.addEventListener('change',change);else if(query?.addListener)query.addListener(change);}}})();
 </script>
-<link rel="stylesheet" href="assets/mt-redesign/site.css?v=33"><link rel="stylesheet" href="assets/mt-redesign/mvp-card.css?v=2"></head>
+<link rel="stylesheet" href="assets/mt-redesign/site.css?v=33"><link rel="stylesheet" href="assets/mt-redesign/mvp-card.css?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Madrid Total"><link rel="manifest" href="/mt-app.webmanifest"><link rel="apple-touch-icon" href="/assets/mt-redesign/img/brand-c21c368cb57cb4.webp"><style>/* App shell: only active when installed or when preview mode is enabled. */
+.mt-app-dock,.mt-app-more{display:none}
+html.mt-app-mode{--mt-app-safe-bottom:env(safe-area-inset-bottom,0px);--mt-app-safe-top:env(safe-area-inset-top,0px);--mt-app-dock-space:calc(100px + var(--mt-app-safe-bottom));--mt-app-glass:rgba(250,250,252,.88);--mt-app-stroke:rgba(80,83,100,.15);--mt-app-ink:#212128;--mt-app-muted:#696971;--mt-app-selected:rgba(0,0,0,.075);--mt-app-gold:#8b692c}
+html.mt-app-mode[data-theme="dark"]{--mt-app-glass:rgba(28,28,32,.9);--mt-app-stroke:rgba(255,255,255,.13);--mt-app-ink:#f5f5f7;--mt-app-muted:#a6a6ad;--mt-app-selected:rgba(255,255,255,.12);--mt-app-gold:#e3c681}
+.mt-app-mode body{padding-bottom:var(--mt-app-dock-space);min-height:100dvh}
+.mt-app-mode .topbar{padding-top:var(--mt-app-safe-top);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);background:var(--mt-app-glass);border-color:var(--mt-app-stroke);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+.mt-app-mode .topbar .nav{min-height:62px;gap:10px}
+.mt-app-mode .topbar .navlinks,.mt-app-mode .topbar .menu,.mt-app-mode .topbar .nav-sub{display:none!important}
+.mt-app-mode .topbar .brand{font-size:18px;gap:10px;white-space:nowrap}
+.mt-app-mode .topbar .brand img{width:35px;height:35px;border-radius:11px}
+.mt-app-mode .topbar .nav-actions{margin-left:auto}
+.mt-app-mode main.shell{scroll-padding-bottom:var(--mt-app-dock-space)}
+.mt-app-mode [id].section,.mt-app-mode #mt-live-gallery{scroll-margin-top:calc(78px + var(--mt-app-safe-top))}
+.mt-app-mode .mt-app-dock{box-sizing:border-box;position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:center;width:min(610px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-width:none;bottom:calc(12px + var(--mt-app-safe-bottom));left:50%;transform:translateX(-50%);z-index:75;padding:6px;border:1px solid var(--mt-app-stroke);border-radius:29px;background:var(--mt-app-glass);box-shadow:0 12px 48px #0002,0 2px 10px #0001,inset 0 1px 0 #ffffff30;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+.mt-app-dock button,.mt-app-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:56px;padding:5px 1px;gap:4px;background:none;border:0;border-radius:22px;color:var(--mt-app-muted);font:inherit;font-size:10px;line-height:1.2;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .18s ease,color .18s ease,transform .18s ease}
+.mt-app-dock button:active,.mt-app-dock a:active{transform:scale(.95)}
+.mt-app-dock .mt-app-icon{height:24px;line-height:24px;font-size:24px;font-family:Arial,sans-serif;font-weight:500;display:block;letter-spacing:0}
+.mt-app-dock .mt-app-icon-grid{display:grid;grid-template-columns:repeat(2,8px);grid-template-rows:repeat(2,8px);gap:3px;line-height:1;align-content:center;justify-content:center}
+.mt-app-icon-grid i{border:1.8px solid currentColor;border-radius:2px}
+.mt-app-dock [aria-current="page"],.mt-app-dock button[aria-expanded="true"]{background:var(--mt-app-selected);color:var(--mt-app-ink);font-weight:750}
+.mt-app-dock [aria-current="page"] .mt-app-icon{color:var(--mt-app-gold)}
+.mt-app-mode .mt-app-more:not([hidden]){display:flex;position:fixed;inset:0;z-index:85;background:#0006;align-items:flex-end;justify-content:center;padding:14px 12px calc(14px + var(--mt-app-safe-bottom));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mt-app-more-panel{width:min(560px,100%);max-height:calc(80dvh - var(--mt-app-safe-top));overflow:auto;background:var(--mt-app-glass);border:1px solid var(--mt-app-stroke);border-radius:30px;padding:18px;box-shadow:0 18px 80px #0004;-webkit-backdrop-filter:blur(25px) saturate(1.4);backdrop-filter:blur(25px) saturate(1.4);color:var(--mt-app-ink)}
+.mt-app-more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:1px 3px}
+.mt-app-more-head h2{font-size:24px;letter-spacing:-.045em;margin:0;line-height:1.15}
+.mt-app-more-close{width:36px;height:36px;border:0;border-radius:50%;background:var(--mt-app-selected);color:var(--mt-app-ink);font-size:23px;line-height:1;cursor:pointer}
+.mt-app-more-links{display:grid;gap:5px}
+.mt-app-more-links a{color:var(--mt-app-ink);background:var(--mt-app-selected);display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:12px 16px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:650}
+.mt-app-more-links a span{color:var(--mt-app-muted);font-size:18px}
+.mt-app-mode .studio-tabs{display:none}
+.mt-app-mode #mt-review{bottom:calc(92px + var(--mt-app-safe-bottom))}
+.mt-app-mode .mt-app-preview-switch{display:inline-flex}
+.mt-app-preview-switch{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;min-height:38px;white-space:nowrap;border:1px solid var(--line,#aaa3);border-radius:12px;background:var(--paper,#fff);color:var(--text,#222);font-size:12px;font-weight:700;cursor:pointer}
+@media(max-width:760px){
+ .mt-app-mode .shell{width:calc(100% - 26px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));max-width:100%;margin-inline:auto}
+ .mt-app-mode .topbar .nav{min-height:56px}
+ .mt-app-mode .hero{margin-top:12px}
+ .mt-app-mode .pageintro{padding-top:20px}
+ .mt-app-mode .topbar .brand{font-size:16px}
+ .mt-app-mode .theme-toggle{width:38px;height:38px}
+ .mt-app-mode .mt-app-dock{border-radius:25px}
+}
+@media(max-width:360px){.mt-app-mode .topbar .brand{font-size:14px}.mt-app-mode .topbar .brand img{width:30px;height:30px}.mt-app-preview-switch{font-size:10px;padding:5px}.mt-app-dock button,.mt-app-dock a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mt-app-dock button,.mt-app-dock a{transition:none}}
+</style></head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
 <main class="shell">
@@ -50,5 +94,22 @@
 <script defer src="data/mt-season-2026-27.js?v=33"></script>
 <script defer src="assets/mt-redesign/site.js?v=33"></script>
 <script defer src="assets/mt-redesign/mvp-card.js?v=3"></script>
+<nav class="mt-app-dock" aria-label="Navegación de la app"><a href="#inicio" data-app-tab="inicio"><span class="mt-app-icon" aria-hidden="true">⌂</span><span>Inicio</span></a><a href="#mvps" data-app-tab="mvps"><span class="mt-app-icon" aria-hidden="true">★</span><span>MVP</span></a><a href="#entrenadores" data-app-tab="entrenadores"><span class="mt-app-icon" aria-hidden="true">▥</span><span>Entrenadores</span></a><a href="#quien-soy" data-app-tab="quien-soy"><span class="mt-app-icon" aria-hidden="true">◎</span><span>Quién soy</span></a><button type="button" data-app-more data-app-tab="more" aria-expanded="false" aria-controls="mt-app-more"><span class="mt-app-icon" aria-hidden="true">•••</span><span>Más</span></button></nav><div id="mt-app-more" class="mt-app-more" hidden><div class="mt-app-more-panel" role="dialog" aria-label="Más secciones" aria-modal="true"><div class="mt-app-more-head"><h2>Más</h2><button type="button" class="mt-app-more-close" aria-label="Cerrar">×</button></div><div class="mt-app-more-links"><a href="#redes">Redes sociales<span aria-hidden="true">›</span></a><a href="#impacto">Impacto<span aria-hidden="true">›</span></a><a href="#colaboraciones">Colaboraciones<span aria-hidden="true">›</span></a><a href="#fantasy">Fantasy<span aria-hidden="true">›</span></a></div></div></div><script>
+(()=>{const root=document.documentElement, dock=document.querySelector('.mt-app-dock'),sheet=document.querySelector('.mt-app-more'),more=document.querySelector('[data-app-more]'),preview=document.querySelector('.mt-app-preview-switch'),toggle=document.querySelector('.theme-toggle');
+ const media=matchMedia('(display-mode: standalone)'),isInstalled=()=>media.matches||navigator.standalone===true;
+ let simulated=false;function apply(){let on=simulated||isInstalled();root.classList.toggle('mt-app-mode',on);if(preview){preview.textContent=on?'Vista web':'Vista app';preview.setAttribute('aria-pressed',String(on))}if(!on)closeMore(false);sync()}
+ function closeMore(focus=true){sheet.hidden=true;more.setAttribute('aria-expanded','false');if(focus)more.focus()}
+ function openMore(){if(!sheet.hidden){closeMore();return}sheet.hidden=false;more.setAttribute('aria-expanded','true');sheet.querySelector('button').focus()}
+ function sync(){const hash=location.hash.slice(1)||'inicio',active=getAppActive(hash);dock.querySelectorAll('[data-app-tab]').forEach(b=>{if(b.dataset.appTab===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
+ more.addEventListener('click',openMore);sheet.querySelector('.mt-app-more-close').addEventListener('click',()=>closeMore());
+ sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('a'))closeMore(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){closeMore();e.preventDefault()}});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-app-tab]')||e.target.closest('[data-studio]'))setTimeout(sync,0)});
+ window.addEventListener('hashchange',()=>{closeMore(false);setTimeout(sync,0)});media.addEventListener?.('change',apply);
+ if(preview)preview.addEventListener('click',()=>{simulated=!simulated;apply()});
+ function getAppActive(hash){return ['inicio','mvps','entrenadores','quien-soy'].includes(hash)?hash:'more'}
+ apply();
+})();
+</script>
 </body></html>
 
