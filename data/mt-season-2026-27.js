@@ -334,7 +334,7 @@ const DATA = {
     "mourinho": "assets/mt-redesign/img/mourinho-7519bff75bede5.webp",
     "rmCrest": "assets/mt-redesign/img/rmCrest-6f5010b442e911.webp",
     "aboutSecond": "assets/mt-redesign/img/aboutSecond-a03a8c6c7c620e.webp",
-    "aboutCristiano": "assets/mt-redesign/img/aboutCristiano-126639e1a2131e.webp",
+    "aboutCristiano": "assets/mt-redesign/img/aboutCristiano-1602d6a062aea8.webp",
     "aboutFans": "assets/mt-redesign/img/aboutFans-03fc475d403520.webp",
     "liveCover": "assets/mt-redesign/img/liveCover-5164381b5d2e85.webp",
     "coachBrandOriginal": "assets/mt-redesign/img/coachBrandOriginal-d0061f0d9c4c72.webp"
