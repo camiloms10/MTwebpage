@@ -71,10 +71,10 @@ html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{background:line
 .mt-app-mode .mt-app-dock [data-liquid-near="true"] .mt-app-icon{transform:scale(1.06)}
 /* The Duo's narrow exterior display and landscape layouts use a trailing rail. */
 @media (max-width:520px),(orientation:landscape) {
- html.mt-app-mode{--mt-rail:calc(var(--mt-dock-w) + var(--mt-dock-gap) + env(safe-area-inset-right,0px));--mt-app-dock-space:calc(18px + var(--mt-app-safe-bottom))}
+ html.mt-app-mode{--mt-dock-right:max(6px,calc((env(safe-area-inset-right,0px) - var(--mt-dock-w)) / 2));--mt-rail:max(env(safe-area-inset-right,0px),calc(var(--mt-dock-w) + var(--mt-dock-gap) + var(--mt-dock-right)));--mt-rail-start:max(var(--mt-app-safe-top),clamp(0px,calc(5 * (env(safe-area-inset-right,0px) - 48px)),170px));--mt-rail-height:min(352px,calc(100dvh - var(--mt-rail-start) - var(--mt-app-safe-bottom) - 20px));--mt-app-dock-space:calc(18px + var(--mt-app-safe-bottom))}
  .mt-app-mode body{padding-right:var(--mt-rail);padding-bottom:var(--mt-app-dock-space)}
  .mt-app-mode .topbar{padding-right:0}
- .mt-app-mode .mt-app-dock{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;width:var(--mt-dock-w);height:min(352px,calc(100dvh - 22px - var(--mt-app-safe-top) - var(--mt-app-safe-bottom)));max-height:352px;left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:50%;bottom:auto;transform:translateY(-50%);border-radius:29px}
+ .mt-app-mode .mt-app-dock{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;width:var(--mt-dock-w);height:var(--mt-rail-height);max-height:352px;left:auto;right:var(--mt-dock-right);top:max(calc((100dvh - var(--mt-rail-height)) / 2),calc(var(--mt-rail-start) + 8px));bottom:auto;transform:none;border-radius:29px}
  .mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{min-height:0;height:100%;padding:3px 0;font-size:9px;border-radius:23px;gap:4px}
  .mt-app-mode .mt-app-dock .mt-app-icon{font-size:23px;line-height:23px;height:23px}
  .mt-app-mode .mt-app-more:not([hidden]){align-items:center;justify-content:flex-end;padding-right:calc(var(--mt-rail) + 10px)}
