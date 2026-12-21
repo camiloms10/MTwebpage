@@ -316,7 +316,8 @@ const DATA = {
     "Arsenal": "assets/mt-redesign/img/logo-547a586e283707.webp",
     "Osasuna": "assets/mt-redesign/img/logo-eef4055d1e99f3.webp",
     "Liga": "assets/mt-redesign/img/logo-79084ad695f693.webp",
-    "UCL": "assets/mt-redesign/img/logo-a5a706fb444112.webp"
+    "UCL": "assets/mt-redesign/img/logo-a5a706fb444112.webp",
+    "RC Deportivo": "assets/mt-redesign/img/logo-rc-deportivo.webp"
   },
   "ids": [
     15,
