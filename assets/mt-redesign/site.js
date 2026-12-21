@@ -133,12 +133,14 @@ function renderMVP(){
  let rank=x=>list.findIndex(p=>p.v===x.v)+1;
  $('#rank-context').textContent=label+' · '+subset.length+(subset.length===1?' partido · ':' partidos · ')+(lead>1?'Liderato compartido':'Líder de MVPs');
  $('#rank-title').textContent=competition==='all'?'Ranking de temporada 2026/27':'Ranking 2026/27 · '+label;
- $('#top-three').innerHTML=list.slice(0,3).map(x=>`<article class="surface mvp-card ${x.v===max?'leader':''}">${photo(x.i,'portrait')}<div class="mvp-rank">${x.v===max?'★ 01 · '+(lead>1?'COLÍDER':'LÍDER'):String(rank(x)).padStart(2,'0')+' · POSICIÓN'}</div><div class="num">${x.v}<small> MVP</small></div><h3>${esc(x.n)}</h3><small class="mt-origin">madridtotal.mx</small></article>`).join('');
- $('#ranking').innerHTML='<div class="ranking-head" aria-hidden="true"><span>#</span><span>Jugador</span>'+rankingColumnHeads()+'<span>Total</span></div>'+list.map(x=>`<div class="ranking-row"><span class="rank-label ${x.v===max?'gold':''}">${String(rank(x)).padStart(2,'0')}</span><div class="player">${photo(x.i)}<div class="playerinfo"><b>${esc(x.n)}</b><div class="progress"><i style="width:${x.v/max*100}%"></i></div><small class="mt-origin">madridtotal.mx</small></div></div>${rankingBreakdown(x.i,subset)}<span class="count" aria-label="${x.v} MVPs en total">${x.v}</span></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
+ $('#top-three').innerHTML=list.slice(0,3).map(x=>`<article class="surface mvp-card ${x.v===max?'leader':''}" role="button" tabindex="0" data-history-player="${x.i}" aria-label="Ver partidos MVP de ${esc(x.n)}" aria-pressed="${historyPlayer===String(x.i)}">${photo(x.i,'portrait')}<div class="mvp-rank">${x.v===max?'★ 01 · '+(lead>1?'COLÍDER':'LÍDER'):String(rank(x)).padStart(2,'0')+' · POSICIÓN'}</div><div class="num">${x.v}<small> MVP</small></div><h3>${esc(x.n)}</h3><small class="mt-origin">madridtotal.mx</small></article>`).join('');
+ $('#ranking').innerHTML='<div class="ranking-head" aria-hidden="true"><span>#</span><span>Jugador</span>'+rankingColumnHeads()+'<span>Total</span></div>'+list.map(x=>`<div class="ranking-row" role="button" tabindex="0" data-history-player="${x.i}" aria-label="Ver partidos MVP de ${esc(x.n)}" aria-pressed="${historyPlayer===String(x.i)}"><span class="rank-label ${x.v===max?'gold':''}">${String(rank(x)).padStart(2,'0')}</span><div class="player">${photo(x.i)}<div class="playerinfo"><b>${esc(x.n)}</b><div class="progress"><i style="width:${x.v/max*100}%"></i></div><small class="mt-origin">madridtotal.mx</small></div></div>${rankingBreakdown(x.i,subset)}<span class="count" aria-label="${x.v} MVPs en total">${x.v}</span></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
  const select=$('#mvp-player-filter');
  if(historyPlayer!=='all'&&!subset.some(m=>String(m[3])===historyPlayer))historyPlayer='all';
  select.innerHTML='<option value="all">Todos los jugadores</option>'+list.map(x=>'<option value="'+x.i+'">'+esc(x.n)+'</option>').join('');select.value=historyPlayer;
  const matchSubset=historyPlayer==='all'?subset:subset.filter(m=>String(m[3])===historyPlayer);
+ $('#match-title').textContent=historyPlayer==='all'?'Partido a partido':'MVP de '+DATA.players[Number(historyPlayer)];
+ $$('[data-history-player]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.historyPlayer===historyPlayer)));
  $('#matches').innerHTML=[...matchSubset].reverse().map(([c,j,r,p,d,poll])=>`<div class="game-row"><div class="identity">${emblem(c)}<span>${c==='Liga'?'LaLiga':'UCL'} · Fecha ${j}<small class="match-date">${d}</small>${mvpTab==='comunidad'&&poll?`<small class="match-date"><a href="${esc(poll.url)}" target="_blank" rel="noopener noreferrer">Encuesta en X ↗</a> · ${esc(poll.percent)} % de ${esc(poll.votes)} votos</small>`:''}<small class="mt-origin">madridtotal.mx</small></span></div><div class="match-opponent-and-score"><div class="identity">${emblem(r)}<span>${esc(r)}</span></div>${matchScore(c,j,r)}</div><div class="player"><button type="button" class="mt-mvp-open" data-mvp-card="${esc(mvpTab+'-'+c.toLowerCase()+'-'+j)}" aria-label="Ver tarjeta MVP de ${esc(DATA.players[p])}" title="Ver tarjeta MVP"><b>${esc(DATA.players[p])}</b><span aria-hidden="true">↗</span></button>${photo(p)}</div></div>`).join('')+'<div class="mt-origin-table">madridtotal.mx</div>';
  $('#match-summary').textContent=(historyPlayer==='all'?'':DATA.players[Number(historyPlayer)]+' · ')+matchSubset.length+' '+(matchSubset.length===1?'partido registrado':'partidos registrados')+' · '+label+'.';
 }
@@ -146,6 +148,21 @@ function activate(sel,el){$$(sel).forEach(b=>{b.classList.toggle('active',b===el
 $$('[data-comp]').forEach(b=>b.addEventListener('click',()=>{competition=b.dataset.comp;activate('[data-comp]',b);renderMVP()}));
 $$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{mvpTab=b.dataset.tab;activate('[data-tab]',b);renderMVP()}));
 $('#mvp-player-filter').addEventListener('change',e=>{historyPlayer=e.target.value;renderMVP()});
+function jumpToMVPHistory(player){
+ if(!mvpRows(mvpTab).some(m=>(competition==='all'||m[0]===competition)&&String(m[3])===player))return;
+ historyPlayer=player;renderMVP();
+ requestAnimationFrame(()=>{
+   const target=$('#history-controls');
+   $('#mvp-player-filter').focus({preventScroll:true});
+   target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ });
+}
+['#top-three','#ranking'].forEach(sel=>{
+ const group=$(sel);
+ group.addEventListener('click',e=>{const item=e.target.closest('[data-history-player]');if(item)jumpToMVPHistory(item.dataset.historyPlayer)});
+ group.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const item=e.target.closest('[data-history-player]');if(item){e.preventDefault();jumpToMVPHistory(item.dataset.historyPlayer)}});
+});
+
 renderMVP();
 const coach=DATA.coach;
 const pct=(n,total)=>(n/total*100).toFixed(1);
@@ -193,24 +210,57 @@ window.addEventListener('hashchange',route);route();
  }catch(e){/* Keep visible fallback if network is unavailable. */}
 })();
 
-/* Public match album. The editor and unpublished drafts stay outside the repository. */
-(()=> {
- const $=s=>document.querySelector(s), grid=$('#mt-gallery-grid'), stage=$('#mt-live-stage'), controls=$('#mt-live-controls');
- if(!grid||!stage)return;
- const safeSrc=s=>typeof s==='string'&&(/^(?:assets\/|images\/)[a-zA-Z0-9_./-]+$/.test(s))&&!s.includes('..');
- const entries=(Array.isArray(DATA.experiences)?DATA.experiences:[]).filter(e=>e&&Array.isArray(e.photos)&&e.photos.some(safeSrc)).map(e=>({...e,photos:e.photos.filter(safeSrc)}));
- const photos=[{src:DATA.assets.aboutSecond,alt:'Madrid Total en el Santiago Bernabéu'},{src:DATA.assets.liveCover,alt:'Madrid Total durante el Mundial'},...entries.flatMap(e=>e.photos.map(src=>({src,alt:e.home+' vs '+e.away})))];
- const slides=photos.filter((e,i)=>photos.findIndex(x=>x.src===e.src)===i);
- let page=0;const pages=Math.ceil(slides.length/2);
- const show=()=>{page=(page+pages)%pages;let start=Math.min(page*2,slides.length-2);stage.querySelectorAll('img').forEach((im,i)=>{const slide=slides[start+i];if(slide){im.src=slide.src;im.alt=slide.alt}});controls.hidden=pages<2;$('#mt-live-count').textContent=(page+1)+' / '+pages};
- $('#mt-live-prev').onclick=()=>{page--;show()};$('#mt-live-next').onclick=()=>{page++;show()};
- let start=null;stage.addEventListener('touchstart',e=>{start=e.changedTouches[0]},{passive:true});stage.addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){page+=dx<0?1:-1;show()}start=null},{passive:true});
- show();
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- if(!entries.length){grid.innerHTML='<article class="surface mt-gallery-empty"><h4>Próximamente</h4><p>Mi álbum de partidos estará disponible conforme comparta nuevas experiencias.</p></article>';return}
- grid.innerHTML=entries.map((e,i)=>'<button type="button" class="surface mt-gallery-card" data-match="'+i+'"><div class="mt-gallery-cover"><img loading="lazy" src="'+esc(e.photos[0])+'" alt="'+esc(e.home+' vs '+e.away)+'"><span class="mt-photo-origin">madridtotal.mx</span>'+(e.photos.length>1?'<span class="mt-gallery-example">'+e.photos.length+' fotos</span>':'')+'</div><div class="mt-gallery-info"><time>'+esc(e.date)+'</time><h4>'+esc(e.home)+' vs '+esc(e.away)+'</h4><span class="mt-gallery-score">'+esc(e.score)+'</span><small>'+esc(e.venue)+'</small></div></button>').join('');
- let match=null,idx=0;const dialog=$('#mt-gallery-dialog'),photo=$('#mt-gallery-photo-view');
- const showPhoto=()=>{photo.src=match.photos[idx];photo.alt=match.home+' vs '+match.away;$('#mt-gallery-photo-counter').textContent=(idx+1)+' / '+match.photos.length;$('#mt-gallery-prev').disabled=idx===0;$('#mt-gallery-next').disabled=idx===match.photos.length-1};
- grid.onclick=e=>{const b=e.target.closest('[data-match]');if(!b)return;match=entries[Number(b.dataset.match)];idx=0;$('#mt-gallery-dialog-title').textContent=match.home+' vs '+match.away+' · '+match.score;showPhoto();dialog.showModal()};
- $('#mt-gallery-prev').onclick=()=>{if(idx>0){idx--;showPhoto()}};$('#mt-gallery-next').onclick=()=>{if(idx<match.photos.length-1){idx++;showPhoto()}};$('#mt-gallery-close').onclick=()=>dialog.close();
+/* Published personal match album and photo carousel. */
+(()=>{
+const $=s=>document.querySelector(s),grid=$('#mt-gallery-grid'),stage=$('#mt-live-stage'),dialog=$('#mt-gallery-dialog');
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const safe=s=>typeof s==='string'&&/^(?:assets\/|images\/)[a-zA-Z0-9_./-]+$/.test(s)&&!s.includes('..')?s:'';
+const asset=p=>p.startsWith('asset:')?DATA.assets[p.slice(6)]:p;
+const records=(DATA.experiences||[]).map((e,i)=>({...e,id:'published-'+i,photos:e.photos.map(asset).filter(safe)}));
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+const match=e=>e.home+' vs '+e.away;
+const logo=e=>DATA.logos[e.compKey]||DATA.galleryLogos[e.compKey];
+const fan=e=>e.fanKey==='rm'?DATA.assets.rmCrest:DATA.galleryLogos[e.fanKey];
+const goals=e=>'<div class="mt-gallery-goals">'+[['home',e.home],['away',e.away]].map(([side,name])=>'<div><b>'+esc(name)+'</b><span>'+esc((e.goals[side]||[]).join(' · ')||'Sin goles')+'</span></div>').join('')+'</div>';
+const badges=e=>'<div class="mt-gallery-badges"><div class="mt-gallery-comp"><img src="'+safe(logo(e))+'" alt=""><span>'+esc(e.competition)+'</span></div><div class="mt-gallery-fan fan-'+esc(e.fanKey)+'"><img src="'+safe(fan(e))+'" alt=""><span>'+esc(e.fanName)+'</span></div></div>';
+const marker=e=>e.milestone?'<div class="mt-gallery-milestone"><strong>974 · 975</strong><span>Goles de Cristiano que vi en persona</span></div>':'';
+grid.innerHTML=records.map(e=>'<button type="button" class="surface mt-gallery-card" data-gallery-id="'+e.id+'"><div class="mt-gallery-cover '+(e.away==='Levante'?'mt-gallery-wide':'')+'"><img loading="lazy" src="'+e.photos[0]+'" alt="'+esc(match(e))+'"><span class="mt-photo-origin">madridtotal.mx</span><span class="mt-gallery-example">'+e.photos.length+' '+(e.photos.length===1?'foto':'fotos')+'</span></div><div class="mt-gallery-info"><time>'+date(e.date)+'</time>'+badges(e)+'<h4>'+esc(e.title)+'</h4><p class="mt-gallery-match">'+esc(match(e))+'</p><span class="mt-gallery-score">'+esc(e.score)+'</span>'+goals(e)+'<small>'+esc(e.venue)+'</small>'+marker(e)+(e.note?'<p class="mt-gallery-note">'+esc(e.note)+'</p>':'')+'</div></button>').join('');
+let current=null,idx=0;
+function updatePhoto(){
+ const im=$('#mt-gallery-photo-view');im.src=current.photos[idx];im.alt=match(current)+' · Foto '+(idx+1);
+ $('#mt-gallery-photo-counter').textContent=(idx+1)+' de '+current.photos.length;
+ $('#mt-gallery-prev').disabled=idx===0;$('#mt-gallery-next').disabled=idx===current.photos.length-1;
+ $('#mt-gallery-thumbs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===idx?'true':'false'));
+}
+function open(e,i=0){
+ current=e;idx=i;$('#mt-gallery-dialog-title').textContent=match(e)+' · '+e.score;
+ $('#mt-gallery-dialog-meta').innerHTML='<span>'+esc(date(e.date))+' · '+esc(e.venue)+'</span>'+goals(e);
+ $('#mt-gallery-thumbs').innerHTML=e.photos.length>1?e.photos.map((p,j)=>'<button type="button" data-photo="'+j+'" aria-label="Foto '+(j+1)+'"><img src="'+p+'" alt=""></button>').join(''):'';
+ updatePhoto();if(!dialog.open)dialog.showModal();
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-gallery-id]');if(b){const r=records.find(x=>x.id===b.dataset.galleryId);if(r)open(r)}});
+$('#mt-gallery-prev').onclick=()=>{if(current&&idx>0){idx--;updatePhoto()}};
+$('#mt-gallery-next').onclick=()=>{if(current&&idx<current.photos.length-1){idx++;updatePhoto()}};
+$('#mt-gallery-close').onclick=()=>dialog.close();
+$('#mt-gallery-thumbs').onclick=e=>{const b=e.target.closest('[data-photo]');if(b){idx=Number(b.dataset.photo);updatePhoto()}};
+dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#mt-gallery-next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#mt-gallery-prev').click()}});
+let touch=null;$('#mt-gallery-photo-view').addEventListener('touchstart',e=>{touch=e.changedTouches[0].clientX},{passive:true});
+$('#mt-gallery-photo-view').addEventListener('touchend',e=>{if(touch===null)return;const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>45)$(dx<0?'#mt-gallery-next':'#mt-gallery-prev').click();touch=null},{passive:true});
+const photos=records.flatMap(e=>e.photos.map((src,i)=>({e,i,src})));
+const groups=records.filter(e=>e.photos.length);
+stage.innerHTML=groups.map((e,j)=>'<button type="button" class="mt-live-slide" data-slide="'+j+'" aria-label="Ver '+e.photos.length+' '+(e.photos.length===1?'foto':'fotos')+' de '+esc(match(e))+'"><img draggable="false" loading="lazy" src="'+e.photos[0]+'" alt="'+esc(match(e))+'"><span class="mt-live-caption"><strong>'+esc(e.fanKey==='cr7'?'Cristiano · '+e.away:match(e))+'</strong><small>'+date(e.date)+'</small></span>'+(e.photos.length>1?'<span class="mt-live-group-count">'+e.photos.length+' fotos</span>':'')+'</button>').join('');
+const count=$('#mt-live-count'),progress=$('#mt-live-progress'),prev=$('#mt-live-prev'),next=$('#mt-live-next');
+count.textContent=records.length+' partidos · '+photos.length+' fotos';
+function sync(){const max=stage.scrollWidth-stage.clientWidth;const ratio=max>0?stage.scrollLeft/max:0;progress.style.width=(max>0?Math.min(100,Math.max(15,15+ratio*85)):100)+'%';prev.disabled=stage.scrollLeft<2;next.disabled=stage.scrollLeft>=max-2}
+function step(dir){const s=stage.querySelector('.mt-live-slide');if(s)stage.scrollBy({left:dir*(s.offsetWidth+12),behavior:'smooth'})}
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+stage.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
+let drag=null,suppress=false;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,left:stage.scrollLeft,moved:false};suppress=false});
+window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5){drag.moved=true;stage.classList.add('dragging');stage.scrollLeft=drag.left-dx}});
+window.addEventListener('pointerup',()=>{if(!drag)return;suppress=drag.moved;drag=null;stage.classList.remove('dragging');if(suppress)setTimeout(()=>suppress=false,100)});
+stage.addEventListener('click',e=>{if(suppress){e.preventDefault();return}const b=e.target.closest('[data-slide]');if(b){const p=groups[Number(b.dataset.slide)];if(p)open(p,0)}});
+if(window.ResizeObserver)new ResizeObserver(sync).observe(stage);
+requestAnimationFrame(sync);
 })();
+

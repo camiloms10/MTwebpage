@@ -333,7 +333,7 @@ const DATA = {
     "handshake": "assets/mt-redesign/img/handshake-f93077a1bdfcbf.webp",
     "mourinho": "assets/mt-redesign/img/mourinho-7519bff75bede5.webp",
     "rmCrest": "assets/mt-redesign/img/rmCrest-6f5010b442e911.webp",
-    "aboutSecond": "assets/mt-redesign/img/aboutSecond-a03a8c6c7c620e.webp",
+    "aboutSecond": "assets/mt-redesign/img/album-aboutsecond-d1870f4e1617.webp",
     "aboutCristiano": "assets/mt-redesign/img/aboutCristiano-1602d6a062aea8.webp",
     "aboutFans": "assets/mt-redesign/img/aboutFans-03fc475d403520.webp",
     "liveCover": "assets/mt-redesign/img/liveCover-5164381b5d2e85.webp",
@@ -431,7 +431,165 @@ const DATA = {
       ]
     ]
   },
-  "experiences": [],
+  "experiences": [
+    {
+      "home": "Portugal",
+      "away": "Uzbekistán",
+      "score": "5 – 0",
+      "date": "2026-06-23",
+      "venue": "Estadio de Houston · Houston, EE. UU.",
+      "title": "Primera vez que vi un gol de Cristiano Ronaldo en persona y fueron dos",
+      "competition": "Mundial 2026 · Fase de grupos",
+      "note": "Fue la primera vez que vi a Cristiano Ronaldo marcar un gol en vivo y, gracias a Dios, marcó dos. Vi en persona los goles 974 y 975 de su carrera.",
+      "photos": [
+        "assets/mt-redesign/img/liveCover-5164381b5d2e85.webp"
+      ],
+      "compKey": "world",
+      "fanKey": "cr7",
+      "fanName": "Cristiano Ronaldo",
+      "milestone": true,
+      "goals": {
+        "home": [
+          "Cristiano Ronaldo 6′, 39′",
+          "Nuno Mendes 17′",
+          "Abduvohid Nematov 60′ (autogol)",
+          "Rafael Leão 87′"
+        ],
+        "away": []
+      },
+      "source": "https://fdp.fifa.org/assetspublic/ce281/r12512/pdf/FullTimeMatchReport-English.pdf"
+    },
+    {
+      "home": "Portugal",
+      "away": "RD Congo",
+      "score": "1 – 1",
+      "date": "2026-06-17",
+      "venue": "Estadio de Houston · Houston, EE. UU.",
+      "title": "Vi a Cristiano Ronaldo en el Mundial",
+      "competition": "Mundial 2026 · Fase de grupos",
+      "note": "Otra experiencia viendo a Cristiano en directo.",
+      "photos": [
+        "assets/mt-redesign/img/album-2026-06-17-1-ba0c12d74814.webp"
+      ],
+      "compKey": "world",
+      "fanKey": "cr7",
+      "fanName": "Cristiano Ronaldo",
+      "goals": {
+        "home": [
+          "João Neves 6′"
+        ],
+        "away": [
+          "Yoane Wissa 45+5′"
+        ]
+      },
+      "source": "https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026/articles/portugal-rd-congo-melhores-momentos-resumo-grupo-k"
+    },
+    {
+      "home": "Pumas",
+      "away": "Cruz Azul",
+      "score": "1 – 2",
+      "date": "2026-05-24",
+      "venue": "Estadio Olímpico Universitario · CDMX",
+      "title": "La final de Pumas en CU",
+      "competition": "Liga MX · Final del Clausura 2026 (vuelta)",
+      "note": "Viví la final desde las gradas de Ciudad Universitaria.",
+      "photos": [
+        "assets/mt-redesign/img/album-2026-05-24-1-c48baa29bf8f.webp"
+      ],
+      "compKey": "mx",
+      "fanKey": "pumas",
+      "fanName": "Pumas UNAM",
+      "goals": {
+        "home": [
+          "Robert Morales 31′"
+        ],
+        "away": [
+          "Rubén Duarte 54′ (autogol)",
+          "Rodolfo Rotondi 90+5′"
+        ]
+      },
+      "source": "https://cfcruzazul.com/cronica-pumas-cruz-azul-liga-mx-final-vuelta-cl26/"
+    },
+    {
+      "home": "Real Madrid",
+      "away": "Rayo Vallecano",
+      "score": "2 – 1",
+      "date": "2026-02-01",
+      "venue": "Santiago Bernabéu · Madrid, España",
+      "title": "El Real Madrid en el Bernabéu",
+      "competition": "LaLiga · Jornada 22",
+      "compKey": "Liga",
+      "fanKey": "rm",
+      "fanName": "Real Madrid",
+      "photos": [
+        "assets/mt-redesign/img/album-2026-02-01-1-70d000f50bb8.webp",
+        "assets/mt-redesign/img/album-2026-02-01-2-b33986efb956.webp"
+      ],
+      "goals": {
+        "home": [
+          "Vinícius Jr. 15′",
+          "Kylian Mbappé 90+10′ (penal)"
+        ],
+        "away": [
+          "Jorge de Frutos 49′"
+        ]
+      },
+      "source": "https://www.laliga.com/es-MX/partido/temporada-2025-2026-laliga-ea-sports-real-madrid-rayo-vallecano-22"
+    },
+    {
+      "home": "Real Madrid",
+      "away": "Mónaco",
+      "score": "6 – 1",
+      "date": "2026-01-20",
+      "venue": "Santiago Bernabéu · Madrid, España",
+      "title": "Mi primer partido de Champions League",
+      "competition": "Champions League · Jornada 7",
+      "compKey": "UCL",
+      "fanKey": "rm",
+      "fanName": "Real Madrid",
+      "photos": [
+        "assets/mt-redesign/img/album-aboutsecond-d1870f4e1617.webp",
+        "assets/mt-redesign/img/album-2026-01-20-2-4bc92d379f70.webp",
+        "assets/mt-redesign/img/album-2026-01-20-3-089160c065fb.webp"
+      ],
+      "goals": {
+        "home": [
+          "Kylian Mbappé 5′, 26′",
+          "Franco Mastantuono 51′",
+          "Thilo Kehrer 55′ (autogol)",
+          "Vinícius Jr. 63′",
+          "Jude Bellingham 80′"
+        ],
+        "away": [
+          "Jordan Teze 72′"
+        ]
+      },
+      "source": "https://www.uefa.com/newsfiles/UCL/2026/2046011_TS.pdf"
+    },
+    {
+      "home": "Real Madrid",
+      "away": "Levante",
+      "score": "2 – 0",
+      "date": "2026-01-17",
+      "venue": "Santiago Bernabéu · Madrid, España",
+      "title": "El Real Madrid en el Bernabéu",
+      "competition": "LaLiga · Jornada 20",
+      "compKey": "Liga",
+      "fanKey": "rm",
+      "fanName": "Real Madrid",
+      "photos": [
+        "assets/mt-redesign/img/album-2026-01-17-1-410fa229e669.webp"
+      ],
+      "goals": {
+        "home": [
+          "Kylian Mbappé 58′ (penal)",
+          "Raúl Asencio 65′"
+        ],
+        "away": []
+      },
+      "source": "https://www.laliga.com/partido/temporada-2025-2026-laliga-ea-sports-real-madrid-levante-ud-20"
+    }
+  ],
   "mvpPortraitsHD": {
     "5": "https://assets.realmadrid.com/is/image/realmadrid/BELLINGHAM_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
     "8": "https://assets.realmadrid.com/is/image/realmadrid/VALVERDE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
@@ -439,5 +597,12 @@ const DATA = {
     "10": "https://assets.realmadrid.com/is/image/realmadrid/MBAPPE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
     "15": "https://assets.realmadrid.com/is/image/realmadrid/ARDA_POSE_1500X2000?wid=1500&fmt=webp&qlt=92",
     "25": "https://assets.realmadrid.com/is/image/realmadrid/YAN-DIOMANDE_POSE_1500X2000?wid=1500&fmt=webp&qlt=92"
+  },
+  "galleryLogos": {
+    "world": "assets/mt-redesign/img/album-world-d123db87c3f4.png",
+    "mx": "assets/mt-redesign/img/album-mx-a8d1b93f74bd.png",
+    "pumas": "assets/mt-redesign/img/album-pumas-772c6a93b570.png",
+    "cr7": "assets/mt-redesign/img/aboutCristiano-1602d6a062aea8.webp"
   }
 };
+
