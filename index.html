@@ -121,7 +121,8 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
   const ratio=long?short/long:0;
   const iphone=/\biPhone\b/i.test(navigator.userAgent);
   const duo=iphone&&ratio>=0.64&&ratio<=0.76;
-  root.classList.toggle('mt-duo-device',duo);
+  const side=duo&&(innerWidth<=520||matchMedia('(orientation:landscape)').matches);
+  root.classList.toggle('mt-dock-side',side);
  }
  updateDuo();
  window.addEventListener('resize',updateDuo,{passive:true});
@@ -130,7 +131,109 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  window.visualViewport?.addEventListener('resize',updateDuo,{passive:true});
 })();
 </script>
-<link rel="stylesheet" href="assets/mt-redesign/premios.css?v=41"></head>
+<link rel="stylesheet" href="assets/mt-redesign/premios.css?v=41"><style id="mt-liquid-v42">
+/* v42 — compact trailing dock and luminous, elastic selection */
+html.mt-app-mode{
+ --mt-app-glass:rgba(247,248,251,.53);
+ --mt-dock-w:56px;
+ --mt-dock-gap:7px;
+ --mt-app-dock-space:calc(88px + var(--mt-app-safe-bottom));
+}
+html.mt-app-mode[data-theme="dark"]{--mt-app-glass:rgba(24,25,29,.57)}
+.mt-app-mode .mt-app-dock{
+ padding:4px;gap:2px;border-radius:32px;
+ background:linear-gradient(155deg,#ffffff25,transparent 65%),var(--mt-app-glass);
+ border:1px solid rgba(255,255,255,.66);
+ box-shadow:0 8px 30px #10132220,0 2px 6px #10132212,inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4;
+ -webkit-backdrop-filter:blur(23px) saturate(1.65);
+ backdrop-filter:blur(23px) saturate(1.65);
+ width:min(520px,calc(100% - 22px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+ bottom:calc(9px + var(--mt-app-safe-bottom));
+}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock{
+ background:linear-gradient(155deg,#ffffff0c,transparent 65%),var(--mt-app-glass);
+ border-color:#ffffff23;box-shadow:0 9px 32px #0005,inset 0 1px 1px #ffffff22,inset 0 -1px 1px #ffffff0b;
+}
+.mt-app-mode .mt-app-dock::before{
+ background:linear-gradient(145deg,#ffffff25,transparent 40%,transparent 75%,#ffffff13)
+}
+.mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock button{
+ min-height:51px;gap:3px;padding:4px 0;font-size:10px;letter-spacing:-.025em;font-weight:560;border-radius:26px;
+}
+.mt-app-mode .mt-app-dock .mt-app-icon{
+ display:grid;place-items:center;width:25px;height:25px;line-height:1;flex:none;
+}
+.mt-app-mode .mt-app-icon svg{width:24px;height:24px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.mt-app-mode .mt-app-dock [aria-current="page"] .mt-app-icon{color:var(--mt-app-gold)}
+.mt-app-mode .mt-app-dock [aria-current="page"]{font-weight:700}
+.mt-app-mode .mt-app-dock .mt-liquid-drop{
+ border:1px solid #ffffffa0;background:rgba(255,255,255,.40);
+ box-shadow:inset 0 1px 1px #fff9,0 1px 3px #00000009;
+}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock .mt-liquid-drop{
+ background:rgba(255,255,255,.095);border-color:#ffffff12;box-shadow:inset 0 1px 1px #ffffff14;
+}
+.mt-app-mode .mt-app-dock[data-liquid-lift="true"] .mt-liquid-drop{
+ background:#ffffff38;border-color:#ffffffa8;
+ box-shadow:0 12px 24px #1519272b,0 3px 8px #15192720,inset 0 0 9px #fff6;
+}
+html.mt-app-mode[data-theme="dark"] .mt-app-dock[data-liquid-lift="true"] .mt-liquid-drop{
+ background:#11121655;border-color:#ffffff40;box-shadow:0 12px 26px #0008,0 3px 8px #0005,inset 0 0 8px #ffffff25;
+}
+.mt-app-mode .mt-liquid-refraction{
+ background:linear-gradient(145deg,rgba(249,250,252,.80),rgba(235,237,243,.70));
+ -webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:blur(8px) saturate(1.8);
+}
+html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-gradient(145deg,rgba(25,26,30,.87),rgba(14,15,18,.79))}
+.mt-app-mode .mt-app-dock .mt-liquid-drop::before{
+ padding:1.5px;background:conic-gradient(from 15deg,transparent 0deg,#c6e7ff9c 34deg,#fff9 45deg,transparent 82deg,#d5b7ff65 114deg,transparent 149deg,#ffbd9770 177deg,#fff8 188deg,#9ad9ff85 211deg,transparent 246deg,#c3e1ff6a 277deg,transparent 330deg);
+}
+.mt-app-mode .mt-app-dock .mt-liquid-drop::after{
+ background:radial-gradient(ellipse at 24% 4%,#fff5,transparent 30%),radial-gradient(ellipse at 73% 97%,#d3ddff36,transparent 30%);
+ box-shadow:inset 0 0 3px #ffffff29;opacity:calc(.12 + var(--mt-lift)*.88);
+}
+/* Side mode is exclusive to Duo; the preview selector may explicitly emulate it. */
+html.mt-app-mode.mt-dock-side{
+ --mt-dock-w:55px;--mt-dock-gap:6px;
+ --mt-dock-right:max(5px,calc((env(safe-area-inset-right,0px) - var(--mt-dock-w)) / 2));
+ --mt-rail:max(env(safe-area-inset-right,0px),calc(var(--mt-dock-w) + var(--mt-dock-gap) + var(--mt-dock-right)));
+ --mt-app-dock-space:calc(12px + var(--mt-app-safe-bottom));
+ --mt-side-height:min(258px,calc(100dvh - var(--mt-app-safe-top) - var(--mt-app-safe-bottom) - 26px));
+}
+.mt-app-mode.mt-dock-side body{padding-right:var(--mt-rail);padding-bottom:var(--mt-app-dock-space)}
+.mt-app-mode.mt-dock-side .topbar{padding-right:0}
+.mt-app-mode.mt-dock-side .mt-app-dock{
+ grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:2px;padding:4px;
+ width:var(--mt-dock-w);height:var(--mt-side-height);max-height:none;
+ right:var(--mt-dock-right);left:auto;top:auto;bottom:calc(12px + var(--mt-app-safe-bottom));
+ transform:none;border-radius:32px;
+}
+.mt-app-mode.mt-dock-side .mt-app-dock a,.mt-app-mode.mt-dock-side .mt-app-dock button{
+ min-height:0;height:100%;padding:2px 0;gap:1px;font-size:8px;letter-spacing:-.03em;
+}
+.mt-app-mode.mt-dock-side .mt-app-dock a:not([aria-current="page"]) .mt-app-label,
+.mt-app-mode.mt-dock-side .mt-app-dock button:not([aria-current="page"]):not([aria-expanded="true"]) .mt-app-label{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.mt-app-mode.mt-dock-side .mt-app-dock .mt-app-icon svg{width:23px;height:23px}
+.mt-app-mode.mt-dock-side .mt-liquid-optic-item .mt-app-label{font-size:9px}
+.mt-app-mode.mt-dock-side .mt-app-more:not([hidden]){align-items:flex-end;justify-content:flex-end;padding-right:calc(var(--mt-rail) + 10px)}
+.mt-app-mode.mt-dock-side .mt-app-more-panel{max-width:420px}
+@media(max-height:350px){
+ html.mt-app-mode.mt-dock-side{--mt-side-height:min(230px,calc(100dvh - var(--mt-app-safe-top) - var(--mt-app-safe-bottom) - 18px))}
+ .mt-app-mode.mt-dock-side .mt-app-dock{bottom:calc(7px + var(--mt-app-safe-bottom))}
+}
+@media(max-width:520px){
+ .mt-app-mode.mt-dock-side .shell{width:calc(100% - 18px - env(safe-area-inset-left,0px));max-width:100%}
+ .mt-app-mode .mt-app-dock:not([data-liquid-lift="true"]) a,.mt-app-mode .mt-app-dock:not([data-liquid-lift="true"]) button{font-size:9px}
+}
+
+.mt-app-mode.mt-dock-side .mt-liquid-optic-item:not(.is-near) .mt-app-label{visibility:hidden}
+.mt-app-mode.mt-dock-side .mt-app-dock [aria-current="page"] .mt-app-label{max-width:100%;font-size:7.8px}
+.mt-app-mode .mt-app-dock a,.mt-app-mode .mt-app-dock svg{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+
+</style>
+</head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#premios" data-nav="premios">Premios MT</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
 <main class="shell">
@@ -180,7 +283,7 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
 <script defer src="assets/mt-redesign/site.js?v=41"></script>
 <script defer src="assets/mt-redesign/premios.js?v=41"></script>
 <script defer src="assets/mt-redesign/mvp-card.js?v=3"></script>
-<nav class="mt-app-dock" aria-label="Navegación de la app"><a href="#inicio" data-app-tab="inicio"><span class="mt-app-icon" aria-hidden="true">⌂</span><span>Inicio</span></a><a href="#mvps" data-app-tab="mvps"><span class="mt-app-icon" aria-hidden="true">★</span><span>MVP</span></a><a href="#entrenadores" data-app-tab="entrenadores"><span class="mt-app-icon" aria-hidden="true">▥</span><span>Entrenadores</span></a><a href="#quien-soy" data-app-tab="quien-soy"><span class="mt-app-icon" aria-hidden="true">◎</span><span>Quién soy</span></a><button type="button" data-app-more data-app-tab="more" aria-expanded="false" aria-controls="mt-app-more"><span class="mt-app-icon" aria-hidden="true">•••</span><span>Más</span></button></nav><div id="mt-app-more" class="mt-app-more" hidden><div class="mt-app-more-panel" role="dialog" aria-label="Más secciones" aria-modal="true"><div class="mt-app-more-head"><h2>Más</h2><button type="button" class="mt-app-more-close" aria-label="Cerrar">×</button></div><div class="mt-app-more-links"><a href="#premios">Premios MT<span aria-hidden="true">›</span></a><a href="#redes">Redes sociales<span aria-hidden="true">›</span></a><a href="#impacto">Impacto<span aria-hidden="true">›</span></a><a href="#colaboraciones">Colaboraciones<span aria-hidden="true">›</span></a><a href="#fantasy">Fantasy<span aria-hidden="true">›</span></a></div></div></div><script>
+<nav class="mt-app-dock" aria-label="Navegación de la app"><a draggable="false" href="#inicio" data-app-tab="inicio"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="mt-app-label">Inicio</span></a><a draggable="false" href="#mvps" data-app-tab="mvps"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></svg></span><span class="mt-app-label">MVP</span></a><a draggable="false" href="#entrenadores" data-app-tab="entrenadores"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 8h3v8h-3m17-8h-3v8h3"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="mt-app-label">Entrenadores</span></a><a draggable="false" href="#quien-soy" data-app-tab="quien-soy"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></span><span class="mt-app-label">Quién soy</span></a><button type="button" data-app-more data-app-tab="more" aria-expanded="false" aria-controls="mt-app-more"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.45" fill="currentColor" stroke="none"/></svg></span><span class="mt-app-label">Más</span></button></nav><div id="mt-app-more" class="mt-app-more" hidden><div class="mt-app-more-panel" role="dialog" aria-label="Más secciones" aria-modal="true"><div class="mt-app-more-head"><h2>Más</h2><button type="button" class="mt-app-more-close" aria-label="Cerrar">×</button></div><div class="mt-app-more-links"><a href="#premios">Premios MT<span aria-hidden="true">›</span></a><a href="#redes">Redes sociales<span aria-hidden="true">›</span></a><a href="#impacto">Impacto<span aria-hidden="true">›</span></a><a href="#colaboraciones">Colaboraciones<span aria-hidden="true">›</span></a><a href="#fantasy">Fantasy<span aria-hidden="true">›</span></a></div></div></div><script>
 (()=>{const root=document.documentElement, dock=document.querySelector('.mt-app-dock'),sheet=document.querySelector('.mt-app-more'),more=document.querySelector('[data-app-more]'),preview=document.querySelector('.mt-app-preview-switch'),toggle=document.querySelector('.theme-toggle');
  const media=matchMedia('(display-mode: standalone)'),isInstalled=()=>media.matches||navigator.standalone===true;
  let simulated=false;function apply(){let on=simulated||isInstalled();root.classList.toggle('mt-app-mode',on);if(preview){preview.textContent=on?'Vista web':'Vista app';preview.setAttribute('aria-pressed',String(on))}if(!on)closeMore(false);sync()}
@@ -197,8 +300,7 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  apply();
 })();
 </script>
-<script>
-(()=>{
+<script>(()=>{
  const root=document.documentElement,dock=document.querySelector('.mt-app-dock');if(!dock)return;
  const tabs=[...dock.querySelectorAll('[data-app-tab]')];if(!tabs.length)return;
  const drop=document.createElement('div');drop.className='mt-liquid-drop';drop.setAttribute('aria-hidden','true');
@@ -224,7 +326,7 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  function paint(g){
   drop.style.width=Math.max(1,g.w)+'px';drop.style.height=Math.max(1,g.h)+'px';
   drop.style.transform='translate3d('+g.x+'px,'+g.y+'px,0)';drop.style.opacity='1';
-  const lift=clamp(g.lift,0,1),scale=1+.17*lift;
+  const lift=clamp(g.lift,0,1),scale=1+.18*lift;
   drop.style.setProperty('--mt-lift',lift.toFixed(3));
   optics.style.transform='translate3d('+(g.w/2-(g.x+g.w/2)*scale)+'px,'+(g.h/2-(g.y+g.h/2)*scale)+'px,0) scale('+scale+')';
   if(lift>.015||pointer)dock.dataset.liquidLift='true';else delete dock.dataset.liquidLift;
@@ -232,7 +334,7 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  function step(t){
   raf=0;if(!target||!current)return;
   const dt=lastFrame?Math.min(32,t-lastFrame):16;lastFrame=t;
-  const smoothing=1-Math.exp(-dt/(pointer?24:54));
+  const smoothing=1-Math.exp(-dt/(pointer?20:58));
   let remain=0;for(const k of ['x','y','w','h','lift']){current[k]+=(target[k]-current[k])*smoothing;remain+=Math.abs(target[k]-current[k])*(k==='lift'?40:1);}
   if(remain<.2){current={...target};paint(current);lastFrame=0;return}
   paint(current);raf=requestAnimationFrame(step);
@@ -255,8 +357,8 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
   const now=e.timeStamp||performance.now(),coord=vertical?e.clientY:e.clientX;
   const delta=(coord-lastPointer)/Math.max(8,now-lastTime);velocity=velocity*.55+delta*.45;lastPointer=coord;lastTime=now;
   const stretch=reduced.matches?0:Math.min(19,Math.abs(velocity)*12);
-  let w=vertical?Math.max(box.w,box.h)*1.42-stretch*.14:Math.max(box.w+20,box.h*1.42)+stretch;
-  let h=vertical?Math.max(box.w,box.h)*1.42+stretch:Math.max(box.h*1.43,Math.min(box.w,84))-stretch*.14;
+  let w=vertical?Math.max(box.w,box.h)*1.62-stretch*.16:Math.max(box.w+18,box.h*1.50)+stretch;
+  let h=vertical?Math.max(box.w,box.h)*1.48+stretch:Math.max(box.h*1.52,Math.min(box.w,78))-stretch*.16;
   const ox=d.left+dock.clientLeft,oy=d.top+dock.clientTop,vw=window.innerWidth,vh=window.innerHeight;
   w=Math.min(w,vw-8);h=Math.min(h,vh-8);
   let cx=vertical?box.x+box.w/2:clamp(e.clientX-ox,box.w/2,dock.clientWidth-box.w/2);
@@ -267,6 +369,8 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  }
  function near(tab){nearest=tab;for(const t of tabs){if(t===tab)t.dataset.liquidNear='true';else delete t.dataset.liquidNear}copies.forEach((c,i)=>c.classList.toggle('is-near',tabs[i]===tab))}
  function clearNear(){for(const t of tabs)delete t.dataset.liquidNear;nearest=null;delete dock.dataset.liquidDrag}
+ dock.addEventListener('dragstart',e=>e.preventDefault());
+ dock.addEventListener('contextmenu',e=>{if(pointer)e.preventDefault()});
  dock.addEventListener('pointerdown',e=>{
   if(e.button!==0||!e.isPrimary||pointer||!root.classList.contains('mt-app-mode'))return;
   if(!e.target.closest('[data-app-tab]'))return;
@@ -296,7 +400,6 @@ html.mt-app-mode[data-theme="dark"] .mt-liquid-refraction{background:linear-grad
  if('ResizeObserver'in window)new ResizeObserver(()=>sync(true)).observe(dock);
  requestAnimationFrame(()=>sync(true));
 })();
-
 </script>
 </body></html>
 
