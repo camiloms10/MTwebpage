@@ -268,7 +268,7 @@ requestAnimationFrame(sync);
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const reviewing=()=>document.body.classList.contains('mt-review-active');
- document.querySelectorAll('.segmented').forEach(group=>{
+ const initGlass=()=>document.querySelectorAll('.segmented').forEach(group=>{
   if(group.dataset.glassReady)return;
   const buttons=[...group.querySelectorAll(':scope > button')];if(buttons.length<2)return;
   group.dataset.glassReady='true'; group.classList.add('mt-glass-control');
@@ -311,4 +311,6 @@ requestAnimationFrame(sync);
   if('ResizeObserver'in window)new ResizeObserver(sync).observe(group);
   window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener('resize',sync);requestAnimationFrame(sync);
  });
+ initGlass();
+ document.addEventListener('DOMContentLoaded',initGlass,{once:true});
 })();

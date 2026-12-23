@@ -270,3 +270,91 @@ html.aw-modal-open,html.aw-modal-open body{overflow:hidden!important}
   mask-composite:intersect;
 }
 #home-awards .aw-home-art{isolation:auto}
+
+/* Compact tournament, chosen by available content width, not device name. */
+#award-bracket{scroll-margin-top:90px}
+.aw-compact{display:none}
+#award-bracket.aw-narrow .aw-stage-header,#award-bracket.aw-narrow .aw-stage-rounds,#award-bracket.aw-narrow .aw-stage-foot{display:none}
+#award-bracket.aw-narrow .aw-stage{padding:16px 12px 14px;background:radial-gradient(ellipse at 50% 48%,#6e23533b,transparent 65%),#09090c}
+#award-bracket.aw-narrow .aw-compact{display:block;max-width:540px;margin:auto}
+.aw-compact-head{display:flex;align-items:center;gap:10px;padding:3px 3px 14px}
+.aw-compact-head .aw-compact-crest{width:39px;height:50px;object-fit:contain;flex:none}
+.aw-compact-title{min-width:0;flex:1;text-align:left}
+.aw-compact-title h3{font-weight:850;font-size:clamp(20px,5.3vw,28px);line-height:1.04;letter-spacing:-.055em;margin:0;color:#fff}
+.aw-compact-year{font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.04em;background:linear-gradient(105deg,#f3bdff,#ed5eb2,#ff585e,#ff8651,#f03cd6);background-clip:text;-webkit-background-clip:text;color:transparent}
+.aw-compact-head .aw-compact-logo{width:37px;height:49px;object-fit:contain;flex:none;opacity:.92}
+.aw-round-selector{display:grid;grid-template-columns:.85fr 1.15fr 1fr;gap:3px;border:1px solid #ffffff26;border-radius:19px;padding:4px;background:linear-gradient(155deg,#ffffff19,#ffffff08);box-shadow:inset 0 1px 1px #ffffff15,0 8px 20px #0003;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);margin:0 0 12px}
+.aw-round-selector button{min-width:0;border:1px solid transparent;border-radius:14px;min-height:40px;padding:6px 2px;background:transparent;color:#c2beca;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.aw-round-selector button[aria-selected=true]{background:linear-gradient(142deg,#ffffff32,#ffffff14);border-color:#ffffff2a;box-shadow:inset 0 1px 1px #ffffff24,0 3px 8px #0005;color:#fff}
+.aw-round-selector button:focus-visible,.aw-compact-match:focus-visible{outline:2px solid #ffc3eb;outline-offset:2px}
+.aw-round-panel[hidden]{display:none!important}
+.aw-compact-final{position:relative;display:block;width:100%;text-align:center;border-radius:22px;border:1px solid #eda1cd55;padding:12px 10px;background:radial-gradient(ellipse at 50% 100%,#a53b762b,transparent 65%),linear-gradient(150deg,#ffffff0b,#ffffff04);box-shadow:inset 0 1px 1px #ffffff0f,0 10px 28px #0004;color:#fff;cursor:pointer;font:inherit}
+.aw-compact-final:active,.aw-compact-match:active{transform:scale(.985)}
+.aw-compact-final-top{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:12px;font-weight:700;color:#dad5df}
+.aw-compact-final-top strong{font-size:15px;color:#fff;letter-spacing:-.025em}
+.aw-compact-final-top span{color:#ffc3eb;font-size:12px}
+.aw-compact-duel{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:4px;margin:11px 0 9px}
+.aw-compact-finalist{display:grid;justify-items:center;gap:7px;min-width:0;text-align:center;align-self:start}
+.aw-compact-finalist .aw-stage-face{width:min(100%,100px);max-width:100%;height:auto;aspect-ratio:1;border-radius:16px;box-shadow:0 4px 12px #0005}
+.aw-compact-finalist strong{display:block;max-width:100%;font-size:15px;font-weight:750;line-height:1.1;overflow-wrap:anywhere;min-height:2.2em;color:#fff}
+.aw-compact-finalist .aw-final-score{font-weight:850;font-size:19px;color:#ffc3eb}
+.aw-compact-vs{font-size:11px;font-weight:850;color:#c6b2c8;letter-spacing:.04em;align-self:center;transform:translateY(-15px)}
+.aw-compact-final-foot{display:flex;justify-content:center;align-items:center;gap:8px;border-top:1px solid #ffffff1a;padding:10px 0 1px;color:#f5b6df;font-weight:750;font-size:13px}
+.aw-compact-results{display:grid;gap:8px}
+.aw-compact-match{border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);color:#fff;width:100%;padding:9px 10px;cursor:pointer;font:inherit;text-align:left;display:grid;gap:6px}
+.aw-compact-match-head,.aw-compact-match-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#bab6c2;font-size:12px;font-weight:650}
+.aw-compact-match-foot{padding-top:3px;color:#f5b6df}
+.aw-compact-line{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0;padding:4px;border:1px solid transparent;border-radius:10px}
+.aw-compact-line .aw-stage-face{width:38px;max-width:38px;aspect-ratio:1;border-radius:9px}
+.aw-compact-line strong{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.aw-compact-line em{font-variant-numeric:tabular-nums;font-size:17px;font-style:normal;font-weight:800;white-space:nowrap;color:#c9c4d0}
+.aw-compact-line.is-winner{background:linear-gradient(100deg,#e774b41c,#a56ce31a);border-color:#ec9acd42}
+.aw-compact-line.is-winner em{color:#ffc3eb}
+.aw-compact-caption{font-size:12px;text-align:center;color:#c3bdca;margin:11px 0 0}
+.aw-compact-next{border:0;background:transparent;color:#f7b3e4;font:inherit;font-size:13px;font-weight:700;padding:8px 0 1px;cursor:pointer;display:block;margin:auto}
+@media(max-width:370px){.aw-round-selector button{font-size:12px}.aw-compact-head{gap:7px}.aw-compact-title h3{font-size:20px}.aw-compact-head .aw-compact-logo{width:31px}.aw-compact-finalist strong{font-size:14px}.aw-compact-line strong{font-size:13px}.aw-compact-final-top span{font-size:11px}}
+
+/* Award rounds use the same shared moving liquid lens as the MT controls,
+   with the dock's material, rim highlights and dark/light palette. */
+.aw-round-selector.segmented.mt-glass-control{
+ width:100%;max-width:100%;box-sizing:border-box;display:grid;grid-template-columns:.85fr 1.15fr 1fr;
+ gap:2px;padding:4px;margin:0 0 12px;border-radius:32px;
+ --glass-bg:var(--mt-app-glass,rgba(247,248,251,.53));
+ --glass-rim:#ffffffb0;--glass-text:var(--mt-app-muted,#53535e);--glass-active:var(--mt-app-ink,#202025);
+ --glass-lens:rgba(255,255,255,.48);
+ background:linear-gradient(155deg,#ffffff25,transparent 65%),var(--glass-bg);
+ border:1px solid rgba(255,255,255,.66);
+ box-shadow:0 8px 30px #10132220,0 2px 6px #10132212,inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4;
+ -webkit-backdrop-filter:blur(23px) saturate(1.65);backdrop-filter:blur(23px) saturate(1.65);
+}
+[data-theme="dark"] .aw-round-selector.segmented.mt-glass-control{
+ --glass-bg:var(--mt-app-glass,rgba(24,25,29,.57));--glass-rim:#ffffff20;
+ --glass-text:var(--mt-app-muted,#b7b7c0);--glass-active:var(--mt-app-ink,#fafafa);
+ --glass-lens:rgba(255,255,255,.09);
+ background:linear-gradient(155deg,#ffffff0c,transparent 65%),var(--glass-bg);
+ border-color:#ffffff23;box-shadow:0 9px 32px #0005,inset 0 1px 1px #ffffff22,inset 0 -1px 1px #ffffff0b;
+}
+.aw-round-selector.segmented.mt-glass-control > button{
+ min-width:0;min-height:44px;padding:8px 2px;font-size:13px;line-height:1.1;color:var(--glass-text);
+ font-weight:650;border:0;border-radius:999px;box-shadow:none;background:transparent!important;
+}
+.aw-round-selector.segmented.mt-glass-control > button.active,.aw-round-selector.segmented.mt-glass-control > button.mt-glass-hover{
+ color:var(--glass-active);font-weight:750;
+}
+.aw-round-selector.segmented.mt-glass-control[data-glass-lift="true"] > button.active:not(.mt-glass-hover){color:var(--glass-text)}
+.aw-round-selector.mt-glass-control>.mt-glass-lens{
+ box-sizing:border-box;border:1px solid #ffffffb0;
+ background:linear-gradient(155deg,#ffffff80,#ffffff30);
+ box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 3px #ffffff45,0 2px 6px #0001;
+}
+[data-theme="dark"] .aw-round-selector.mt-glass-control>.mt-glass-lens{
+ background:linear-gradient(155deg,#ffffff19,#ffffff09);border-color:#ffffff20;
+ box-shadow:inset 0 1px 2px #ffffff30,inset 0 -1px 3px #ffffff10,0 2px 6px #0003;
+}
+.aw-round-selector.mt-glass-control[data-glass-lift="true"]>.mt-glass-lens{
+ --lens-scale:1.10;background:var(--glass-lens);box-shadow:0 8px 24px #0002,0 2px 6px #0002,inset 0 1px 3px #fff9;
+}
+[data-theme="dark"] .aw-round-selector.mt-glass-control[data-glass-lift="true"]>.mt-glass-lens{
+ background:#15151bcc;box-shadow:0 8px 24px #0007,0 2px 6px #0005,inset 0 1px 3px #ffffff35;
+}
+@media(max-width:370px){.aw-round-selector.segmented.mt-glass-control>button{font-size:12px}}
