@@ -65,10 +65,51 @@ const tweet=m.url?'<div class="aw-tweet-status" id="aw-tweet-status" role="statu
 const panel=$('award-match-detail');const modal=$('aw-modal');previousFocus=document.activeElement;modal.hidden=false;document.documentElement.classList.add('aw-modal-open');panel.innerHTML='<div class="aw-detail-head"><div><div class="aw-detail-kicker">'+m.round+' · '+m.date+'</div><h2 id="aw-modal-title">'+names[m.a]+' vs '+(names[m.b]||'Por definir')+'</h2><span class="aw-detail-kicker">'+m.status+'</span></div><button class="aw-detail-x" type="button" aria-label="Cerrar información">×</button></div><div class="aw-detail-grid"><div class="aw-result"><div class="aw-versus">'+cards+'</div>'+metrics+'<div class="aw-detail-watermark">madridtotal.mx</div></div><aside class="aw-tweet"><h3>Encuesta original</h3>'+tweet+'</aside></div>';
 panel.querySelector('.aw-detail-x').onclick=close; panel.scrollTop=0;panel.querySelector('.aw-detail-x').focus({preventScroll:true}); if(m.id)loadTweet(m,$('aw-tweet-embed'));
 }
-function close(){if(!selected)return;selected=null;$('aw-modal').hidden=true;$('award-match-detail').innerHTML='';document.documentElement.classList.remove('aw-modal-open');document.querySelectorAll('.aw-stage-match').forEach(a=>{a.dataset.selected='false';a.querySelector('.aw-stage-open').setAttribute('aria-expanded','false')});previousFocus?.focus({preventScroll:true});previousFocus=null}
+function close(){if(!selected)return;selected=null;$('aw-modal').hidden=true;$('award-match-detail').innerHTML='';if(fullModal.hidden)document.documentElement.classList.remove('aw-modal-open');document.querySelectorAll('.aw-stage-match').forEach(a=>{a.dataset.selected='false';a.querySelector('.aw-stage-open').setAttribute('aria-expanded','false')});previousFocus?.focus({preventScroll:true});previousFocus=null}
+// Open the real, current full bracket in a separate interactive, zoomable overview.
+const fullTrigger=document.createElement('button');
+fullTrigger.type='button';fullTrigger.className='aw-full-trigger';fullTrigger.setAttribute('aria-haspopup','dialog');fullTrigger.setAttribute('aria-controls','aw-full-modal');
+fullTrigger.innerHTML='<span class="aw-full-icon" aria-hidden="true">▦</span> Bracket completo';
+compact.append(fullTrigger);
+const fullModal=document.createElement('div');fullModal.id='aw-full-modal';fullModal.hidden=true;
+fullModal.innerHTML='<section class="aw-full-dialog" role="dialog" aria-modal="true" aria-labelledby="aw-full-title"><header class="aw-full-head"><div><h2 id="aw-full-title">Bracket completo</h2><p>Jugador del Año · 2026</p></div><button type="button" class="aw-full-close" aria-label="Cerrar bracket">×</button></header><div class="aw-full-tools"><button type="button" data-aw-fit>Ver todo</button><div class="aw-full-zoom-group"><button type="button" data-aw-minus aria-label="Alejar">−</button><span class="aw-full-scale" aria-live="polite"></span><button type="button" data-aw-plus aria-label="Acercar">+</button></div></div><div class="aw-full-scroll" tabindex="0" aria-label="Cuadro eliminatorio desplazable"><div class="aw-full-fit"></div></div><p class="aw-full-tip">Toca un enfrentamiento para ver su encuesta. Amplía y desliza para recorrer el cuadro.</p></section>';
+$('aw-modal').before(fullModal);
+const fullScroll=fullModal.querySelector('.aw-full-scroll'),fullFit=fullModal.querySelector('.aw-full-fit'),fullClose=fullModal.querySelector('.aw-full-close'),fullMinus=fullModal.querySelector('[data-aw-minus]'),fullPlus=fullModal.querySelector('[data-aw-plus]');
+let fullBoard=null,fullZoom=1,fullAuto=true,fullPreviousFocus=null;
+function fitScale(){return Math.min(1,Math.max(.15,(fullScroll.clientWidth-2)/1040))}
+function renderFull(zoom,center=false){
+ if(!fullBoard||fullModal.hidden)return;
+ const old=fullZoom||1,oldWidth=fullFit.clientWidth;const x=(fullScroll.scrollLeft+fullScroll.clientWidth/2)/old,y=(fullScroll.scrollTop+fullScroll.clientHeight/2)/old;
+ fullZoom=Math.max(fitScale(),Math.min(1.4,zoom));fullBoard.style.transform='scale('+fullZoom+')';fullFit.style.width=Math.ceil(1040*fullZoom)+'px';fullFit.style.height=Math.ceil(fullBoard.offsetHeight*fullZoom)+'px';
+ fullModal.querySelector('.aw-full-scale').textContent=Math.round(fullZoom*100)+'%';fullMinus.disabled=fullZoom<=fitScale()+.005;fullPlus.disabled=fullZoom>=1.395;
+ if(center&&oldWidth){fullScroll.scrollLeft=Math.max(0,x*fullZoom-fullScroll.clientWidth/2);fullScroll.scrollTop=Math.max(0,y*fullZoom-fullScroll.clientHeight/2)}
+}
+function openFull(){
+ if(!fullModal.hidden)return;
+ fullPreviousFocus=document.activeElement;fullBoard=document.createElement('section');fullBoard.className='aw-stage aw-full-board';fullBoard.setAttribute('aria-label','Cuadro eliminatorio completo');
+ // Clone only the actual round cards and footer, no duplicate compact controls or IDs.
+ fullBoard.append(bracket.querySelector('.aw-stage-rounds').cloneNode(true),bracket.querySelector('.aw-stage-foot').cloneNode(true));
+ fullFit.replaceChildren(fullBoard);fullModal.hidden=false;document.documentElement.classList.add('aw-modal-open');fullAuto=true;fullZoom=1;renderFull(fitScale());fullScroll.scrollTo(0,0);fullClose.focus({preventScroll:true});requestAnimationFrame(()=>renderFull(fitScale()));
+}
+function closeFull(){
+ if(fullModal.hidden)return;if(selected)close();
+ fullModal.hidden=true;fullFit.replaceChildren();fullBoard=null;document.documentElement.classList.remove('aw-modal-open');fullPreviousFocus?.focus({preventScroll:true});fullPreviousFocus=null;
+}
+fullTrigger.addEventListener('click',openFull);fullClose.addEventListener('click',closeFull);
+fullModal.querySelector('[data-aw-fit]').addEventListener('click',()=>{fullAuto=true;renderFull(fitScale());fullScroll.scrollTo(0,0)});
+fullPlus.addEventListener('click',()=>{fullAuto=false;renderFull(fullZoom*1.3,true)});
+fullMinus.addEventListener('click',()=>{fullAuto=false;renderFull(fullZoom/1.3,true)});
+fullModal.addEventListener('click',e=>{if(e.target===fullModal){closeFull();return}const b=e.target.closest('[data-aw-detail]');if(b)show(b.dataset.awDetail)});
+window.addEventListener('resize',()=>{if(!fullModal.hidden)requestAnimationFrame(()=>renderFull(fullAuto?fitScale():fullZoom))},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(fullModal.hidden||selected)return;
+ if(e.key==='Escape'){e.preventDefault();closeFull();return}
+ if(e.key==='Tab'){const items=[...fullModal.querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(el=>el.getClientRects().length);if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0]?.focus()}}
+});
+
 $('award-bracket').addEventListener('click',e=>{let b=e.target.closest('[data-aw-detail]');if(b)show(b.dataset.awDetail)});
 $('aw-modal').addEventListener('click',e=>{if(e.target===$('aw-modal'))close()});
 document.querySelector('[data-aw-jump]').addEventListener('click',e=>{e.preventDefault();if(bracket.classList.contains('aw-narrow'))selectRound('f');(bracket.classList.contains('aw-narrow')?bracket:$('award-edition')).scrollIntoView({behavior:'smooth',block:'start'})});
-window.addEventListener('hashchange',()=>{if(location.hash!=='#premios')close()});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#premios'){close();closeFull()}});
 document.addEventListener('keydown',e=>{if(!selected)return;if(e.key==='Escape'){close();return}if(e.key==='Tab'){let items=[...$('award-match-detail').querySelectorAll('button,a[href],summary,iframe,[tabindex="0"]')].filter(el=>el.getClientRects().length);if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0]?.focus()}}});
 })();
