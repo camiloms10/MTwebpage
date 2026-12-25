@@ -396,3 +396,14 @@ html.aw-modal-open,html.aw-modal-open body{overflow:hidden!important}
 .aw-full-tip{padding:10px 14px;text-align:center;font-size:12px;color:#c6bdcf;line-height:1.4;margin:0}
 @media(max-width:460px){#aw-full-modal{padding:8px}.aw-full-dialog{border-radius:23px;max-height:100%}.aw-full-head{padding:13px}.aw-full-tools{padding:7px 9px}.aw-full-scroll{max-height:calc(100dvh - 160px)}.aw-full-tip{font-size:11px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){#aw-full-modal,.aw-full-trigger{animation:none;transition:none}}
+
+/* Ganador del año 2026 — diseño oficial de Madrid Total */
+.aw-champion-2026{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;gap:0;border-radius:28px;border:1px solid #ffffff28;background:linear-gradient(135deg,#201b27,#101016 70%);color:white;margin:20px 0 28px;container-type:inline-size;box-shadow:0 14px 40px #130b1b25}
+.aw-champion-art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;align-self:center}
+.aw-champion-info{min-width:0;padding:clamp(20px,4cqw,46px)}
+.aw-champion-kicker{color:#f4a1cb;text-transform:uppercase;font-weight:750;letter-spacing:.12em;font-size:clamp(10px,1.4cqw,13px)}
+.aw-champion-info h2{color:#fff;font-size:clamp(35px,6cqw,68px);font-weight:800;letter-spacing:-.055em;line-height:1.02;margin:10px 0 12px}
+.aw-champion-info p{color:#d1c8d8;font-size:clamp(14px,1.8cqw,18px);line-height:1.5;margin:0 0 22px}
+.aw-champion-scores{display:flex;justify-content:space-between;gap:16px;align-items:flex-end}.aw-champion-scores div{display:grid;gap:3px;min-width:0}.aw-champion-scores div:last-child{text-align:right}.aw-champion-scores strong{font-size:clamp(25px,4.2cqw,48px);line-height:1;color:#f9abd7;font-variant-numeric:tabular-nums}.aw-champion-scores div:last-child strong{color:#c0b7cc}.aw-champion-scores span{font-size:12px;color:#e9e1ee}.aw-champion-bar{height:8px;border-radius:999px;background:linear-gradient(to right,#ff94d5 0% 72%,#665e72 72% 100%);margin:12px 0}.aw-champion-info .aw-champion-total{font-size:13px;margin:0 0 18px}.aw-champion-link{display:inline-block;padding:11px 16px;border:1px solid #ffffff30;border-radius:999px;color:#fff;background:#ffffff13;font-size:13px;font-weight:700;text-decoration:none}.aw-champion-link:hover{background:#ffffff25}
+@container (max-width:600px){.aw-champion-info{grid-column:1/-1;padding:24px}.aw-champion-art{grid-column:1/-1}.aw-champion-info h2{font-size:39px}}
+@media(max-width:600px){.aw-champion-2026{grid-template-columns:1fr;border-radius:22px}.aw-champion-info{padding:24px}.aw-champion-art{grid-column:1}}
