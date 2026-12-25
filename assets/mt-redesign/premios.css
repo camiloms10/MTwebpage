@@ -407,3 +407,22 @@ html.aw-modal-open,html.aw-modal-open body{overflow:hidden!important}
 .aw-champion-scores{display:flex;justify-content:space-between;gap:16px;align-items:flex-end}.aw-champion-scores div{display:grid;gap:3px;min-width:0}.aw-champion-scores div:last-child{text-align:right}.aw-champion-scores strong{font-size:clamp(25px,4.2cqw,48px);line-height:1;color:#f9abd7;font-variant-numeric:tabular-nums}.aw-champion-scores div:last-child strong{color:#c0b7cc}.aw-champion-scores span{font-size:12px;color:#e9e1ee}.aw-champion-bar{height:8px;border-radius:999px;background:linear-gradient(to right,#ff94d5 0% 72%,#665e72 72% 100%);margin:12px 0}.aw-champion-info .aw-champion-total{font-size:13px;margin:0 0 18px}.aw-champion-link{display:inline-block;padding:11px 16px;border:1px solid #ffffff30;border-radius:999px;color:#fff;background:#ffffff13;font-size:13px;font-weight:700;text-decoration:none}.aw-champion-link:hover{background:#ffffff25}
 @container (max-width:600px){.aw-champion-info{grid-column:1/-1;padding:24px}.aw-champion-art{grid-column:1/-1}.aw-champion-info h2{font-size:39px}}
 @media(max-width:600px){.aw-champion-2026{grid-template-columns:1fr;border-radius:22px}.aw-champion-info{padding:24px}.aw-champion-art{grid-column:1}}
+
+/* The overall champion gets a gold material, distinct from round winners. */
+.aw-champion-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:max-content;max-width:100%;box-sizing:border-box;border-radius:999px;border:1px solid #f6d47985;background:linear-gradient(135deg,#f8dd8f,#c5963d);color:#29200d;font-size:10px;font-weight:850;line-height:1.1;letter-spacing:.015em;padding:3px 6px;white-space:nowrap;vertical-align:middle}
+.aw-champion-badge>span{font-size:11px;line-height:1}
+.aw-stage-match[data-phase="f"]{border-color:#cda85c90;box-shadow:inset 0 1px 0 #ffe7a92a,0 0 22px #dcb55b18}
+.aw-stage .aw-stage-match[data-phase="f"] .aw-stage-open{grid-template-rows:auto;grid-auto-rows:auto}
+.aw-stage .aw-stage-player.is-champion{height:auto;min-height:calc(var(--aw-player-height) + 24px);background:radial-gradient(ellipse at 10% 0%,#fedb7630,transparent 75%),linear-gradient(145deg,#3d301a,#241e16);border:1px solid #efd08abd;box-shadow:inset 0 1px 0 #ffe7ac45,0 0 15px #eac15b18;padding-block:7px;}
+.aw-stage .aw-stage-player.is-champion .aw-stage-person{grid-template-rows:auto auto auto;gap:5px;align-items:center;min-width:0}
+.aw-stage .aw-stage-player.is-champion .aw-stage-person strong{color:#fff2d2}
+.aw-stage .aw-stage-player.is-champion em{color:#ffda81}
+.aw-stage .aw-stage-player.is-champion .aw-stage-face{outline:1px solid #ffe4a3a0;outline-offset:2px}
+.aw-stage .aw-stage-champ{color:#f9d889;font-weight:850}
+.aw-compact-finalist.is-champion{position:relative;border:1px solid #efd08aac;background:radial-gradient(ellipse at 25% 0%,#fff0b632,transparent 70%),linear-gradient(145deg,#3d301a,#241e16);border-radius:17px;padding:8px 5px;box-shadow:inset 0 1px 0 #ffe7ac40,0 0 15px #eac15b18}
+.aw-compact-finalist.is-champion strong{color:#fff2d2}.aw-compact-finalist.is-champion .aw-final-score{color:#ffda81}.aw-compact-finalist:not(.is-champion) .aw-final-score{color:#c9c4d0}
+.aw-compact-finalist:not(.is-champion){padding-top:31px}
+.aw-vs-card.is-champion{border-color:#efd08abd;background:radial-gradient(ellipse at top,#fedb762b,transparent 75%),linear-gradient(145deg,#3d301a,#241e16);box-shadow:inset 0 1px 0 #ffe7ac40}
+.aw-vs-card.is-champion .aw-champion-badge{display:flex;margin:0 auto 10px}.aw-vs-card.is-champion .aw-bigpct{color:#ffda81}
+@media(min-width:761px) and (max-width:1050px){.aw-stage .aw-stage-player.is-champion .aw-stage-person{justify-items:center}}
+@container(max-width:335px){.aw-stage .aw-stage-player.is-champion .aw-stage-person{justify-items:center}}
