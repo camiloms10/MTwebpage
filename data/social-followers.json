@@ -13,7 +13,7 @@
       "followers": 145954,
       "source": "metricool",
       "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "ok"
+      "status": "skipped"
     },
     "instagram": {
       "label": "Instagram",
@@ -27,14 +27,14 @@
       "followers": 70718,
       "source": "metricool",
       "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "ok"
+      "status": "skipped"
     },
     "youtube": {
       "label": "YouTube",
       "followers": 34000,
       "source": "metricool",
       "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "ok"
+      "status": "skipped"
     }
   }
 }
