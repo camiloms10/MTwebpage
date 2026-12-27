@@ -295,6 +295,114 @@ html.mt-app-mode.mt-dock-side{
 
 </style>
 <script defer src="/assets/mt-redesign/mt-analytics.js?v=1"></script>
+<style id="mt-album-compact-css">
+#mt-live-gallery{scroll-margin-top:100px;margin-top:32px}
+#mt-live-gallery .mt-gallery-head{margin-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;flex-direction:row}
+#mt-live-gallery .mt-gallery-head h3{font-size:clamp(26px,3.3vw,38px);letter-spacing:-.045em;margin:0 0 5px}
+#mt-live-gallery .mt-gallery-head p{font-size:14px;margin:0;color:var(--muted)}
+.mt-album-toolbar{margin-bottom:15px;display:flex;align-items:center;justify-content:space-between}
+.mt-album-filters{display:flex;gap:3px;max-width:100%;padding:4px;border-radius:15px;background:var(--control,var(--bg));border:1px solid var(--line);overflow:auto;scrollbar-width:none}
+.mt-album-filters::-webkit-scrollbar{display:none}
+.mt-album-filters button{border:0;white-space:nowrap;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:650;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.mt-album-filters button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #0002,inset 0 0 0 1px var(--line)}
+#mt-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#mt-gallery-grid .mt-gallery-card{max-width:none;width:100%;min-width:0;padding:0;margin:0;border-radius:20px;overflow:hidden;align-items:stretch;box-shadow:0 3px 15px #00000008}
+#mt-gallery-grid .mt-gallery-cover{aspect-ratio:2/1;border-radius:0;position:relative;min-height:0}
+#mt-gallery-grid .mt-gallery-cover img{object-fit:cover;object-position:50% 45%}
+#mt-gallery-grid .mt-gallery-cover .mt-photo-origin{font-size:9px;bottom:7px;right:8px;top:auto;left:auto}
+#mt-gallery-grid .mt-gallery-example{top:9px;right:9px;left:auto;background:#1010187d;backdrop-filter:blur(15px);color:#fff;border:1px solid #fff5;border-radius:10px;font-size:11px;font-weight:700;padding:4px 8px;line-height:1.15}
+.mt-album-milestone{position:absolute;bottom:8px;left:8px;padding:5px 8px;border-radius:9px;background:#0b0b12a8;backdrop-filter:blur(14px);border:1px solid #e7c98c6b;color:#ffe4a7;font-size:11px;font-weight:720;line-height:1}
+#mt-gallery-grid .mt-gallery-info{padding:13px 15px 11px;gap:9px;display:flex;flex-direction:column}
+.mt-album-meta{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.1;font-size:12px;font-weight:650;color:var(--muted)}
+.mt-album-meta img{width:23px;height:23px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;flex:none}
+.mt-album-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-album-meta .mt-album-fan{margin-left:auto;border-radius:50%;width:24px;height:24px}
+.mt-album-meta .fan-cr7{object-fit:cover;object-position:53% 42%;padding:0}
+.mt-album-matchline{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+#mt-gallery-grid .mt-gallery-info h4{font-size:clamp(15px,1.7vw,21px);font-weight:700;line-height:1.2;letter-spacing:-.035em;margin:0;min-width:0;overflow-wrap:anywhere}
+#mt-gallery-grid h4 span{display:block}
+#mt-gallery-grid .mt-gallery-score{font-size:clamp(20px,2.5vw,31px);margin:0;letter-spacing:-.065em;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums}
+.mt-album-foot{border-top:1px solid var(--line);padding-top:7px;display:flex;align-items:center;justify-content:space-between;gap:5px;line-height:1}
+.mt-album-foot time{font-size:12px!important}
+.mt-album-foot>span{font-size:23px;color:var(--muted);line-height:.75}
+#mt-gallery-dialog-meta .mt-gallery-badges{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0}
+.mt-album-detail-title{color:var(--ink);font-size:18px;line-height:1.25;margin:8px 0}
+#mt-gallery-dialog-meta .mt-gallery-note{font-size:14px}
+#mt-gallery-dialog-meta .mt-gallery-goals{margin-top:12px}
+#mt-gallery-dialog #mt-gallery-photo-view{max-height:48dvh}
+@media(max-width:800px){#mt-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#mt-gallery-grid .mt-gallery-cover{aspect-ratio:1.75}}
+@media(max-width:480px){#mt-live-gallery{margin-top:26px}#mt-gallery-grid{gap:9px}#mt-gallery-grid .mt-gallery-card{border-radius:16px}#mt-gallery-grid .mt-gallery-info{padding:9px 9px 8px;gap:7px}.mt-album-filters{width:100%;justify-content:space-between}.mt-album-filters button{font-size:12px;padding:9px 8px;flex:1}.mt-album-meta{font-size:10px;gap:4px}.mt-album-meta img,.mt-album-meta .mt-album-fan{width:19px;height:19px}.mt-album-matchline{gap:4px}#mt-gallery-grid .mt-gallery-info h4{font-size:14px}#mt-gallery-grid .mt-gallery-score{font-size:20px}.mt-album-foot time{font-size:11px!important}.mt-album-milestone{font-size:9px;padding:4px 5px;bottom:6px;left:5px}#mt-gallery-grid .mt-gallery-cover .mt-photo-origin{font-size:8px;bottom:5px;right:5px}#mt-gallery-grid .mt-gallery-example{font-size:10px;top:6px;right:6px}}
+@media(max-width:340px){#mt-gallery-grid .mt-album-matchline{align-items:flex-start;flex-direction:column}.mt-album-filters button{flex:0 0 auto}.mt-album-meta span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mt-album-filters button{transition:none}}
+</style>
+<style id="mt-album-liquid-glass">
+/* The same glass material and animation engine as the global navigation dock. */
+#mt-album-filters{
+ --mt-app-glass:rgba(247,248,251,.53);--mt-app-ink:#212128;--mt-app-muted:#696971;--mt-app-gold:#8b692c;
+ box-sizing:border-box;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;
+ width:min(440px,100%);max-width:100%;gap:2px;padding:4px;border-radius:32px;
+ isolation:isolate;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:linear-gradient(155deg,#ffffff25,transparent 65%),var(--mt-app-glass);
+ border:1px solid rgba(255,255,255,.66);
+ box-shadow:0 8px 30px #10132220,0 2px 6px #10132212,inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4;
+ -webkit-backdrop-filter:blur(23px) saturate(1.65);backdrop-filter:blur(23px) saturate(1.65);
+}
+html[data-theme="dark"] #mt-album-filters{
+ --mt-app-glass:rgba(24,25,29,.57);--mt-app-ink:#f5f5f7;--mt-app-muted:#a6a6ad;--mt-app-gold:#e3c681;
+ background:linear-gradient(155deg,#ffffff0c,transparent 65%),var(--mt-app-glass);
+ border-color:#ffffff23;box-shadow:0 9px 32px #0005,inset 0 1px 1px #ffffff22,inset 0 -1px 1px #ffffff0b
+}
+#mt-album-filters::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,#ffffff25,transparent 40%,transparent 75%,#ffffff13)}
+#mt-album-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:51px;gap:3px;padding:4px 0;font:inherit;font-size:13px;line-height:1.2;letter-spacing:-.025em;font-weight:560;text-align:center;white-space:nowrap;border:0;border-radius:26px;color:var(--mt-app-muted);cursor:pointer;position:relative;z-index:2;background:transparent!important;box-shadow:none!important;outline-offset:-3px;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:background .18s ease,color .18s ease,transform .18s ease}
+#mt-album-filters button[aria-pressed=true]{color:var(--mt-app-ink);font-weight:700}
+#mt-album-filters[data-liquid-drag="true"] button[aria-pressed=true]{color:var(--mt-app-muted);font-weight:600}
+#mt-album-filters [data-liquid-near="true"]{color:var(--mt-app-ink)!important;font-weight:750!important}
+#mt-album-filters[data-liquid-drag="true"] button:active{transform:none!important}
+#mt-album-filters button:focus-visible{outline:2px solid var(--mt-app-gold)}
+#mt-album-filters .mt-liquid-drop{position:absolute;left:0;top:0;width:1px;height:1px;z-index:1;pointer-events:none;border-radius:999px;opacity:0;transform:translate3d(0,0,0);will-change:transform,width,height;overflow:hidden;background:linear-gradient(155deg,#ffffffb0 0%,#ffffff66 29%,#ffffff26 70%,#ffffff70 100%);border:1px solid #ffffffb8;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 5px #eff0faaa,inset 2px 0 7px #ffffff7a,0 3px 12px #59596b26;transition:opacity .12s}
+html[data-theme="dark"] #mt-album-filters .mt-liquid-drop{background:linear-gradient(150deg,#ffffff43 0%,#ffffff1b 34%,#ffffff11 62%,#ffffff31 100%);border-color:#ffffff66;box-shadow:inset 0 1px 2px #ffffff75,inset 0 -2px 5px #ffffff14,inset 2px 0 6px #ffffff20,0 3px 12px #0004}
+#mt-album-filters .mt-liquid-drop::after{content:"";position:absolute;inset:2px;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,#ffffff33,transparent 38%,transparent 66%,#ffffff29);opacity:.9}
+#mt-album-filters .mt-liquid-drop{--mt-lift:0;border:1px solid #ffffffb0;box-sizing:border-box;background:linear-gradient(155deg,#ffffff80,#ffffff30);box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 3px #ffffff45,0 2px 6px #0001}
+html[data-theme="dark"] #mt-album-filters .mt-liquid-drop{background:linear-gradient(155deg,#ffffff19,#ffffff09);border-color:#ffffff20;box-shadow:inset 0 1px 2px #ffffff30,inset 0 -1px 3px #ffffff10,0 2px 6px #0003}
+#mt-album-filters[data-liquid-lift="true"] .mt-liquid-drop{z-index:3;box-shadow:0 8px 24px #0002,0 2px 6px #0002,inset 0 1px 3px #fff9}
+html[data-theme="dark"] #mt-album-filters[data-liquid-lift="true"] .mt-liquid-drop{border-color:#ffffff20;box-shadow:0 8px 24px #0007,0 2px 6px #0005,inset 0 1px 3px #ffffff35}
+#mt-album-filters .mt-liquid-refraction{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:var(--mt-lift);background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(234,235,239,.97));-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5)}
+html[data-theme="dark"] #mt-album-filters .mt-liquid-refraction{background:linear-gradient(145deg,rgba(37,37,42,.97),rgba(17,17,20,.97))}
+#mt-album-filters .mt-liquid-optics{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#mt-album-filters .mt-liquid-optic-item{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mt-app-muted);font-weight:600;white-space:nowrap;text-align:center;overflow:visible}
+#mt-album-filters .mt-liquid-optic-item.is-near{color:var(--mt-app-ink);font-weight:750}
+#mt-album-filters .mt-liquid-drop::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;padding:2px;opacity:var(--mt-lift);background:conic-gradient(from 30deg,transparent 0deg,#a9d3ff94 25deg,#fff9 44deg,transparent 74deg,#bf9dfb5c 102deg,transparent 142deg,#ffc99e99 172deg,#ffffffb0 189deg,#88c9ff88 205deg,transparent 236deg,#b8ddff66 275deg,transparent 315deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#mt-album-filters .mt-liquid-drop::after{z-index:3;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 27% 0%,#ffffff44,transparent 27%),radial-gradient(ellipse at 74% 100%,#e6d1ff36,transparent 29%),linear-gradient(132deg,#ffffff0b,transparent 40%,transparent 74%,#ffffff16);box-shadow:inset 0 0 4px #ffffff4a;opacity:calc(.35 + var(--mt-lift)*.65)}
+#mt-album-filters .mt-liquid-drop{
+ border:1px solid #ffffffa0;background:rgba(255,255,255,.40);
+ box-shadow:inset 0 1px 1px #fff9,0 1px 3px #00000009;
+}
+html[data-theme="dark"] #mt-album-filters .mt-liquid-drop{
+ background:rgba(255,255,255,.095);border-color:#ffffff12;box-shadow:inset 0 1px 1px #ffffff14;
+}
+#mt-album-filters[data-liquid-lift="true"] .mt-liquid-drop{
+ background:#ffffff38;border-color:#ffffffa8;
+ box-shadow:0 12px 24px #1519272b,0 3px 8px #15192720,inset 0 0 9px #fff6;
+}
+html[data-theme="dark"] #mt-album-filters[data-liquid-lift="true"] .mt-liquid-drop{
+ background:#11121655;border-color:#ffffff40;box-shadow:0 12px 26px #0008,0 3px 8px #0005,inset 0 0 8px #ffffff25;
+}
+#mt-album-filters .mt-liquid-refraction{
+ background:linear-gradient(145deg,rgba(249,250,252,.80),rgba(235,237,243,.70));
+ -webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:blur(8px) saturate(1.8);
+}
+html[data-theme="dark"] #mt-album-filters .mt-liquid-refraction{background:linear-gradient(145deg,rgba(25,26,30,.87),rgba(14,15,18,.79))}
+#mt-album-filters .mt-liquid-drop::before{
+ padding:1.5px;background:conic-gradient(from 15deg,transparent 0deg,#c6e7ff9c 34deg,#fff9 45deg,transparent 82deg,#d5b7ff65 114deg,transparent 149deg,#ffbd9770 177deg,#fff8 188deg,#9ad9ff85 211deg,transparent 246deg,#c3e1ff6a 277deg,transparent 330deg);
+}
+#mt-album-filters .mt-liquid-drop::after{
+ background:radial-gradient(ellipse at 24% 4%,#fff5,transparent 30%),radial-gradient(ellipse at 73% 97%,#d3ddff36,transparent 30%);
+ box-shadow:inset 0 0 3px #ffffff29;opacity:calc(.12 + var(--mt-lift)*.88);
+}
+@media(max-width:480px){#mt-album-filters{width:100%}#mt-album-filters button{font-size:clamp(10px,3.1vw,13px)}}
+@media(max-width:340px){#mt-album-filters button{font-size:10px;letter-spacing:-.035em}}
+@media(prefers-reduced-motion:reduce){#mt-album-filters .mt-liquid-drop,#mt-album-filters button{transition:none}}
+</style>
 </head>
 <body class="en-frio-disabled">
 <header class="topbar"><div class="shell nav"><a class="brand" href="#inicio"><img data-img="brand" alt="Logo de Madrid Total">Madrid Total</a><nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#quien-soy" data-nav="quien-soy">Quién soy</a><a href="#mvps" data-nav="mvps">MVPs</a><a href="#premios" data-nav="premios">Premios MT</a><a href="#entrenadores" data-nav="entrenadores">Entrenadores</a><a data-en-frio href="newsletter.html" data-nav="newsletter">EN FRÍO</a><a href="#redes">Redes</a><a href="#impacto">Impacto</a><a href="#colaboraciones" data-nav="colaboraciones">Colaboraciones</a><a href="#fantasy">Fantasy</a></nav><a data-en-frio class="nav-sub" href="newsletter.html"><span class="pill small">Suscribirse</span></a><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Modo oscuro"><span class="theme-symbol" aria-hidden="true"><i></i></span></button><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
@@ -329,7 +437,7 @@ html.mt-app-mode.mt-dock-side{
 <section class="pageintro"><div class="eyebrow">Madrid Total</div><h1>Quién soy</h1></section>
 <section class="surface about-hero"><div class="about-copy"><h2>Esto es Madrid Total.</h2><p>Soy un aficionado mexicano al Real Madrid y a Cristiano Ronaldo. Madrid Total nace de mi pasión por el fútbol y de las ganas de compartir mi manera de vivirlo.</p><p>Desde la emoción de cada partido hasta el análisis, las estadísticas y la opinión, aquí comparto mi visión con una comunidad que siente el madridismo tanto como yo.</p><div class="actions"><a class="pill" href="#redes">Mis redes ↗</a><a class="pill outline" href="#partners">Colaboraciones</a></div></div><div class="about-art about-pair"><div class="about-image-tile"><img data-img="brand" alt="Logo oficial de Madrid Total"></div><div class="about-image-tile"><img data-img="aboutSecond" alt="Fotografía de Madrid Total en el Santiago Bernabéu"><span class="mt-photo-origin">madridtotal.mx</span></div></div></section>
 <section class="about-section"><h2>Lo que encontrarás en MT</h2><div class="about-grid"><article class="surface about-card"><div class="about-card-visual about-crest"><img data-img="rmCrest" alt="Escudo del Real Madrid"></div><h3>Real Madrid</h3><p>Actualidad, análisis, opinión y los momentos que marcan cada temporada.</p></article><article class="surface about-card"><div class="about-card-visual about-cr-photo"><img data-img="aboutCristiano" alt="Cristiano Ronaldo con el trofeo de la Champions League"></div><h3>Cristiano Ronaldo</h3><p>Contenido dedicado a un futbolista que ha marcado mi historia como aficionado.</p></article><article class="surface about-card about-community-card"><div class="about-card-visual about-fans"><img data-img="aboutFans" alt="Afición madridista en el estadio Santiago Bernabéu"></div><h3>La comunidad</h3><p>Un espacio para conversar, debatir y compartir nuestra pasión por el fútbol.</p><p class="mt-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Real_Madrid_fans_at_Santiago_Bernabeu_between_the_chreography_vs._Bor._Dortmund.JPG" target="_blank" rel="noopener noreferrer">Luisao200</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · Encuadre adaptado.</p></article></div></section>
-<section class="mt-live-section" id="experiencias-en-vivo"><h2>Experiencias en vivo</h2><p>El fútbol desde la grada: partidos, viajes y momentos que he vivido en persona.</p><article class="surface mt-live-card"><div class="mt-live-copy"><h3>Madrid Total en vivo</h3><p>Una colección de mis propias experiencias en el estadio y de los momentos que comparto desde las gradas.</p><a class="pill" href="https://youtube.com/playlist?list=PLzlOJdyTn0ONB2Vf71Grpml95aEA4jhh9&amp;si=gFSJ_VjabI32Gj25" target="_blank" rel="noopener noreferrer">Ver mi canal de YouTube ↗</a></div><div class="about-art about-pair mt-live-art" id="mt-live-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de experiencias en vivo"><div class="mt-live-stage" id="mt-live-stage" tabindex="0" aria-label="Desliza para explorar las fotos"></div><div class="mt-live-controls" id="mt-live-controls"><div class="mt-live-control-meta"><span id="mt-live-count" aria-live="polite"></span><div class="mt-live-progress-track" aria-hidden="true"><span id="mt-live-progress"></span></div></div><button type="button" id="mt-live-prev" aria-label="Fotos anteriores">‹</button><button type="button" id="mt-live-next" aria-label="Fotos siguientes">›</button></div></div></article><section class="mt-gallery" id="mt-live-gallery"><div class="mt-gallery-head"><div><h3>Mi álbum de partidos</h3><p>Recuerdos de los encuentros que he vivido desde la grada.</p></div></div><div class="mt-gallery-grid" id="mt-gallery-grid"></div><dialog id="mt-gallery-dialog" class="mt-gallery-lightbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><strong id="mt-gallery-dialog-title"></strong><button type="button" id="mt-gallery-close">Cerrar</button></div><div id="mt-gallery-dialog-meta"></div><img id="mt-gallery-photo-view" alt=""><div id="mt-gallery-thumbs"></div><div class="mt-gallery-nav"><button type="button" id="mt-gallery-prev">Anterior</button><span id="mt-gallery-photo-counter"></span><button type="button" id="mt-gallery-next">Siguiente</button></div></dialog></section></section><section class="surface about-community"><div><h2><span data-mt-total>528.1k</span> seguidores</h2><p>Una comunidad en cinco plataformas.</p><div class="about-social-links" id="about-social-links" aria-label="Redes sociales de Madrid Total"></div></div><a class="pill" href="#redes">Conecta con Madrid Total →</a></section>
+<section class="mt-live-section" id="experiencias-en-vivo"><h2>Experiencias en vivo</h2><p>El fútbol desde la grada: partidos, viajes y momentos que he vivido en persona.</p><article class="surface mt-live-card"><div class="mt-live-copy"><h3>Madrid Total en vivo</h3><p>Una colección de mis propias experiencias en el estadio y de los momentos que comparto desde las gradas.</p><a class="pill" href="https://youtube.com/playlist?list=PLzlOJdyTn0ONB2Vf71Grpml95aEA4jhh9&amp;si=gFSJ_VjabI32Gj25" target="_blank" rel="noopener noreferrer">Ver mi canal de YouTube ↗</a></div><div class="about-art about-pair mt-live-art" id="mt-live-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de experiencias en vivo"><div class="mt-live-stage" id="mt-live-stage" tabindex="0" aria-label="Desliza para explorar las fotos"></div><div class="mt-live-controls" id="mt-live-controls"><div class="mt-live-control-meta"><span id="mt-live-count" aria-live="polite"></span><div class="mt-live-progress-track" aria-hidden="true"><span id="mt-live-progress"></span></div></div><button type="button" id="mt-live-prev" aria-label="Fotos anteriores">‹</button><button type="button" id="mt-live-next" aria-label="Fotos siguientes">›</button></div></div></article><section class="mt-gallery" id="mt-live-gallery"><div class="mt-gallery-head"><div><h3>Mi álbum de partidos</h3><p id="mt-album-summary" aria-live="polite"></p></div></div><div class="mt-album-toolbar"><div class="mt-album-filters" id="mt-album-filters" role="group" aria-label="Filtrar partidos"></div></div><div class="mt-gallery-grid" id="mt-gallery-grid"></div><dialog id="mt-gallery-dialog" class="mt-gallery-lightbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><strong id="mt-gallery-dialog-title"></strong><button type="button" id="mt-gallery-close">Cerrar</button></div><div id="mt-gallery-dialog-meta"></div><img id="mt-gallery-photo-view" alt=""><div id="mt-gallery-thumbs"></div><div class="mt-gallery-nav"><button type="button" id="mt-gallery-prev">Anterior</button><span id="mt-gallery-photo-counter"></span><button type="button" id="mt-gallery-next">Siguiente</button></div></dialog></section></section><section class="surface about-community"><div><h2><span data-mt-total>528.1k</span> seguidores</h2><p>Una comunidad en cinco plataformas.</p><div class="about-social-links" id="about-social-links" aria-label="Redes sociales de Madrid Total"></div></div><a class="pill" href="#redes">Conecta con Madrid Total →</a></section>
 </div>
 
 <div class="view mt-partner-page" id="collabs-view" hidden><section class="pageintro"><a class="textlink" href="#partners" style="display:inline-block;margin-bottom:18px">← Inicio</a><div class="eyebrow">Madrid Total · Colaboraciones</div><h1>Construyamos algo juntos.</h1><p>Un espacio para marcas y proyectos que quieran conectar con la comunidad madridista de forma auténtica.</p></section><section class="surface mt-partner-hero"><div class="partner-copy"><h2>Fútbol, contenido y comunidad.</h2><p>Colaboraciones adaptadas a los objetivos de cada campaña y al contenido de Madrid Total.</p><a class="pill" href="mailto:contacto@madridtotal.mx?subject=Colaboraci%C3%B3n%20con%20Madrid%20Total">Hablemos de tu proyecto</a></div><img data-img="handshake" loading="lazy" alt="Santiago Bernabéu"></section><div class="mt-partner-metrics"><article class="surface"><strong data-mt-total>528.1k</strong><p>Seguidores en redes</p></article><article class="surface mt-network-metric"><strong>5</strong><p>Plataformas</p><div class="mt-network-icons" id="mt-collab-platforms" aria-label="Redes sociales de Madrid Total"></div></article><article class="surface"><strong>Real Madrid</strong><p>Fútbol y comunidad madridista</p></article></div><section class="mt-collab-cases" id="mt-partner-cases"><h2>Colaboraciones &amp; partnerships</h2><article class="surface mt-collab-empty"><h3>Proyectos y campañas</h3><p>Próximamente, aquí podrás consultar colaboraciones realizadas por Madrid Total, sus formatos y resultados.</p><a class="textlink" href="mailto:contacto@madridtotal.mx?subject=Portafolio%20Madrid%20Total">Solicitar información →</a></article></section><section class="mt-collab-cases"><h2>Cómo podemos colaborar</h2><div class="mt-offer-grid"><article class="surface"><h3>Contenido patrocinado</h3><p>Integraciones y publicaciones adaptadas a los formatos de cada plataforma.</p></article><article class="surface"><h3>Campañas digitales</h3><p>Proyectos a medida para conectar con una audiencia futbolera.</p></article><article class="surface"><h3>Activaciones y experiencias</h3><p>Contenido alrededor de eventos, productos y experiencias relacionadas con el fútbol.</p></article></div></section></div></main>
@@ -346,7 +454,7 @@ html.mt-app-mode.mt-dock-side{
 <p id="mt-mvp-status" role="status" aria-live="polite"></p><input type="url" id="mt-mvp-url" readonly aria-label="Enlace directo a la tarjeta" hidden>
 </dialog>
 <script defer src="data/mt-season-2026-27.js?v=33"></script>
-<script defer src="assets/mt-redesign/site.js?v=53"></script>
+<script defer src="assets/mt-redesign/site.js?v=54"></script>
 <script defer src="assets/mt-redesign/premios.js?v=58"></script>
 <script defer src="assets/mt-redesign/mvp-card.js?v=3"></script>
 <nav class="mt-app-dock" aria-label="Navegación de la app"><a draggable="false" href="#inicio" data-app-tab="inicio"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="mt-app-label">Inicio</span></a><a draggable="false" href="#mvps" data-app-tab="mvps"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></svg></span><span class="mt-app-label">MVP</span></a><a draggable="false" href="#entrenadores" data-app-tab="entrenadores"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 8h3v8h-3m17-8h-3v8h3"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="mt-app-label">Entrenadores</span></a><a draggable="false" href="#quien-soy" data-app-tab="quien-soy"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20"/></svg></span><span class="mt-app-label">Quién soy</span></a><button type="button" data-app-more data-app-tab="more" aria-expanded="false" aria-controls="mt-app-more"><span class="mt-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.45" fill="currentColor" stroke="none"/></svg></span><span class="mt-app-label">Más</span></button></nav><div id="mt-app-more" class="mt-app-more" hidden><div class="mt-app-more-panel" role="dialog" aria-label="Más secciones" aria-modal="true"><div class="mt-app-more-head"><h2>Más</h2><button type="button" class="mt-app-more-close" aria-label="Cerrar">×</button></div><div class="mt-app-more-links"><a href="#premios">Premios MT<span aria-hidden="true">›</span></a><a href="#redes">Redes sociales<span aria-hidden="true">›</span></a><a href="#impacto">Impacto<span aria-hidden="true">›</span></a><a href="#colaboraciones">Colaboraciones<span aria-hidden="true">›</span></a><a href="#fantasy">Fantasy<span aria-hidden="true">›</span></a></div></div></div><script>
@@ -362,13 +470,14 @@ html.mt-app-mode.mt-dock-side{
  document.addEventListener('click',e=>{if(e.target.closest('[data-app-tab]')||e.target.closest('[data-studio]'))setTimeout(sync,0)});
  window.addEventListener('hashchange',()=>{closeMore(false);setTimeout(sync,0)});media.addEventListener?.('change',apply);
  if(preview)preview.addEventListener('click',()=>{simulated=!simulated;apply()});
- function getAppActive(hash){return ['inicio','mvps','entrenadores','quien-soy'].includes(hash)?hash:'more'}
+ function getAppActive(hash){if(['mt-live-gallery','experiencias-en-vivo'].includes(hash))return 'quien-soy';return ['inicio','mvps','entrenadores','quien-soy'].includes(hash)?hash:'more'}
  apply();
 })();
 </script>
-<script>(()=>{
- const root=document.documentElement,dock=document.querySelector('.mt-app-dock');if(!dock)return;
- const tabs=[...dock.querySelectorAll('[data-app-tab]')];if(!tabs.length)return;
+<script>
+window.mtInstallLiquidGlass=function(dock,{tabsSelector,activeTab,enabled,observeAttributes,verticalAllowed=true}){
+ const root=document.documentElement;if(!dock||dock.dataset.mtGlassReady)return;
+ const tabs=[...dock.querySelectorAll(tabsSelector)];if(!tabs.length)return;dock.dataset.mtGlassReady='true';
  const drop=document.createElement('div');drop.className='mt-liquid-drop';drop.setAttribute('aria-hidden','true');
  const lens=document.createElement('div');lens.className='mt-liquid-refraction';
  const optics=document.createElement('div');optics.className='mt-liquid-optics';lens.append(optics);drop.append(lens);dock.prepend(drop);
@@ -376,8 +485,8 @@ html.mt-app-mode.mt-dock-side{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let pointer=null,dragging=false,nearest=null,lastPointer=0,lastTime=0,velocity=0,suppressUntil=0;
  let current=null,target=null,raf=0,lastFrame=0;
- const rail=()=>dock.clientHeight>dock.clientWidth*1.5;
- const active=()=>tabs.find(t=>t.getAttribute('aria-expanded')==='true')||tabs.find(t=>t.getAttribute('aria-current')==='page')||tabs[0];
+ const rail=()=>verticalAllowed&&dock.clientHeight>dock.clientWidth*1.5;
+ const active=()=>tabs.find(t=>t.getAttribute('aria-expanded')==='true')||tabs.find(activeTab)||tabs[0];
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function bounds(tab){
   const r=tab.getBoundingClientRect(),d=dock.getBoundingClientRect();
@@ -411,7 +520,7 @@ html.mt-app-mode.mt-dock-side{
   if(!raf)raf=requestAnimationFrame(step);
  }
  function sync(immediate=false){
-  if(!root.classList.contains('mt-app-mode')||!dock.offsetWidth){drop.style.opacity='0';current=null;target=null;delete dock.dataset.liquidLift;return}
+  if(!enabled()||!dock.offsetWidth){drop.style.opacity='0';current=null;target=null;delete dock.dataset.liquidLift;return}
   if(!pointer){opticalLayout();move(bounds(active()),immediate)}
  }
  function findNearest(e){
@@ -438,8 +547,8 @@ html.mt-app-mode.mt-dock-side{
  dock.addEventListener('dragstart',e=>e.preventDefault());
  dock.addEventListener('contextmenu',e=>{if(pointer)e.preventDefault()});
  dock.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary||pointer||!root.classList.contains('mt-app-mode'))return;
-  if(!e.target.closest('[data-app-tab]'))return;
+  if(e.button!==0||!e.isPrimary||pointer||!enabled())return;
+  if(!e.target.closest(tabsSelector))return;
   suppressUntil=0;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;velocity=0;lastPointer=rail()?e.clientY:e.clientX;lastTime=e.timeStamp||performance.now();
   opticalLayout();near(findNearest(e));dock.dataset.liquidDrag='true';moveFinger(e);
  });
@@ -462,10 +571,14 @@ html.mt-app-mode.mt-dock-side{
  dock.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<suppressUntil){suppressUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
  window.addEventListener('hashchange',()=>requestAnimationFrame(()=>sync()));
  window.addEventListener('resize',()=>requestAnimationFrame(()=>sync(true)));
- const observer=new MutationObserver(()=>sync());observer.observe(dock,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-expanded']});observer.observe(root,{attributes:true,attributeFilter:['class']});
+ const observer=new MutationObserver(()=>sync());observer.observe(dock,{subtree:true,attributes:true,attributeFilter:observeAttributes});observer.observe(root,{attributes:true,attributeFilter:['class']});
  if('ResizeObserver'in window)new ResizeObserver(()=>sync(true)).observe(dock);
  requestAnimationFrame(()=>sync(true));
-})();
+};
+window.mtInstallLiquidGlass(document.querySelector('.mt-app-dock'),{
+ tabsSelector:'[data-app-tab]',activeTab:t=>t.getAttribute('aria-current')==='page',
+ enabled:()=>document.documentElement.classList.contains('mt-app-mode'),observeAttributes:['aria-current','aria-expanded']
+});
 </script>
 <script id="mt-expanded-awards-js">(()=>{const dialog=document.getElementById('mt-category-dialog');if(!dialog)return;
 const categories={"delantero":{"title":"Mejor delantero","url":"https://x.com/madrid_total2/status/2136539078191616127","players":["mbappe","vini","diomande","brahim"]},"mediocampista":{"title":"Mejor mediocampista","url":"https://x.com/madrid_total2/status/2136539336384643531","players":["guler","bellingham","valverde","tchouameni"]},"defensa":{"title":"Mejor defensa","url":"https://x.com/madrid_total2/status/2136539668284121095","players":["valverde","cucurella","konate","huijsen"]},"revelacion":{"title":"Jugador revelación","url":"https://x.com/madrid_total2/status/2136540550580900170","players":["diomande","espi"]},"fichaje":{"title":"Mejor fichaje","url":"https://x.com/madrid_total2/status/2136540860099760389","players":["diomande","cucurella","bernardo","konate"]}},names={"mbappe":"Kylian Mbappé","vini":"Vinicius Jr","diomande":"Yan Diomande","brahim":"Brahim Díaz","guler":"Arda Güler","bellingham":"Jude Bellingham","valverde":"Fede Valverde","tchouameni":"Aurélien Tchouaméni","cucurella":"Marc Cucurella","konate":"Ibrahima Konaté","huijsen":"Dean Huijsen","espi":"Carlos Espí","bernardo":"Bernardo Silva"},imageBase="assets/mt-redesign/premios/categorias/";

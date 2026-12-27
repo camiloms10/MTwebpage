@@ -176,10 +176,10 @@ $('#coach-dashboard').innerHTML=`
 
 const EN_FRIO_ENABLED=false;document.body.classList.toggle('en-frio-disabled',!EN_FRIO_ENABLED);
 const homeAnchors=['inicio','redes','impacto','partners','fantasy','latest-home'];
-function route(){let hash=decodeURIComponent(location.hash.slice(1)||'inicio'),page='home';if(!EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){hash='inicio';history.replaceState(null,'','#inicio')}if(hash==='premios')page='awards';else if(hash==='mvps')page='mvp';else if(hash==='entrenadores')page='coach';else if(hash==='quien-soy')page='about';else if(hash==='colaboraciones')page='collabs';else if(EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){location.href=hash.startsWith('articulo/')?'newsletter-post.html?slug='+encodeURIComponent(hash.slice(9)):'newsletter.html';return;}
+function route(){let hash=decodeURIComponent(location.hash.slice(1)||'inicio'),page='home';if(!EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){hash='inicio';history.replaceState(null,'','#inicio')}if(hash==='premios')page='awards';else if(hash==='mvps')page='mvp';else if(hash==='entrenadores')page='coach';else if(['quien-soy','mt-live-gallery','experiencias-en-vivo'].includes(hash))page='about';else if(hash==='colaboraciones')page='collabs';else if(EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){location.href=hash.startsWith('articulo/')?'newsletter-post.html?slug='+encodeURIComponent(hash.slice(9)):'newsletter.html';return;}
  $$('.view').forEach(v=>v.hidden=v.id!==page+'-view');$$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===(page==='awards'?'premios':page==='mvp'?'mvps':page==='coach'?'entrenadores':page==='about'?'quien-soy':page==='home'?'inicio':page==='collabs'?'colaboraciones':'newsletter')));
  $('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
- requestAnimationFrame(()=>{if(homeAnchors.includes(hash)&&hash!=='inicio'||['archivo','signup','signup-article'].includes(hash)){document.getElementById(hash)?.scrollIntoView({block:'start'});}else window.scrollTo(0,0)})
+ requestAnimationFrame(()=>{if(homeAnchors.includes(hash)&&hash!=='inicio'||['archivo','signup','signup-article','mt-live-gallery','experiencias-en-vivo'].includes(hash)){document.getElementById(hash)?.scrollIntoView({block:'start'});}else window.scrollTo(0,0)})
 }
 $('#menu').addEventListener('click',()=>{const open=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});
 window.addEventListener('hashchange',route);route();
@@ -224,7 +224,24 @@ const fan=e=>e.fanKey==='rm'?DATA.assets.rmCrest:DATA.galleryLogos[e.fanKey];
 const goals=e=>'<div class="mt-gallery-goals">'+[['home',e.home],['away',e.away]].map(([side,name])=>'<div><b>'+esc(name)+'</b><span>'+esc((e.goals[side]||[]).join(' · ')||'Sin goles')+'</span></div>').join('')+'</div>';
 const badges=e=>'<div class="mt-gallery-badges"><div class="mt-gallery-comp"><img src="'+safe(logo(e))+'" alt=""><span>'+esc(e.competition)+'</span></div><div class="mt-gallery-fan fan-'+esc(e.fanKey)+'"><img src="'+safe(fan(e))+'" alt=""><span>'+esc(e.fanName)+'</span></div></div>';
 const marker=e=>e.milestone?'<div class="mt-gallery-milestone"><strong>974 · 975</strong><span>Goles de Cristiano que vi en persona</span></div>':'';
-grid.innerHTML=records.map(e=>'<button type="button" class="surface mt-gallery-card" data-gallery-id="'+e.id+'"><div class="mt-gallery-cover '+(e.away==='Levante'?'mt-gallery-wide':'')+'"><img loading="lazy" src="'+e.photos[0]+'" alt="'+esc(match(e))+'"><span class="mt-photo-origin">madridtotal.mx</span><span class="mt-gallery-example">'+e.photos.length+' '+(e.photos.length===1?'foto':'fotos')+'</span></div><div class="mt-gallery-info"><time>'+date(e.date)+'</time>'+badges(e)+'<h4>'+esc(e.title)+'</h4><p class="mt-gallery-match">'+esc(match(e))+'</p><span class="mt-gallery-score">'+esc(e.score)+'</span>'+goals(e)+'<small>'+esc(e.venue)+'</small>'+marker(e)+(e.note?'<p class="mt-gallery-note">'+esc(e.note)+'</p>':'')+'</div></button>').join('');
+const categories=[['all','Todos'],['rm','Real Madrid'],['cr7','Cristiano'],['pumas','Pumas']].filter(([key])=>key==='all'||records.some(e=>e.fanKey===key));
+const filters=$('#mt-album-filters'),summary=$('#mt-album-summary');
+let active='all';
+const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+const shortComp=e=>({world:'Mundial 2026',mx:'Liga MX',Liga:'LaLiga',UCL:'Champions League'})[e.compKey]||e.competition;
+filters.innerHTML=categories.map(([key,label])=>'<button type="button" data-album-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+esc(label)+'</button>').join('');
+function renderAlbum(){
+ const shown=records.filter(e=>active==='all'||e.fanKey===active);
+ const photoCount=shown.reduce((n,e)=>n+e.photos.length,0);summary.textContent=shown.length+' '+(shown.length===1?'partido':'partidos')+' · '+photoCount+' '+(photoCount===1?'foto':'fotos');
+ filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.albumFilter===active)));
+ grid.innerHTML=shown.map(e=>'<button type="button" class="surface mt-gallery-card" data-gallery-id="'+e.id+'" aria-haspopup="dialog" aria-label="Ver detalles de '+esc(match(e))+'"><div class="mt-gallery-cover '+(e.away==='Levante'?'mt-gallery-wide':'')+'"><img loading="lazy" src="'+e.photos[0]+'" alt=""><span class="mt-photo-origin">madridtotal.mx</span><span class="mt-gallery-example"><span aria-hidden="true">▧</span> '+e.photos.length+'</span>'+(e.milestone?'<span class="mt-album-milestone">Goles 974 · 975</span>':'')+'</div><div class="mt-gallery-info"><div class="mt-album-meta"><img src="'+safe(logo(e))+'" alt=""><span>'+esc(shortComp(e))+'</span><img class="mt-album-fan fan-'+esc(e.fanKey)+'" src="'+safe(fan(e))+'" alt="'+esc(e.fanName)+'"></div><div class="mt-album-matchline"><h4>'+esc(e.home)+'<span>'+esc(e.away)+'</span></h4><strong class="mt-gallery-score">'+esc(e.score)+'</strong></div><div class="mt-album-foot"><time datetime="'+esc(e.date)+'">'+esc(shortDate(e.date))+'</time><span aria-hidden="true">›</span></div></div></button>').join('');
+}
+filters.addEventListener('click',e=>{const b=e.target.closest('[data-album-filter]');if(b){active=b.dataset.albumFilter;renderAlbum()}});
+renderAlbum();
+window.mtInstallLiquidGlass(document.querySelector('#mt-album-filters'),{
+ tabsSelector:'[data-album-filter]',activeTab:t=>t.getAttribute('aria-pressed')==='true',
+ enabled:()=>true,observeAttributes:['aria-pressed'],verticalAllowed:false
+});
 let current=null,idx=0;
 function updatePhoto(){
  const im=$('#mt-gallery-photo-view');im.src=current.photos[idx];im.alt=match(current)+' · Foto '+(idx+1);
@@ -234,7 +251,7 @@ function updatePhoto(){
 }
 function open(e,i=0){
  current=e;idx=i;$('#mt-gallery-dialog-title').textContent=match(e)+' · '+e.score;
- $('#mt-gallery-dialog-meta').innerHTML='<span>'+esc(date(e.date))+' · '+esc(e.venue)+'</span>'+goals(e);
+ $('#mt-gallery-dialog-meta').innerHTML=badges(e)+'<h3 class="mt-album-detail-title">'+esc(e.title)+'</h3><span>'+esc(date(e.date))+' · '+esc(e.venue)+'</span>'+marker(e)+(e.note?'<p class="mt-gallery-note">'+esc(e.note)+'</p>':'')+goals(e);
  $('#mt-gallery-thumbs').innerHTML=e.photos.length>1?e.photos.map((p,j)=>'<button type="button" data-photo="'+j+'" aria-label="Foto '+(j+1)+'"><img src="'+p+'" alt=""></button>').join(''):'';
  updatePhoto();if(!dialog.open)dialog.showModal();
 }
