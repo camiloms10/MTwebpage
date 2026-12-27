@@ -23,3 +23,13 @@ button.mt-cr-team{width:100%;grid-template-columns:38px minmax(0,1fr) 46px 12px;
 .mt-cr-detail-hero-copy::after{right:12px;bottom:12px;width:55px;height:55px;opacity:.72}
 .mt-cr-hall::after{content:"madridtotal.mx";display:block;text-align:right;font-size:10px;font-weight:650;letter-spacing:.035em;color:var(--muted);opacity:.65;padding-top:2px}
 @media(max-width:550px){.mt-cr-hero-copy::after{right:12px;top:12px;width:56px;height:56px}.mt-cr-double::after{right:10px;bottom:10px;width:43px;height:43px}.mt-cr-detail-hero-copy::after{width:45px;height:45px;right:8px;bottom:8px}}
+
+/* Discreet domain watermarks, separate from the original photographic logo. */
+.mt-cr-hero-copy::before,.mt-cr-double::before,.mt-cr-detail-hero-copy::before{content:"madridtotal.mx";display:block;position:absolute;z-index:1;pointer-events:none;user-select:none;white-space:nowrap;color:#fff;font:650 11px/1.2 system-ui,sans-serif;letter-spacing:.035em;opacity:.75;text-shadow:0 1px 5px #000c}
+.mt-cr-hero-copy::before{top:101px;right:17px}
+.mt-cr-double::before{bottom:18px;right:73px}
+.mt-cr-detail-hero-copy::before{bottom:14px;right:73px}
+.mt-cr-board{position:relative;padding-bottom:35px}
+.mt-cr-board::after,.mt-cr-worldcup::after{content:"madridtotal.mx";position:absolute;right:19px;bottom:12px;color:var(--muted);opacity:.64;font:650 10px/1.2 system-ui,sans-serif;letter-spacing:.035em;pointer-events:none;user-select:none}
+.mt-cr-worldcup{position:relative;padding-bottom:36px}
+@media(max-width:550px){.mt-cr-hero-copy::before{top:70px;right:7px;font-size:9px}.mt-cr-double::before{bottom:13px;right:58px;font-size:9px}.mt-cr-detail-hero-copy::before{bottom:10px;right:58px;font-size:9px}}
