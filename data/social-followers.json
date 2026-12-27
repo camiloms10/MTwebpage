@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:04:15.619Z",
+  "updatedAt": "2026-12-27T14:58:51Z",
   "platforms": {
     "x": {
       "label": "X (Twitter)",
@@ -10,10 +10,10 @@
     },
     "facebook": {
       "label": "Facebook",
-      "followers": 145954,
+      "followers": 146237,
       "source": "metricool",
-      "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "skipped"
+      "lastCheckedAt": "2026-12-27T14:58:51Z",
+      "status": "ok"
     },
     "instagram": {
       "label": "Instagram",
@@ -24,17 +24,17 @@
     },
     "tiktok": {
       "label": "TikTok",
-      "followers": 70718,
+      "followers": 70721,
       "source": "metricool",
-      "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "skipped"
+      "lastCheckedAt": "2026-12-27T14:58:51Z",
+      "status": "ok"
     },
     "youtube": {
       "label": "YouTube",
-      "followers": 34000,
+      "followers": 34100,
       "source": "metricool",
-      "lastCheckedAt": "2026-12-26T15:04:15.619Z",
-      "status": "skipped"
+      "lastCheckedAt": "2026-12-27T14:58:51Z",
+      "status": "ok"
     }
   }
 }
