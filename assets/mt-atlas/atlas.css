@@ -15,3 +15,11 @@ button.mt-cr-team{width:100%;grid-template-columns:38px minmax(0,1fr) 46px 12px;
 /* User-provided career hero: retain the original photo and frame the trophy. */
 .mt-cr-hero:before{inset:0 0 0 38%;background-image:url(hero-five-champions.webp);background-position:center 13%;background-size:cover}.mt-cr-hero:after{background:linear-gradient(90deg,#131a25 5%,#131a25 34%,#131a25eb 40%,#131a2575 51%,#131a250a 65%,transparent 82%)}
 @media(max-width:550px){.mt-cr-hero:before{inset:0 0 auto;height:70%;background-position:center 9%}.mt-cr-hero:after{background:linear-gradient(0deg,#131a25 28%,#131a25f5 38%,transparent 75%)}}
+
+/* Madrid Total's original watermark; photo pixels remain untouched. */
+.mt-cr-hero-copy::after,.mt-cr-double::after,.mt-cr-detail-hero-copy::after{content:"";position:absolute;display:block;width:64px;height:64px;pointer-events:none;user-select:none;background:url(mt-watermark-white.png) center/contain no-repeat;opacity:.72;filter:drop-shadow(0 2px 5px #0007);z-index:1}
+.mt-cr-hero-copy::after{right:22px;top:22px;width:76px;height:76px}
+.mt-cr-double{position:relative}.mt-cr-double::after{right:14px;bottom:14px;width:52px;height:52px;opacity:.68}
+.mt-cr-detail-hero-copy::after{right:12px;bottom:12px;width:55px;height:55px;opacity:.72}
+.mt-cr-hall::after{content:"madridtotal.mx";display:block;text-align:right;font-size:10px;font-weight:650;letter-spacing:.035em;color:var(--muted);opacity:.65;padding-top:2px}
+@media(max-width:550px){.mt-cr-hero-copy::after{right:12px;top:12px;width:56px;height:56px}.mt-cr-double::after{right:10px;bottom:10px;width:43px;height:43px}.mt-cr-detail-hero-copy::after{width:45px;height:45px;right:8px;bottom:8px}}
