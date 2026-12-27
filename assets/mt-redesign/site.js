@@ -229,7 +229,8 @@ const filters=$('#mt-album-filters'),summary=$('#mt-album-summary');
 let active='all';
 const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
 const shortComp=e=>({world:'Mundial 2026',mx:'Liga MX',Liga:'LaLiga',UCL:'Champions League'})[e.compKey]||e.competition;
-filters.innerHTML=categories.map(([key,label])=>'<button type="button" data-album-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+esc(label)+'</button>').join('');
+const filterIcon=key=>key==='all'?'<span class="mt-album-tab-icon mt-album-tab-all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span>':'<span class="mt-album-tab-icon mt-album-tab-'+esc(key)+'" aria-hidden="true"><img loading="lazy" decoding="async" src="'+safe(key==='rm'?DATA.assets.rmCrest:DATA.galleryLogos[key])+'" alt=""></span>';
+filters.innerHTML=categories.map(([key,label])=>'<button type="button" data-album-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+filterIcon(key)+'<span class="mt-album-tab-label">'+esc(label)+'</span></button>').join('');
 function renderAlbum(){
  const shown=records.filter(e=>active==='all'||e.fanKey===active);
  const photoCount=shown.reduce((n,e)=>n+e.photos.length,0);summary.textContent=shown.length+' '+(shown.length===1?'partido':'partidos')+' · '+photoCount+' '+(photoCount===1?'foto':'fotos');
