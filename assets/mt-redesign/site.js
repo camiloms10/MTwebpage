@@ -176,10 +176,10 @@ $('#coach-dashboard').innerHTML=`
 
 const EN_FRIO_ENABLED=false;document.body.classList.toggle('en-frio-disabled',!EN_FRIO_ENABLED);
 const homeAnchors=['inicio','redes','impacto','partners','fantasy','latest-home'];
-function route(){let hash=decodeURIComponent(location.hash.slice(1)||'inicio'),page='home';if(!EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){hash='inicio';history.replaceState(null,'','#inicio')}if(hash==='premios')page='awards';else if(hash==='mvps')page='mvp';else if(hash==='entrenadores')page='coach';else if(['quien-soy','mt-live-gallery','experiencias-en-vivo'].includes(hash))page='about';else if(hash==='colaboraciones')page='collabs';else if(EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){location.href=hash.startsWith('articulo/')?'newsletter-post.html?slug='+encodeURIComponent(hash.slice(9)):'newsletter.html';return;}
- $$('.view').forEach(v=>v.hidden=v.id!==page+'-view');$$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===(page==='awards'?'premios':page==='mvp'?'mvps':page==='coach'?'entrenadores':page==='about'?'quien-soy':page==='home'?'inicio':page==='collabs'?'colaboraciones':'newsletter')));
+function route(){let hash=decodeURIComponent(location.hash.slice(1)||'inicio'),page='home';if(!EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){hash='inicio';history.replaceState(null,'','#inicio')}if(hash==='premios')page='awards';else if(hash==='cristiano')page='cr';else if(hash==='mvps')page='mvp';else if(hash==='entrenadores')page='coach';else if(['quien-soy','mt-live-gallery','experiencias-en-vivo','mt-world'].includes(hash))page='about';else if(hash==='colaboraciones')page='collabs';else if(EN_FRIO_ENABLED&&(['newsletter','archivo','signup','signup-article','latest-home'].includes(hash)||hash.startsWith('articulo/'))){location.href=hash.startsWith('articulo/')?'newsletter-post.html?slug='+encodeURIComponent(hash.slice(9)):'newsletter.html';return;}
+ $$('.view').forEach(v=>v.hidden=v.id!==page+'-view');$$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===(page==='cr'?'cristiano':page==='awards'?'premios':page==='mvp'?'mvps':page==='coach'?'entrenadores':page==='about'?'quien-soy':page==='home'?'inicio':page==='collabs'?'colaboraciones':'newsletter')));
  $('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
- requestAnimationFrame(()=>{if(homeAnchors.includes(hash)&&hash!=='inicio'||['archivo','signup','signup-article','mt-live-gallery','experiencias-en-vivo'].includes(hash)){document.getElementById(hash)?.scrollIntoView({block:'start'});}else window.scrollTo(0,0)})
+ requestAnimationFrame(()=>{if(homeAnchors.includes(hash)&&hash!=='inicio'||['archivo','signup','signup-article','mt-live-gallery','experiencias-en-vivo','mt-world'].includes(hash)){document.getElementById(hash)?.scrollIntoView({block:'start'});}else window.scrollTo(0,0)})
 }
 $('#menu').addEventListener('click',()=>{const open=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});
 window.addEventListener('hashchange',route);route();
@@ -256,6 +256,7 @@ function open(e,i=0){
  $('#mt-gallery-thumbs').innerHTML=e.photos.length>1?e.photos.map((p,j)=>'<button type="button" data-photo="'+j+'" aria-label="Foto '+(j+1)+'"><img src="'+p+'" alt=""></button>').join(''):'';
  updatePhoto();if(!dialog.open)dialog.showModal();
 }
+window.mtOpenGalleryMatch=i=>{if(records[i])open(records[i])};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-gallery-id]');if(b){const r=records.find(x=>x.id===b.dataset.galleryId);if(r)open(r)}});
 $('#mt-gallery-prev').onclick=()=>{if(current&&idx>0){idx--;updatePhoto()}};
 $('#mt-gallery-next').onclick=()=>{if(current&&idx<current.photos.length-1){idx++;updatePhoto()}};

@@ -588,6 +588,33 @@ const DATA = {
         "away": []
       },
       "source": "https://www.laliga.com/partido/temporada-2025-2026-laliga-ea-sports-real-madrid-levante-ud-20"
+    },
+    {
+      "home": "Salzburg",
+      "away": "Real Madrid",
+      "score": "0 – 3",
+      "date": "2025-06-26",
+      "venue": "Lincoln Financial Field · Philadelphia, EE. UU.",
+      "title": "El Real Madrid en el Mundial de Clubes",
+      "competition": "Mundial de Clubes 2025 · Fase de grupos",
+      "note": "Una noche de Mundial de Clubes bajo la lluvia en Philadelphia.",
+      "compKey": "clubworld",
+      "fanKey": "rm",
+      "fanName": "Real Madrid",
+      "photos": [
+        "assets/mt-atlas/phil-1.webp",
+        "assets/mt-atlas/phil-2.webp",
+        "assets/mt-atlas/phil-3.webp"
+      ],
+      "goals": {
+        "home": [],
+        "away": [
+          "Vinícius Jr. 40′",
+          "Federico Valverde 45+3′",
+          "Gonzalo García 84′"
+        ]
+      },
+      "source": "https://www.fifa.com/es/articles/real-madrid-salzburgo-goles-resultado-resumen-video"
     }
   ],
   "mvpPortraitsHD": {
@@ -602,7 +629,7 @@ const DATA = {
     "world": "assets/mt-redesign/img/album-world-d123db87c3f4.png",
     "mx": "assets/mt-redesign/img/album-mx-a8d1b93f74bd.png",
     "pumas": "assets/mt-redesign/img/album-pumas-772c6a93b570.png",
-    "cr7": "assets/mt-redesign/img/aboutCristiano-1602d6a062aea8.webp"
+    "cr7": "assets/mt-redesign/img/aboutCristiano-1602d6a062aea8.webp",
+    "clubworld": "assets/mt-atlas/clubworld25.png"
   }
 };
-
