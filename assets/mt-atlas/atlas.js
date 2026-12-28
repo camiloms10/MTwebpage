@@ -8,7 +8,11 @@ if(careerRecords){
  award.setAttribute('aria-label','Globe Soccer Awards 2026');
  award.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:8px';
  award.innerHTML='<small>GLOBE SOCCER AWARDS · 2026</small><b style="font-size:clamp(22px,3vw,32px);letter-spacing:-.04em">The Greatest</b><b>Mejor jugador de la historia</b><small>Premio especial · 28 de diciembre de 2026</small><a href="https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/" target="_blank" rel="noopener" style="font-size:13px">Fuente</a>';
- careerRecords.append(award);
+ const honours=document.createElement('article');
+ honours.className='surface';
+ honours.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:7px';
+ honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
+ careerRecords.append(honours,award);
 }
 const desktop=matchMedia('(min-width:1001px)'),summary=$('.mt-cr-split article:nth-child(2)'),detail=document.createElement('article');
 detail.className='surface mt-cr-inline';detail.hidden=true;detail.id='mt-cr-inline';detail.setAttribute('aria-live','polite');summary.after(detail);
@@ -52,7 +56,7 @@ function markSelection(){
   else{b.removeAttribute('aria-pressed');b.removeAttribute('aria-controls');b.setAttribute('aria-haspopup','dialog')}
  })
 }
-function resetDetail(){selectedTeam=-1;detail.hidden=true;detail.replaceChildren();summary.hidden=false;markSelection()}
+function resetDetail(){selectedTeam=-1;detail.hidden=true;detail.replaceChildren();summary.hidden=false;$('.mt-cr-board').style.alignSelf='';markSelection()}
 detail.onclick=e=>{if(e.target.closest('.cr-return')){const i=selectedTeam;resetDetail();document.querySelector('[data-cr-team="'+i+'"]')?.focus({preventScroll:true})}};
 function renderTeams(metric='goals'){let idx=metric==='goals'?2:3,max=Math.max(...teams.map(t=>t[idx]));
 $('#mt-cr-clubs').innerHTML=teams.map((t,i)=>'<button type="button" data-cr-team="'+i+'" class="mt-cr-team" aria-haspopup="dialog"><span class="mt-portrait"><img class="mt-portrait-pic" src="'+base+clubDetails[i][0]+'" alt=""><img class="mt-portrait-badge" loading="lazy" src="'+base+t[4]+'" alt="" onerror="this.style.visibility=\'hidden\'"></span><div><b>'+t[0]+'</b><small>'+t[1]+'</small><div class="mt-cr-team-bar"><i style="width:'+t[idx]/max*100+'%;background:'+t[5]+'"></i></div></div><span class="mt-cr-team-value">'+t[idx]+'</span><span class="mt-cr-chevron" aria-hidden="true">›</span></button>').join('');markSelection()}
@@ -66,12 +70,307 @@ const clubDetails=[
 ['cr-nassr.webp','La última frontera.',3,[['Copa de Campeones Árabe',1],['Liga saudí',1],['Supercopa saudí',1]],'115','122','Liga saudí','35 goles en la liga 2023/24.',''],
 ['cr-portugal.jpg','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando · Máximo goleador de la Nations League 2025 (Liga A).','']
 ];
+const clubHonours=[
+  {
+    "awards": [
+      [
+        "Promesa del fútbol portugués",
+        "Sin premios individuales mayores en su breve etapa profesional."
+      ]
+    ],
+    "records": [
+      [
+        "Primeros goles oficiales",
+        "7 de octubre de 2002."
+      ],
+      [
+        "Supertaça Cândido de Oliveira 2002",
+        "Único título colectivo de su etapa; suplente no utilizado."
+      ]
+    ]
+  },
+  {
+    "awards": [
+      [
+        "Balón de Oro",
+        "2008"
+      ],
+      [
+        "FIFA World Player of the Year",
+        "2008"
+      ],
+      [
+        "Bota de Oro de la Premier League",
+        "2007/08 · 31 goles"
+      ],
+      [
+        "Bota de Oro Europea",
+        "2007/08"
+      ],
+      [
+        "Premio Puskás",
+        "2009 · Disparo de larga distancia contra el Porto"
+      ],
+      [
+        "PFA Players’ Player of the Year",
+        "2006/07 y 2007/08"
+      ],
+      [
+        "Sir Matt Busby Player of the Year",
+        "2003/04, 2006/07, 2007/08 y 2021/22"
+      ],
+      [
+        "Máximo goleador de la Champions League",
+        "2007/08"
+      ]
+    ],
+    "records": [
+      [
+        "Récord del Manchester United en una temporada de Premier League",
+        "31 goles en 2007/08."
+      ],
+      [
+        "Figura de la era Ferguson",
+        "Uno de sus jugadores más determinantes."
+      ]
+    ],
+    "sources": [
+      [
+        "Manchester United",
+        "https://www.manutd.com/en/news/cristiano-ronaldo-wins-man-utd-sir-matt-busby-player-of-the-year-award-2021-22-06-june-2022"
+      ],
+      [
+        "FIFA · Premio Puskás",
+        "https://inside.fifa.com/es/news/una-decada-de-los-mejores-goles-3024206"
+      ]
+    ]
+  },
+  {
+    "awards": [
+      [
+        "Balón de Oro ×4",
+        "2013, 2014, 2016 y 2017"
+      ],
+      [
+        "The Best FIFA Men’s Player ×2",
+        "2016 y 2017"
+      ],
+      [
+        "Trofeo Pichichi ×3",
+        "2010/11 (40 goles), 2013/14 (31) y 2014/15 (48)"
+      ],
+      [
+        "Bota de Oro Europea ×3",
+        "2010/11, 2013/14 y 2014/15"
+      ],
+      [
+        "Máximo goleador de la Champions League",
+        "6 temporadas con el Madrid · 7 en toda su carrera"
+      ],
+      [
+        "UEFA Men’s Player of the Year",
+        "2013/14, 2015/16 y 2016/17"
+      ],
+      [
+        "Balón de Oro del Mundial de Clubes",
+        "2016"
+      ]
+    ],
+    "records": [
+      [
+        "Máximo goleador histórico del Real Madrid",
+        "450 goles."
+      ],
+      [
+        "Máximo goleador histórico de la Champions League",
+        "140 goles."
+      ],
+      [
+        "Récord de goles en una edición de Champions",
+        "17 goles en 2013/14."
+      ],
+      [
+        "Temporadas de 50+ goles",
+        "En múltiples campañas con el Madrid."
+      ]
+    ]
+  },
+  {
+    "awards": [
+      [
+        "Capocannoniere de la Serie A",
+        "2020/21 · 29 goles"
+      ],
+      [
+        "MVP de la Serie A",
+        "2018/19"
+      ],
+      [
+        "Mejor jugador de la Serie A · Gran Galà del Calcio (AIC)",
+        "2018/19 y 2019/20"
+      ],
+      [
+        "MVP de la Juventus",
+        "2019/20 y 2020/21"
+      ],
+      [
+        "Mejor delantero de la Serie A",
+        "2020/21"
+      ],
+      [
+        "Jugador del Mes",
+        "Varios premios de la Serie A y de la Juventus"
+      ]
+    ],
+    "records": [
+      [
+        "Más de 100 goles con Juventus",
+        "Primer jugador del club en alcanzar 100 goles en sus primeras tres temporadas."
+      ],
+      [
+        "Protagonista de títulos",
+        "Clave en los títulos de liga y copa."
+      ]
+    ],
+    "sources": [
+      [
+        "Juventus · MVP 2019/20",
+        "https://www.juventus.com/en/news/articles/mvp-of-the-year-cristiano-wins"
+      ],
+      [
+        "Juventus · MVP 2020/21",
+        "https://www.juventus.com/en/news/articles/cuadra-named-may-s-mvp-cristiano-mvp-of-the-season"
+      ],
+      [
+        "Lega Serie A · Premios 2020/21",
+        "https://img.legaseriea.it/vimages/16fdc2e35eddea51/cs_82_-_mvp_stagione_20-21.pdf"
+      ]
+    ]
+  },
+  {
+    "awards": [
+      [
+        "Máximo goleador de la Saudi Pro League ×2",
+        "2023/24 (35 goles) y 2024/25 (25)"
+      ],
+      [
+        "Mejor jugador de Oriente Medio · Globe Soccer Awards",
+        "2023, 2024 y 2025"
+      ],
+      [
+        "Máximo goleador de la Arab Club Champions Cup",
+        "2023"
+      ],
+      [
+        "Fans’ Player of the Season de la Saudi Pro League",
+        "2024/25"
+      ],
+      [
+        "Gol de la temporada · Saudi Pro League",
+        "2024/25"
+      ],
+      [
+        "Jugador del Mes",
+        "Varios premios"
+      ],
+      [
+        "The Greatest · Globe Soccer Awards",
+        "2026 · Mejor jugador de la historia"
+      ]
+    ],
+    "records": [
+      [
+        "Récord de goles en una temporada de liga saudí",
+        "35 goles en 2023/24."
+      ],
+      [
+        "Más de 100 goles con Al Nassr",
+        "Uno de los grandes goleadores de la liga saudí en poco tiempo."
+      ]
+    ],
+    "sources": [
+      [
+        "Saudi Pro League · Fans’ Choice Awards",
+        "https://www.spl.com.sa/en/news/ronaldo-and-al-ittihad-win-big-in-fans-choice-awards"
+      ],
+      [
+        "Globe Soccer · The Greatest",
+        "https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/"
+      ]
+    ]
+  },
+  {
+    "awards": [
+      [
+        "Bota de Oro de la Eurocopa",
+        "2020 · 5 goles"
+      ],
+      [
+        "Máximo goleador de la UEFA Nations League",
+        "2019 (fase final, 3 goles) y 2025 (Liga A, 8 goles)"
+      ],
+      [
+        "Equipo del torneo de la Eurocopa",
+        "2004, 2012 y 2016"
+      ],
+      [
+        "All-Time XI de la Eurocopa",
+        "Once histórico"
+      ]
+    ],
+    "records": [
+      [
+        "Máximo goleador histórico del fútbol masculino internacional",
+        "146 goles."
+      ],
+      [
+        "Jugador con más partidos internacionales masculinos de la historia",
+        "234 partidos."
+      ],
+      [
+        "Máximo goleador histórico de la Eurocopa",
+        "14 goles."
+      ],
+      [
+        "Único futbolista masculino en marcar en 6 Mundiales",
+        "2006, 2010, 2014, 2018, 2022 y 2026 · 11 goles en 27 partidos."
+      ],
+      [
+        "Más hat-tricks internacionales",
+        "10."
+      ],
+      [
+        "Más goles en clasificatorios de Mundiales y Eurocopas",
+        "Récord en ambas competiciones."
+      ],
+      [
+        "Capitán con más partidos de Portugal",
+        "Referente histórico de la selección."
+      ]
+    ],
+    "sources": [
+      [
+        "UEFA · Nations League",
+        "https://es.uefa.com/uefanationsleague/news/0291-1bd3209e1216-df79d4613b48-1000--maximo-goleador-alipay-de-la-nations-league-2024-25-vikt/"
+      ],
+      [
+        "UEFA · Equipo del torneo",
+        "https://www.uefa.com/uefaeuro/history/news/0253-0d7e2e625399-3637c1584e8e-1000--uefa-euro-2016-team-of-the-tournament-revealed/"
+      ]
+    ]
+  }
+];
+function honoursFor(i){
+ const h=clubHonours[i];
+ const section=(title,rows)=>'<section style="min-width:0"><h3 style="font-size:18px;margin:0 0 10px;letter-spacing:-.035em">'+title+'</h3><ul style="list-style:none;padding:0;margin:0;display:grid;gap:0">'+rows.map(([name,note])=>'<li style="padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);display:grid;gap:3px"><b style="font-size:14px;line-height:1.35;overflow-wrap:anywhere">'+name+'</b><small style="line-height:1.5;color:var(--muted);font-size:13px;overflow-wrap:anywhere">'+note+'</small></li>').join('')+'</ul></section>';
+ return '<div class="mt-cr-honours" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)">'+section('Premios individuales',h.awards)+section('Récords y trayectoria',h.records)+'</div>'+(h.sources?'<div class="mt-cr-detail-note" style="display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px">'+h.sources.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>').join('')+'</div>':'');
+}
 renderTeams();const cd=$('#mt-cr-club-dialog');let clubTrigger=null;
 function openClub(i,trigger){
  const t=teams[i],d=clubDetails[i];clubTrigger=trigger;
- const html='<div class="mt-cr-detail-hero" style="--team:'+t[5]+'"><img class="mt-cr-detail-photo" src="'+base+d[0]+'" alt="Cristiano Ronaldo con '+t[0]+'"><div class="mt-cr-detail-hero-copy"><img class="mt-cr-detail-crest" src="'+base+t[4]+'" alt=""><small>'+t[1]+'</small><h2 id="mt-cr-detail-title">'+t[0]+'</h2><p>'+d[1]+'</p></div></div><div class="mt-cr-detail-content"><div class="mt-cr-detail-kpis"><div><strong>'+t[2]+'</strong><small>Goles</small></div><div><strong>'+t[3]+'</strong><small>Partidos</small></div><div><strong>'+(t[2]/t[3]).toFixed(2)+'</strong><small>Goles / partido</small></div><div><strong>'+d[2]+'</strong><small>Títulos colectivos</small></div></div><section class="mt-cr-detail-share"><div><b>Porcentaje de los 992 goles</b><strong>'+(t[2]/992*100).toFixed(1)+'%</strong></div><div class="mt-cr-team-bar"><i style="width:'+t[2]/992*100+'%;background:'+t[5]+'"></i></div></section><div class="mt-cr-detail-columns"><section><h3>Palmarés</h3><div class="mt-cr-trophy-list">'+d[3].map(([n,k])=>'<div><span>🏆 '+n+'</span><b>× '+k+'</b></div>').join('')+'</div></section><section><h3>'+d[6]+'</h3><div class="mt-cr-league-kpi"><b>'+d[4]+'</b><span>goles en '+d[5]+' partidos</span></div><h3>Huella histórica</h3><p>'+d[7]+'</p></section></div><p class="mt-cr-detail-note">Datos del mismo corte del contador. Palmarés colectivo: incluye títulos del equipo durante su etapa, incluso si no disputó la final. <a href="https://www.sportingnews.com/in/football/news/cristiano-ronaldo-1000-goal-cr7-career-soccer-history-record/fc9619a155e93e866a5871ee" target="_blank" rel="noopener">Estadísticas</a> · <a href="https://bolavip.com/en/amp/soccer/cristiano-ronaldos-career-titles-compared-with-lionel-messi-after-al-nassrs-2026-saudi-super-cup-win" target="_blank" rel="noopener">Palmarés</a>'+(d[8]?' · <a href="'+d[8]+'" target="_blank" rel="noopener">Fotografía</a>':'')+'</p></div>';
+ const html='<div class="mt-cr-detail-hero" style="--team:'+t[5]+'"><img class="mt-cr-detail-photo" src="'+base+d[0]+'" alt="Cristiano Ronaldo con '+t[0]+'"><div class="mt-cr-detail-hero-copy"><img class="mt-cr-detail-crest" src="'+base+t[4]+'" alt=""><small>'+t[1]+'</small><h2 id="mt-cr-detail-title">'+t[0]+'</h2><p>'+d[1]+'</p></div></div><div class="mt-cr-detail-content"><div class="mt-cr-detail-kpis"><div><strong>'+t[2]+'</strong><small>Goles</small></div><div><strong>'+t[3]+'</strong><small>Partidos</small></div><div><strong>'+(t[2]/t[3]).toFixed(2)+'</strong><small>Goles / partido</small></div><div><strong>'+d[2]+'</strong><small>Títulos colectivos</small></div></div><section class="mt-cr-detail-share"><div><b>Porcentaje de los 992 goles</b><strong>'+(t[2]/992*100).toFixed(1)+'%</strong></div><div class="mt-cr-team-bar"><i style="width:'+t[2]/992*100+'%;background:'+t[5]+'"></i></div></section><div class="mt-cr-detail-columns"><section><h3>Palmarés</h3><div class="mt-cr-trophy-list">'+d[3].map(([n,k])=>'<div><span>🏆 '+n+'</span><b>× '+k+'</b></div>').join('')+'</div></section><section><h3>'+d[6]+'</h3><div class="mt-cr-league-kpi"><b>'+d[4]+'</b><span>goles en '+d[5]+' partidos</span></div><h3>Huella histórica</h3><p>'+d[7]+'</p></section></div>'+honoursFor(i)+'<p class="mt-cr-detail-note">Datos del mismo corte del contador. Palmarés colectivo: incluye títulos del equipo durante su etapa, incluso si no disputó la final. <a href="https://www.sportingnews.com/in/football/news/cristiano-ronaldo-1000-goal-cr7-career-soccer-history-record/fc9619a155e93e866a5871ee" target="_blank" rel="noopener">Estadísticas</a> · <a href="https://bolavip.com/en/amp/soccer/cristiano-ronaldos-career-titles-compared-with-lionel-messi-after-al-nassrs-2026-saudi-super-cup-win" target="_blank" rel="noopener">Palmarés</a>'+(d[8]?' · <a href="'+d[8]+'" target="_blank" rel="noopener">Fotografía</a>':'')+'</p></div>';
  if(desktop.matches){
-  selectedTeam=i;summary.hidden=true;detail.hidden=false;
+  selectedTeam=i;summary.hidden=true;detail.hidden=false;$('.mt-cr-board').style.alignSelf='start';
   detail.innerHTML='<button type="button" class="cr-return">Ver total</button>'+html.replace('id="mt-cr-detail-title"','id="cr-inline-title"');
   markSelection();return
  }
