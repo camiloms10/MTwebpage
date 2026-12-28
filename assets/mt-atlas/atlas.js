@@ -50,12 +50,12 @@ $('#mt-cr-clubs').innerHTML=teams.map((t,i)=>'<button type="button" data-cr-team
 $('#mt-cr-filter').onclick=e=>{let b=e.target.closest('[data-cr-metric]');if(b){$('#mt-cr-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTeams(b.dataset.crMetric)}};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-mt-match]');if(b){let i=Number(b.dataset.mtMatch);window.mtOpenGalleryMatch(i)}});
 const clubDetails=[
-['sporting-cr.png','El inicio de todo.',1,[['Supercopa de Portugal',1]],'3','25','Liga portuguesa','Primer gol oficial: 7 de octubre de 2002.','https://www.lasexta.com/noticias/deportes/futbol/cumplen-anos-primer-gol-oficial-cristiano-ronaldo_2017100759d8e3ea0cf2546f684b420c.html'],
-['united-cr.png','De promesa a Balón de Oro.',10,[['Premier League',3],['FA Cup',1],['Copa de la Liga',2],['Community Shield',2],['Champions League',1],['Mundial de Clubes',1]],'103','236','Premier League','Balón de Oro 2008 · Bota de Oro 2007/08.','https://news.livedoor.com/article/detail/19970479/'],
-['hero.webp','El máximo goleador del Madrid.',16,[['LaLiga',2],['Copa del Rey',2],['Supercopa de España',2],['Champions League',4],['Supercopa de Europa',3],['Mundial de Clubes',3]],'311','292','LaLiga','4 Balones de Oro · 3 Botas de Oro · 17 goles en una edición de Champions.',''],
-['juventus-cr.png','Centenario en Italia.',5,[['Serie A',2],['Coppa Italia',1],['Supercopa italiana',2]],'81','98','Serie A','Capocannoniere de Serie A 2020/21.','https://www.charitystars.com/product/ronaldo-s-juventus-match-shirt-2018-19-6'],
-['nassr-cr.png','La última frontera.',3,[['Copa de Campeones Árabe',1],['Liga saudí',1],['Supercopa saudí',1]],'115','122','Liga saudí','35 goles en la liga 2023/24.','https://tntsports.com.br/melhorfuteboldomundo/Conheca-o-ex-jogador-de-futebol-que-e-sete-vezes-mais-rico-que-Cristiano-Ronaldo-20250317-0012.html'],
-['portugal-cr.png','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando.','https://www.sarayanews.com/article/1039815/']
+['cr-sporting.webp','El inicio de todo.',1,[['Supercopa de Portugal',1]],'3','25','Liga portuguesa','Primer gol oficial: 7 de octubre de 2002.',''],
+['cr-united.webp','De promesa a Balón de Oro.',10,[['Premier League',3],['FA Cup',1],['Copa de la Liga',2],['Community Shield',2],['Champions League',1],['Mundial de Clubes',1]],'103','236','Premier League','Balón de Oro 2008 · Bota de Oro 2007/08.',''],
+['cr-madrid.webp','El máximo goleador del Madrid.',16,[['LaLiga',2],['Copa del Rey',2],['Supercopa de España',2],['Champions League',4],['Supercopa de Europa',3],['Mundial de Clubes',3]],'311','292','LaLiga','4 Balones de Oro · 3 Botas de Oro · 17 goles en una edición de Champions.',''],
+['cr-juventus.webp','Centenario en Italia.',5,[['Serie A',2],['Coppa Italia',1],['Supercopa italiana',2]],'81','98','Serie A','Capocannoniere de Serie A 2020/21.',''],
+['cr-nassr.webp','La última frontera.',3,[['Copa de Campeones Árabe',1],['Liga saudí',1],['Supercopa saudí',1]],'115','122','Liga saudí','35 goles en la liga 2023/24.',''],
+['cr-portugal.jpg','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando.','']
 ];
 renderTeams();const cd=$('#mt-cr-club-dialog');let clubTrigger=null;
 function openClub(i,trigger){
