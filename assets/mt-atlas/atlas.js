@@ -13,6 +13,13 @@ if(careerRecords){
  honours.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:7px';
  honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
  careerRecords.append(honours,award);
+ const archive=document.createElement('article');
+ archive.className='surface';
+ archive.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:12px';
+ const groups=[["Premios internacionales",[["Onze d’Or","2008 y 2016/17"],["World Soccer Player of the Year","2008, 2013, 2014, 2016 y 2017"],["Globe Soccer · Best Player of the Year","2011, 2014, 2016, 2017, 2018 y 2019"],["Globe Soccer · Player of the Century","2001–2020 · entregado en 2020"],["UEFA · Premio especial al máximo goleador histórico de la Champions League","2024 · entregado por el presidente de la UEFA, por sus 140 goles"]]],["Equipos ideales",[["FIFA FIFPRO World 11","15 apariciones consecutivas: 2007–2021"],["UEFA Team of the Year","15 apariciones: 2004 y 2007–2020"],["Ballon d’Or Dream Team","2020"],["UEFA Champions League Squad of the Season","Varias ediciones"]]]];
+ const links=[["Globe Soccer","https://www.globesoccer.com/history/edition-2020/"],["UEFA · Premio especial 2024","https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"],["FIFPRO · Historial del World 11","https://www.fifpro.org/en/articles/2023/10/history-mens-world-11"],["UEFA · Récords","https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"]];
+ archive.innerHTML='<h3 style="font-size:21px;letter-spacing:-.04em;margin:0">Reconocimientos de carrera</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">'+groups.map(([title,rows])=>'<section style="min-width:0"><h4 style="margin:0 0 6px;font-size:15px;color:var(--muted)">'+title+'</h4><ul style="list-style:none;margin:0;padding:0">'+rows.map(([name,note])=>'<li style="padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);display:grid;gap:4px"><b style="font-size:14px;line-height:1.4;overflow-wrap:anywhere">'+name+'</b><small style="font-size:13px;line-height:1.5">'+note+'</small></li>').join('')+'</ul></section>').join('')+'</div><div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px">'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>').join('')+'</div>';
+ careerRecords.append(archive);
 }
 const desktop=matchMedia('(min-width:1001px)'),summary=$('.mt-cr-split article:nth-child(2)'),detail=document.createElement('article');
 detail.className='surface mt-cr-inline';detail.hidden=true;detail.id='mt-cr-inline';detail.setAttribute('aria-live','polite');summary.after(detail);
@@ -122,6 +129,38 @@ const clubHonours=[
       [
         "Máximo goleador de la Champions League",
         "2007/08"
+      ],
+      [
+        "UEFA Club Footballer of the Year",
+        "2007/08"
+      ],
+      [
+        "UEFA Club Forward of the Year",
+        "2007/08"
+      ],
+      [
+        "Trofeo Bravo",
+        "2004"
+      ],
+      [
+        "FIFPRO World Player of the Year",
+        "2007/08 · entregado en 2008"
+      ],
+      [
+        "FIFPRO Young Player Fan Award",
+        "2004/05 y 2005/06 · elegido por los aficionados"
+      ],
+      [
+        "PFA Young Player of the Year",
+        "2006/07"
+      ],
+      [
+        "FWA Footballer of the Year",
+        "2006/07 y 2007/08"
+      ],
+      [
+        "Premier League Player of the Season",
+        "2006/07 y 2007/08"
       ]
     ],
     "records": [
@@ -142,6 +181,18 @@ const clubHonours=[
       [
         "FIFA · Premio Puskás",
         "https://inside.fifa.com/es/news/una-decada-de-los-mejores-goles-3024206"
+      ],
+      [
+        "UEFA · FIFPRO 2008",
+        "https://www.uefa.com/uefachampionsleague/news/01d2-0e7033fdbaca-daae14be815e-1000%E2%80%93ronaldo-voted-fifpro-world-player-of-the-year/"
+      ],
+      [
+        "UEFA · FIFPRO 2005",
+        "https://www.uefa.com/uefachampionsleague/news/01ad-0e6cfbcad300-5178c4820aab-1000--ronaldinho-collects-players-prize/"
+      ],
+      [
+        "UEFA · FIFPRO 2006",
+        "https://www.uefa.com/uefachampionsleague/news/0250-0c50f26aa01e-3270f0ad847c-1000--ronaldinho-tops-world-players-poll/"
       ]
     ]
   },
@@ -149,7 +200,7 @@ const clubHonours=[
     "awards": [
       [
         "Balón de Oro ×4",
-        "2013, 2014, 2016 y 2017"
+        "FIFA Ballon d’Or: 2013 y 2014 · Ballon d’Or: 2016 y 2017"
       ],
       [
         "The Best FIFA Men’s Player ×2",
@@ -165,7 +216,7 @@ const clubHonours=[
       ],
       [
         "Máximo goleador de la Champions League",
-        "6 temporadas con el Madrid · 7 en toda su carrera"
+        "2012/13, 2013/14, 2014/15, 2015/16, 2016/17 y 2017/18 · 7 veces en toda su carrera"
       ],
       [
         "UEFA Men’s Player of the Year",
@@ -174,6 +225,14 @@ const clubHonours=[
       [
         "Balón de Oro del Mundial de Clubes",
         "2016"
+      ],
+      [
+        "Mejor jugador de LaLiga",
+        "2013/14"
+      ],
+      [
+        "Trofeo Alfredo Di Stéfano",
+        "2011/12, 2012/13, 2013/14 y 2015/16"
       ]
     ],
     "records": [
@@ -192,6 +251,12 @@ const clubHonours=[
       [
         "Temporadas de 50+ goles",
         "En múltiples campañas con el Madrid."
+      ]
+    ],
+    "sources": [
+      [
+        "UEFA · Récords de Cristiano",
+        "https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"
       ]
     ]
   },
@@ -220,6 +285,10 @@ const clubHonours=[
       [
         "Jugador del Mes",
         "Varios premios de la Serie A y de la Juventus"
+      ],
+      [
+        "Golden Foot",
+        "2020"
       ]
     ],
     "records": [
@@ -316,6 +385,18 @@ const clubHonours=[
       [
         "All-Time XI de la Eurocopa",
         "Once histórico"
+      ],
+      [
+        "The Best FIFA Special Award",
+        "2021 · entregado en enero de 2022 por el récord histórico de goles con selecciones masculinas"
+      ],
+      [
+        "Mejor jugador portugués · FPF / Quinas de Ouro",
+        "Varias ediciones"
+      ],
+      [
+        "Mejor futbolista portugués en el extranjero · CNID",
+        "2018 · compartido con Bernardo Silva"
       ]
     ],
     "records": [
@@ -356,6 +437,18 @@ const clubHonours=[
       [
         "UEFA · Equipo del torneo",
         "https://www.uefa.com/uefaeuro/history/news/0253-0d7e2e625399-3637c1584e8e-1000--uefa-euro-2016-team-of-the-tournament-revealed/"
+      ],
+      [
+        "FIFA · Premio especial",
+        "https://publications.fifa.com/en/annual-report-2021/2021-at-a-glance/the-best-fifa-football-awards/"
+      ],
+      [
+        "FPF / Sindicato de Jugadores · Quinas de Ouro",
+        "https://sjogadores.pt/?id=9310&op=OP_SHOW_DETAIL&pt=news"
+      ],
+      [
+        "CNID · Trofeo 2018",
+        "https://cnid.pt/2019/04/02/cristiano-ronaldo-e-bernardo-silva-ja-tem-o-trofeu-cnid-2018/"
       ]
     ]
   }
