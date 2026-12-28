@@ -1,6 +1,15 @@
 (()=>{
 const $=s=>document.querySelector(s),base='assets/mt-atlas/';
 const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manchester United','2003–2009 · 2021–2022',145,346,'united.png','#d94848'],['Real Madrid','2009–2018',450,438,'rmCrest.webp','#bba066'],['Juventus','2018–2021',101,134,'juventus.png','#888a98'],['Al Nassr','2023–actualidad',145,168,'nassr.png','#c3a634'],['Portugal','2003–2026',146,234,'fpf.png','#4279ca']];
+const careerRecords=$('.mt-cr-extra-records');
+if(careerRecords){
+ const award=document.createElement('article');
+ award.className='surface';
+ award.setAttribute('aria-label','Globe Soccer Awards 2026');
+ award.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:8px';
+ award.innerHTML='<small>GLOBE SOCCER AWARDS · 2026</small><b style="font-size:clamp(22px,3vw,32px);letter-spacing:-.04em">The Greatest</b><b>Mejor jugador de la historia</b><small>Premio especial · 28 de diciembre de 2026</small><a href="https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/" target="_blank" rel="noopener" style="font-size:13px">Fuente</a>';
+ careerRecords.append(award);
+}
 const desktop=matchMedia('(min-width:1001px)'),summary=$('.mt-cr-split article:nth-child(2)'),detail=document.createElement('article');
 detail.className='surface mt-cr-inline';detail.hidden=true;detail.id='mt-cr-inline';detail.setAttribute('aria-live','polite');summary.after(detail);
 let selectedTeam=-1;
@@ -51,11 +60,11 @@ $('#mt-cr-filter').onclick=e=>{let b=e.target.closest('[data-cr-metric]');if(b){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-mt-match]');if(b){let i=Number(b.dataset.mtMatch);window.mtOpenGalleryMatch(i)}});
 const clubDetails=[
 ['cr-sporting.webp','El inicio de todo.',1,[['Supercopa de Portugal',1]],'3','25','Liga portuguesa','Primer gol oficial: 7 de octubre de 2002.',''],
-['cr-united.webp','De promesa a Balón de Oro.',10,[['Premier League',3],['FA Cup',1],['Copa de la Liga',2],['Community Shield',2],['Champions League',1],['Mundial de Clubes',1]],'103','236','Premier League','Balón de Oro 2008 · Bota de Oro 2007/08.',''],
+['cr-united.webp','De promesa a Balón de Oro.',10,[['Premier League',3],['FA Cup',1],['Copa de la Liga',2],['Community Shield',2],['Champions League',1],['Mundial de Clubes',1]],'103','236','Premier League','Balón de Oro 2008 · Bota de Oro 2007/08 · Premio Puskás 2009 (gol de larga distancia contra el Porto).',''],
 ['cr-madrid.webp','El máximo goleador del Madrid.',16,[['LaLiga',2],['Copa del Rey',2],['Supercopa de España',2],['Champions League',4],['Supercopa de Europa',3],['Mundial de Clubes',3]],'311','292','LaLiga','4 Balones de Oro · 3 Botas de Oro · 17 goles en una edición de Champions.',''],
 ['cr-juventus.webp','Centenario en Italia.',5,[['Serie A',2],['Coppa Italia',1],['Supercopa italiana',2]],'81','98','Serie A','Capocannoniere de Serie A 2020/21.',''],
 ['cr-nassr.webp','La última frontera.',3,[['Copa de Campeones Árabe',1],['Liga saudí',1],['Supercopa saudí',1]],'115','122','Liga saudí','35 goles en la liga 2023/24.',''],
-['cr-portugal.jpg','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando.','']
+['cr-portugal.jpg','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando · Máximo goleador de la Nations League 2025 (Liga A).','']
 ];
 renderTeams();const cd=$('#mt-cr-club-dialog');let clubTrigger=null;
 function openClub(i,trigger){
