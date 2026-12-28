@@ -288,7 +288,7 @@ requestAnimationFrame(sync);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const reviewing=()=>document.body.classList.contains('mt-review-active');
  const initGlass=()=>document.querySelectorAll('.segmented').forEach(group=>{
-  if(group.dataset.glassReady)return;
+  if(group.dataset.glassReady||group.matches('#comp-filter,#mvp-tabs'))return;
   const buttons=[...group.querySelectorAll(':scope > button')];if(buttons.length<2)return;
   group.dataset.glassReady='true'; group.classList.add('mt-glass-control');
   const lens=document.createElement('span');lens.className='mt-glass-lens';lens.setAttribute('aria-hidden','true');group.prepend(lens);
@@ -332,4 +332,103 @@ requestAnimationFrame(sync);
  });
  initGlass();
  document.addEventListener('DOMContentLoaded',initGlass,{once:true});
+})();
+
+;(()=>{
+const style=document.createElement("style");style.textContent=":root{--milk:rgba(248,249,255,.64);--rim:#ffffffcc;--gleam:#ffffffcc;--ink:#171822;--drop:#ffffff8c;--fog:#f1f2f6;--focus:#76530a}\n:root[data-theme=dark]{--milk:rgba(22,24,33,.67);--rim:#ffffff40;--gleam:#ffffff61;--ink:#fafaff;--drop:#ffffff29;--fog:#202127;--focus:#ffe29a}\nhtml body .mt-optic{\n background:radial-gradient(ellipse 115px 80px at var(--gx,18%) var(--gy,-22%),var(--shine,#ffffff33),transparent 98%),linear-gradient(155deg,#ffffff24,transparent 37%,transparent 67%,#ffffff15),var(--milk)!important;\n border:1px solid var(--rim)!important;\n box-shadow:inset 0 1px 1px var(--gleam),inset 1px 0 2px #fff3,inset -1px -1px 2px #ffffff52,inset 0 -3px 6px #1117290c,0 1px 3px #10142420,0 9px 29px #0a10201a!important;\n -webkit-backdrop-filter:saturate(165%) blur(15px)!important;\n backdrop-filter:var(--lens,brightness(1)) saturate(165%) blur(15px)!important;\n}\nhtml body .topbar.mt-optic{border:0!important;border-bottom:1px solid var(--rim)!important;box-shadow:0 2px 14px #151a290a!important}\nhtml body .mt-app-more-panel.mt-optic{background-color:color-mix(in srgb,var(--fog) 55%,transparent)!important}\nhtml body #inicio .mt-optic{--milk:#10132254;--rim:#ffffff68;--gleam:#ffffff73;color:white!important;text-shadow:0 1px 5px #0008;backdrop-filter:var(--lens,brightness(1)) saturate(145%) blur(6px)!important;-webkit-backdrop-filter:saturate(145%) blur(6px)!important}\nhtml body .mt-app-dock.mt-optic :is(a,button){color:var(--ink)!important;opacity:1!important}\nhtml body .mt-app-dock.mt-optic :is(.mt-app-icon,.mt-app-label){opacity:1!important}\nhtml body .mt-app-dock.mt-optic [aria-current=page] .mt-app-icon{color:var(--focus)!important}\nhtml body .mt-optic .mt-liquid-drop,html body .mt-optic .mt-glider{\n background:linear-gradient(145deg,#ffffff30,transparent 56%,#ffffff15),var(--drop)!important;\n box-shadow:inset 0 1px 1px var(--gleam),inset 0 -1px 2px #ffffff57,0 2px 7px #14182921!important;\n border:1px solid var(--rim)!important}\nhtml body .mt-optic[data-liquid-lift=true] .mt-liquid-drop{background:#ffffff26!important;box-shadow:inset 0 1px 2px #fffe,inset 0 -2px 3px #fffa,0 6px 15px #11142c35!important}\n.mt-track{position:relative;isolation:isolate;border-radius:24px!important}\n.mt-glider{position:absolute;left:0;top:0;pointer-events:none;border-radius:22px;z-index:-1}\n.mt-glider.ready{transition:transform .41s cubic-bezier(.2,.9,.21,1.14),width .34s ease,height .34s ease}\nhtml body .mt-track.mt-optic button{background:transparent!important;box-shadow:none!important;color:var(--ink)!important}\nhtml body .mt-track.mt-optic button:is(.active,[aria-pressed=true]){color:var(--focus)!important;font-weight:700}\n.mt-optic:is(:active,:focus-within){--shine:#ffffff52}\n@media(prefers-reduced-motion:no-preference){\n#inicio .mt-optic,.mt-optic button,.mt-optic .mt-app-icon{transition:scale .32s cubic-bezier(.16,.86,.3,1.5)}\n#inicio .mt-optic:active,.mt-track button:active{scale:.96}\n.mt-app-dock :is(a,button):active .mt-app-icon{scale:1.13}\n}\n@media(prefers-reduced-motion:reduce){.mt-glider.ready{transition:none}}\n@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){\nhtml body .mt-optic,html body #inicio .mt-optic{background:var(--fog)!important;color:var(--ink)!important;text-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}\nhtml[data-theme=dark] .mt-optic:not(:active){--shine:#ffffff19}\nhtml body .mt-app-more-panel.mt-optic{--milk:color-mix(in srgb,var(--fog) 83%,transparent)}\nhtml body #comp-filter button{min-width:0}\n@media(max-width:460px){html body #comp-filter button{padding-inline:3px;gap:4px}html body #comp-filter button img{max-width:19px;object-fit:contain}}\n.mt-track,.mt-track button,.mt-track img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}\nhtml body .mt-track[data-sliding] .mt-glider{transition:none;scale:1.025 1.05;transform-origin:0 0}\nhtml body .mt-track[data-sliding] button{scale:1;transform:none;cursor:grabbing}\nhtml body .mt-track button{cursor:pointer}\nhtml body #comp-filter.mt-track{display:grid!important;grid-template-columns:minmax(max-content,1fr) minmax(max-content,1.2fr) minmax(max-content,1.85fr);width:min(100%,440px);max-width:100%;gap:2px;box-sizing:border-box}\nhtml body #comp-filter.mt-track button{width:auto!important;min-width:max-content!important;padding-inline:clamp(6px,1.4vw,13px)!important;gap:5px;white-space:nowrap}\n@media(max-width:520px){html body #comp-filter.mt-track button{padding-inline:4px!important;font-size:clamp(10px,2.9vw,12px)!important;gap:3px}}\n@media(max-width:350px){html body #comp-filter.mt-track button img{display:none}}\n@media(prefers-reduced-motion:reduce){html body .mt-track[data-sliding] .mt-glider{scale:none}}\n";document.head.append(style);
+// Ignore implicit touch capture transfer from a child to its parent.
+document.addEventListener("lostpointercapture",e=>{const bar=e.target.closest?.(".mt-app-dock,#mt-album-filters");if(bar&&bar!==e.target&&bar.hasPointerCapture(e.pointerId))e.stopPropagation()},true);
+})();
+(()=>{
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const ns='http://www.w3.org/2000/svg';
+const defs=document.createElementNS(ns,'svg');
+defs.setAttribute('width',0);defs.setAttribute('height',0);defs.style.position='absolute';defs.setAttribute('aria-hidden','true');document.body.append(defs);
+// Signed distance to the rounded boundary gives the direction of refraction.
+function lens(el,id){
+ if(!window.chrome || !CSS.supports('backdrop-filter','url(#lens) blur(2px)'))return;
+ const filter=document.createElementNS(ns,'filter');
+ filter.id='mt-lens-'+id;
+ filter.setAttribute('color-interpolation-filters','sRGB');
+ filter.setAttribute('x','0%');filter.setAttribute('y','0%');filter.setAttribute('width','100%');filter.setAttribute('height','100%');
+ filter.innerHTML='<feImage result="field" preserveAspectRatio="none" width="100%" height="100%"/><feDisplacementMap in="SourceGraphic" in2="field" scale="22" xChannelSelector="R" yChannelSelector="G"/>';
+ defs.append(filter);
+ new ResizeObserver(()=>{
+ const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const r=Math.min(w/2,h/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||20);
+ const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(w,h);
+ for(let i=0;i<w*h;i++){
+ const x=i%w+.5-w/2,y=Math.floor(i/w)+.5-h/2;
+ const a=Math.max(0,Math.abs(x)-w/2+r),b=Math.max(0,Math.abs(y)-h/2+r),d=Math.hypot(a,b);
+ const k=d?114*Math.pow(Math.max(0,1-Math.abs(r-d)/Math.min(13,r)),1.6)/d:0;
+ im.data.set([128-Math.sign(x)*a*k,128-Math.sign(y)*b*k,128,255],4*i)
+ }
+ ctx.putImageData(im,0,0);filter.firstChild.setAttribute('href',canvas.toDataURL());
+ el.style.setProperty('--lens','url(#'+filter.id+')')
+ }).observe(el)
+}
+function track(el){
+ let drag=null,ignoreUntil=0;
+ const choices=()=>Array.from(el.querySelectorAll('button:not(:disabled)')).filter(b=>b.offsetWidth);
+ function follow(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved){
+   if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){drag=null;sync();return}
+   if(Math.abs(dx)<5)return;
+   drag.moved=true;el.dataset.sliding='';
+   try{el.setPointerCapture(e.pointerId)}catch{}
+  }
+  const rect=el.getBoundingClientRect(),x=e.clientX-rect.left-el.clientLeft;
+  const buttons=choices();
+  const chosen=buttons.find(b=>x<=b.offsetLeft+b.offsetWidth+1)||buttons.at(-1);
+  if(!chosen)return;
+  drag.choice=chosen;
+  const w=chosen.offsetWidth,left=Math.max(3,Math.min(el.clientWidth-w-3,x-w/2));
+  slider.style.width=w+'px';slider.style.height=chosen.offsetHeight+'px';
+  slider.style.transform='translate3d('+left+'px,'+chosen.offsetTop+'px,0)';
+ }
+ function stop(e,cancel){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!cancel)follow(e);
+  const chosen=drag?.choice;drag=null;delete el.dataset.sliding;
+  if(chosen&&!cancel){ignoreUntil=performance.now()+450;chosen.click()}
+  sync()
+ }
+ el.addEventListener('dragstart',e=>e.preventDefault());
+ el.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||drag)return;
+  ignoreUntil=0;drag={x:e.clientX,y:e.clientY,id:e.pointerId}
+ });
+ window.addEventListener('pointermove',follow,{passive:true});
+ window.addEventListener('pointerup',e=>stop(e,false));
+ window.addEventListener('pointercancel',e=>stop(e,true));
+ el.addEventListener('lostpointercapture',e=>{if(e.target===el)stop(e,true)});
+ el.addEventListener('click',e=>{
+  if(e.isTrusted&&e.detail&&performance.now()<ignoreUntil){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ const slider=document.createElement('span');slider.className='mt-glider';slider.ariaHidden='true';el.classList.add('mt-track');el.prepend(slider);
+ function sync(){
+ const active=el.querySelector('button[aria-pressed=true],button.active');
+ if(!active?.offsetWidth)return;
+ slider.style.width=active.offsetWidth+'px';slider.style.height=active.offsetHeight+'px';
+ slider.style.transform='translate3d('+active.offsetLeft+'px,'+active.offsetTop+'px,0)';
+ if(!slider.classList.contains('ready'))requestAnimationFrame(()=>slider.classList.add('ready'))
+ }
+ const ro=new ResizeObserver(sync);ro.observe(el);el.querySelectorAll('button').forEach(b=>ro.observe(b));
+ new MutationObserver(sync).observe(el,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync()
+}
+document.querySelectorAll('.mt-app-dock,.mt-app-more-panel,.topbar,#inicio .hero-bottom,#inicio .pill.light,#mt-album-filters,#mvp-tabs,#comp-filter,#mt-cr-filter').forEach((el,i)=>{
+ el.classList.add('mt-optic');
+ if(el.matches('.mt-app-dock,#inicio a'))lens(el,i);
+ if(el.matches('#mvp-tabs,#comp-filter,#mt-cr-filter'))track(el);
+ function light(e){
+ if(reduced.matches)return;
+ const r=el.getBoundingClientRect();
+ el.style.setProperty('--gx',e.clientX-r.left+'px');el.style.setProperty('--gy',e.clientY-r.top+'px')
+ }
+ el.addEventListener('pointermove',light,{passive:true});el.addEventListener('pointerdown',light,{passive:true});
+ el.addEventListener('pointerleave',()=>{el.style.removeProperty('--gx');el.style.removeProperty('--gy')})
+})
 })();
