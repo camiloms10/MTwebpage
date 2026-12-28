@@ -1,9 +1,53 @@
 (()=>{
 const $=s=>document.querySelector(s),base='assets/mt-atlas/';
 const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manchester United','2003–2009 · 2021–2022',145,346,'united.png','#d94848'],['Real Madrid','2009–2018',450,438,'rmCrest.webp','#bba066'],['Juventus','2018–2021',101,134,'juventus.png','#888a98'],['Al Nassr','2023–actualidad',145,168,'nassr.png','#c3a634'],['Portugal','2003–2026',146,234,'fpf.png','#4279ca']];
+const desktop=matchMedia('(min-width:1001px)'),summary=$('.mt-cr-split article:nth-child(2)'),detail=document.createElement('article');
+detail.className='surface mt-cr-inline';detail.hidden=true;detail.id='mt-cr-inline';detail.setAttribute('aria-live','polite');summary.after(detail);
+let selectedTeam=-1;
+const order=[2,5,1,4,3,0],totalGoals=teams.reduce((n,t)=>n+t[2],0);
+const colors=['#21aeb0','#df5159','#9771dc','#9197aa','#e5ac31','#23895a'];
+const percent=i=>(100*teams[i][2]/totalGoals).toFixed(1)+'%';
+const pt=(a,r)=>[120+r*Math.sin(a),120-r*Math.cos(a)].join(' ');
+let angle=0;
+const slices=order.map(i=>{
+ const a=angle,b=angle+=Math.PI*2*teams[i][2]/totalGoals;
+ const d='M'+pt(a,110)+' A110 110 0 0 1 '+pt(b,110)+' L'+pt(b,81)+' A81 81 0 0 0 '+pt(a,81)+' Z';
+ return '<path data-share="'+i+'" d="'+d+'" fill="'+colors[i]+'" stroke="var(--paper)" stroke-width="1.4"/>';
+});
+summary.classList.add('career-share');
+summary.innerHTML='<h3>Goles de carrera</h3><div class="career-ring"><svg viewBox="0 0 240 240" aria-hidden="true">'+slices.join('')+'</svg><div class="career-center"></div></div><div class="career-key">'+order.map(i=>'<button type="button" data-share="'+i+'" style="--key:'+colors[i]+'"><i></i><img alt="" src="'+base+teams[i][4]+'"><span>'+teams[i][0]+'</span><span>'+teams[i][2]+'</span><b>'+percent(i)+'</b></button>').join('')+'</div>';
+const center=summary.querySelector('.career-center');
+function highlight(i){
+ center.innerHTML=i==null?'<strong>'+totalGoals+'</strong><small>Goles en total</small>':'<small>'+teams[i][0]+'</small><strong>'+percent(i)+'</strong><small>'+teams[i][2]+' goles</small>';
+ summary.classList.toggle('exploring',i!=null);
+ summary.querySelectorAll('[data-share]').forEach(el=>el.classList.toggle('chosen',el.dataset.share===i));
+}
+highlight(null);
+for(const el of summary.querySelectorAll('[data-share]')){
+ const i=el.dataset.share;
+ el.addEventListener('pointerenter',()=>highlight(i));
+ el.addEventListener('pointerleave',()=>highlight(null));
+ el.addEventListener('focus',()=>highlight(i));
+ el.addEventListener('blur',()=>highlight(null));
+ el.addEventListener('click',()=>{
+  highlight(null);
+  openClub(+i,summary.querySelector('button[data-share="'+i+'"]'));
+  if(desktop.matches)detail.querySelector('.cr-return').focus({preventScroll:true});
+ });
+}
+
+function markSelection(){
+ document.querySelectorAll('[data-cr-team]').forEach(b=>{
+  b.classList.toggle('is-selected',desktop.matches&&Number(b.dataset.crTeam)===selectedTeam);
+  if(desktop.matches){b.removeAttribute('aria-haspopup');b.setAttribute('aria-controls',detail.id);b.setAttribute('aria-pressed',String(b.classList.contains('is-selected')))}
+  else{b.removeAttribute('aria-pressed');b.removeAttribute('aria-controls');b.setAttribute('aria-haspopup','dialog')}
+ })
+}
+function resetDetail(){selectedTeam=-1;detail.hidden=true;detail.replaceChildren();summary.hidden=false;markSelection()}
+detail.onclick=e=>{if(e.target.closest('.cr-return')){const i=selectedTeam;resetDetail();document.querySelector('[data-cr-team="'+i+'"]')?.focus({preventScroll:true})}};
 function renderTeams(metric='goals'){let idx=metric==='goals'?2:3,max=Math.max(...teams.map(t=>t[idx]));
-$('#mt-cr-clubs').innerHTML=teams.map((t,i)=>'<button type="button" data-cr-team="'+i+'" class="mt-cr-team" aria-haspopup="dialog"><img loading="lazy" src="'+base+t[4]+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>'+t[0]+'</b><small>'+t[1]+'</small><div class="mt-cr-team-bar"><i style="width:'+t[idx]/max*100+'%;background:'+t[5]+'"></i></div></div><span class="mt-cr-team-value">'+t[idx]+'</span><span class="mt-cr-chevron" aria-hidden="true">›</span></button>').join('');}
-renderTeams();$('#mt-cr-filter').onclick=e=>{let b=e.target.closest('[data-cr-metric]');if(b){$('#mt-cr-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTeams(b.dataset.crMetric)}};
+$('#mt-cr-clubs').innerHTML=teams.map((t,i)=>'<button type="button" data-cr-team="'+i+'" class="mt-cr-team" aria-haspopup="dialog"><span class="mt-portrait"><img class="mt-portrait-pic" src="'+base+clubDetails[i][0]+'" alt=""><img class="mt-portrait-badge" loading="lazy" src="'+base+t[4]+'" alt="" onerror="this.style.visibility=\'hidden\'"></span><div><b>'+t[0]+'</b><small>'+t[1]+'</small><div class="mt-cr-team-bar"><i style="width:'+t[idx]/max*100+'%;background:'+t[5]+'"></i></div></div><span class="mt-cr-team-value">'+t[idx]+'</span><span class="mt-cr-chevron" aria-hidden="true">›</span></button>').join('');markSelection()}
+$('#mt-cr-filter').onclick=e=>{let b=e.target.closest('[data-cr-metric]');if(b){$('#mt-cr-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTeams(b.dataset.crMetric)}};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-mt-match]');if(b){let i=Number(b.dataset.mtMatch);window.mtOpenGalleryMatch(i)}});
 const clubDetails=[
 ['sporting-cr.png','El inicio de todo.',1,[['Supercopa de Portugal',1]],'3','25','Liga portuguesa','Primer gol oficial: 7 de octubre de 2002.','https://www.lasexta.com/noticias/deportes/futbol/cumplen-anos-primer-gol-oficial-cristiano-ronaldo_2017100759d8e3ea0cf2546f684b420c.html'],
@@ -13,14 +57,21 @@ const clubDetails=[
 ['nassr-cr.png','La última frontera.',3,[['Copa de Campeones Árabe',1],['Liga saudí',1],['Supercopa saudí',1]],'115','122','Liga saudí','35 goles en la liga 2023/24.','https://tntsports.com.br/melhorfuteboldomundo/Conheca-o-ex-jogador-de-futebol-que-e-sete-vezes-mais-rico-que-Cristiano-Ronaldo-20250317-0012.html'],
 ['portugal-cr.png','Una historia de récords.',3,[['Eurocopa',1],['UEFA Nations League',2]],'14','30','Eurocopa','11 goles en 27 partidos de Mundial · 6 ediciones marcando.','https://www.sarayanews.com/article/1039815/']
 ];
-const cd=$('#mt-cr-club-dialog');let clubTrigger=null;
+renderTeams();const cd=$('#mt-cr-club-dialog');let clubTrigger=null;
 function openClub(i,trigger){
  const t=teams[i],d=clubDetails[i];clubTrigger=trigger;
- $('#mt-cr-club-detail').innerHTML='<div class="mt-cr-detail-hero" style="--team:'+t[5]+'"><img class="mt-cr-detail-photo" src="'+base+d[0]+'" alt="Cristiano Ronaldo con '+t[0]+'"><div class="mt-cr-detail-hero-copy"><img class="mt-cr-detail-crest" src="'+base+t[4]+'" alt=""><small>'+t[1]+'</small><h2 id="mt-cr-detail-title">'+t[0]+'</h2><p>'+d[1]+'</p></div></div><div class="mt-cr-detail-content"><div class="mt-cr-detail-kpis"><div><strong>'+t[2]+'</strong><small>Goles</small></div><div><strong>'+t[3]+'</strong><small>Partidos</small></div><div><strong>'+(t[2]/t[3]).toFixed(2)+'</strong><small>Goles / partido</small></div><div><strong>'+d[2]+'</strong><small>Títulos colectivos</small></div></div><section class="mt-cr-detail-share"><div><b>Porcentaje de los 992 goles</b><strong>'+(t[2]/992*100).toFixed(1)+'%</strong></div><div class="mt-cr-team-bar"><i style="width:'+t[2]/992*100+'%;background:'+t[5]+'"></i></div></section><div class="mt-cr-detail-columns"><section><h3>Palmarés</h3><div class="mt-cr-trophy-list">'+d[3].map(([n,k])=>'<div><span>🏆 '+n+'</span><b>× '+k+'</b></div>').join('')+'</div></section><section><h3>'+d[6]+'</h3><div class="mt-cr-league-kpi"><b>'+d[4]+'</b><span>goles en '+d[5]+' partidos</span></div><h3>Huella histórica</h3><p>'+d[7]+'</p></section></div><p class="mt-cr-detail-note">Datos del mismo corte del contador. Palmarés colectivo: incluye títulos del equipo durante su etapa, incluso si no disputó la final. <a href="https://www.sportingnews.com/in/football/news/cristiano-ronaldo-1000-goal-cr7-career-soccer-history-record/fc9619a155e93e866a5871ee" target="_blank" rel="noopener">Estadísticas</a> · <a href="https://bolavip.com/en/amp/soccer/cristiano-ronaldos-career-titles-compared-with-lionel-messi-after-al-nassrs-2026-saudi-super-cup-win" target="_blank" rel="noopener">Palmarés</a>'+(d[8]?' · <a href="'+d[8]+'" target="_blank" rel="noopener">Fotografía</a>':'')+'</p></div>';
- cd.showModal();cd.scrollTop=0;
+ const html='<div class="mt-cr-detail-hero" style="--team:'+t[5]+'"><img class="mt-cr-detail-photo" src="'+base+d[0]+'" alt="Cristiano Ronaldo con '+t[0]+'"><div class="mt-cr-detail-hero-copy"><img class="mt-cr-detail-crest" src="'+base+t[4]+'" alt=""><small>'+t[1]+'</small><h2 id="mt-cr-detail-title">'+t[0]+'</h2><p>'+d[1]+'</p></div></div><div class="mt-cr-detail-content"><div class="mt-cr-detail-kpis"><div><strong>'+t[2]+'</strong><small>Goles</small></div><div><strong>'+t[3]+'</strong><small>Partidos</small></div><div><strong>'+(t[2]/t[3]).toFixed(2)+'</strong><small>Goles / partido</small></div><div><strong>'+d[2]+'</strong><small>Títulos colectivos</small></div></div><section class="mt-cr-detail-share"><div><b>Porcentaje de los 992 goles</b><strong>'+(t[2]/992*100).toFixed(1)+'%</strong></div><div class="mt-cr-team-bar"><i style="width:'+t[2]/992*100+'%;background:'+t[5]+'"></i></div></section><div class="mt-cr-detail-columns"><section><h3>Palmarés</h3><div class="mt-cr-trophy-list">'+d[3].map(([n,k])=>'<div><span>🏆 '+n+'</span><b>× '+k+'</b></div>').join('')+'</div></section><section><h3>'+d[6]+'</h3><div class="mt-cr-league-kpi"><b>'+d[4]+'</b><span>goles en '+d[5]+' partidos</span></div><h3>Huella histórica</h3><p>'+d[7]+'</p></section></div><p class="mt-cr-detail-note">Datos del mismo corte del contador. Palmarés colectivo: incluye títulos del equipo durante su etapa, incluso si no disputó la final. <a href="https://www.sportingnews.com/in/football/news/cristiano-ronaldo-1000-goal-cr7-career-soccer-history-record/fc9619a155e93e866a5871ee" target="_blank" rel="noopener">Estadísticas</a> · <a href="https://bolavip.com/en/amp/soccer/cristiano-ronaldos-career-titles-compared-with-lionel-messi-after-al-nassrs-2026-saudi-super-cup-win" target="_blank" rel="noopener">Palmarés</a>'+(d[8]?' · <a href="'+d[8]+'" target="_blank" rel="noopener">Fotografía</a>':'')+'</p></div>';
+ if(desktop.matches){
+  selectedTeam=i;summary.hidden=true;detail.hidden=false;
+  detail.innerHTML='<button type="button" class="cr-return">Ver total</button>'+html.replace('id="mt-cr-detail-title"','id="cr-inline-title"');
+  markSelection();return
+ }
+ $('#mt-cr-club-detail').innerHTML=html;cd.showModal();cd.scrollTop=0;
 }
 $('#mt-cr-clubs').addEventListener('click',e=>{let b=e.target.closest('[data-cr-team]');if(b)openClub(Number(b.dataset.crTeam),b)});
 cd.querySelector('.mt-cr-detail-close').onclick=()=>cd.close();cd.addEventListener('click',e=>{if(e.target===cd)cd.close()});cd.addEventListener('close',()=>{clubTrigger?.focus({preventScroll:true});clubTrigger=null});
+desktop.addEventListener('change',()=>{if(cd.open)cd.close();resetDetail()});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#cristiano'){if(cd.open)cd.close();resetDetail()}});
 const game=DATA.experiences,places=[['Houston','Estados Unidos',-95.41,29.685,'Houston'],['CDMX','México',-99.192,19.332,'Universitario'],['Philadelphia','Estados Unidos',-75.1675,39.9008,'Lincoln Financial Field'],['Madrid','España',-3.688,40.453,'Bernabéu']].map(([city,country,x,y,key])=>({city,country,x,y,games:game.filter(g=>g.venue.includes(key))})).filter(p=>p.games.length);
 $('#mt-world-stats').textContent=new Set(places.map(p=>p.country)).size+' países · '+places.length+' estadios · '+game.length+' partidos · '+game.flatMap(g=>g.photos).length+' fotos';
 const map=$('#mt-atlas-map'),canvas=map.querySelector('canvas'),ctx=canvas.getContext('2d');
