@@ -1,6 +1,27 @@
 (()=>{
 const $=s=>document.querySelector(s),base='assets/mt-atlas/';
 const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manchester United','2003–2009 · 2021–2022',145,346,'united.png','#d94848'],['Real Madrid','2009–2018',450,438,'rmCrest.webp','#bba066'],['Juventus','2018–2021',101,134,'juventus.png','#888a98'],['Al Nassr','2023–actualidad',145,168,'nassr.png','#c3a634'],['Portugal','2003–2026',146,234,'fpf.png','#4279ca']];
+const competitionFilter=$('#comp-filter');
+if(competitionFilter){
+ const competitionStyle=document.createElement('style');
+ competitionStyle.textContent=`
+ @media(max-width:950px){
+ #comp-filter.segmented{width:max-content;max-width:100%;flex:0 1 auto}
+ #comp-filter.segmented>button{flex:0 1 auto;min-width:max-content;white-space:nowrap;padding-inline:12px}
+ #comp-filter.segmented>button img{flex:0 0 auto}
+ }
+ @media(max-width:420px){
+ #comp-filter.segmented{width:100%;gap:2px}
+ #comp-filter.segmented>button{flex:1 0 auto;padding-inline:6px;font-size:clamp(10px,2.65vw,12px);gap:4px}
+ #comp-filter.segmented>button img{width:19px;height:19px}
+ }
+ @media(max-width:340px){
+ #comp-filter.segmented>button{padding-inline:4px;gap:3px;font-size:10px}
+ #comp-filter.segmented>button img{width:17px;height:17px}
+ }
+ `;
+ document.head.append(competitionStyle);
+}
 const careerRecords=$('.mt-cr-extra-records');
 if(careerRecords){
  const award=document.createElement('article');
@@ -8,9 +29,9 @@ if(careerRecords){
  award.setAttribute('aria-label','Globe Soccer Awards 2026 · The Greatest');
  const gallery=[
  ['trofeo.webp','Cristiano Ronaldo sostiene el trofeo The Greatest','50% 32%','cover'],
- ['discurso.webp','Cristiano Ronaldo sonriendo durante su discurso','50% 36%','cover'],
+ ['discurso.webp','Cristiano Ronaldo sonriendo durante su discurso','50% 50%','contain'],
  ['retrato.webp','Cristiano Ronaldo con el trofeo, fotografía de Portugal','50% 37%','contain'],
- ['contraluz.webp','Cristiano Ronaldo de perfil con el trofeo','50% 50%','cover'],
+ ['contraluz.webp','Cristiano Ronaldo de perfil con el trofeo','50% 50%','contain'],
  ['saludo.webp','Cristiano Ronaldo saluda al público durante la gala','50% 43%','contain'],
  ['diseno-mt.webp','Diseño de Madrid Total: Mejor jugador de la historia','50% 50%','contain']
  ];
@@ -68,7 +89,7 @@ if(careerRecords){
  @media(prefers-reduced-motion:reduce){.mt-greatest-thumbs .greatest-choice{transition:none}}
  `;
  document.head.append(style);
- award.innerHTML='<div class="mt-greatest-copy"><span class="greatest-event">Globe Soccer Awards · 2026</span><h3>The Greatest</h3><p>Mejor jugador de la historia</p><span class="greatest-date">Premio especial · 28 de diciembre de 2026</span><a class="greatest-source" href="https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/" target="_blank" rel="noopener">Fuente del premio</a></div><button type="button" class="mt-greatest-photo" aria-haspopup="dialog" aria-label="Ampliar fotografía"><img loading="lazy" decoding="async" src="'+photoBase+gallery[0][0]+'" alt="'+gallery[0][1]+'"><span class="greatest-expand">Ampliar foto</span></button><div class="mt-greatest-thumbs"><div class="greatest-choices" aria-label="Galería del premio The Greatest">'+gallery.map(([file,description],i)=>'<button type="button" class="greatest-choice" data-greatest-photo="'+i+'" aria-label="'+description+'" aria-pressed="'+(i===0)+'"><img loading="lazy" decoding="async" src="'+photoBase+file+'" alt=""></button>').join('')+'</div><span class="greatest-caption" aria-live="polite">1 de '+gallery.length+' · '+gallery[0][1]+'</span></div>';
+ award.innerHTML='<div class="mt-greatest-copy"><span class="greatest-event">Globe Soccer Awards · 2026</span><h3>The Greatest</h3><p>Mejor jugador de la historia</p><span class="greatest-date">Premio especial · 28 de diciembre de 2026</span><a class="greatest-source" href="https://www.globesoccer.com/winners/cristiano-ronaldo-the-greatest-2026/" target="_blank" rel="noopener">Fuente: Globe Soccer</a></div><button type="button" class="mt-greatest-photo" aria-haspopup="dialog" aria-label="Ampliar fotografía"><img loading="lazy" decoding="async" src="'+photoBase+gallery[0][0]+'" alt="'+gallery[0][1]+'"><span class="greatest-expand">Ampliar foto</span></button><div class="mt-greatest-thumbs"><div class="greatest-choices" aria-label="Galería del premio The Greatest">'+gallery.map(([file,description],i)=>'<button type="button" class="greatest-choice" data-greatest-photo="'+i+'" aria-label="'+description+'" aria-pressed="'+(i===0)+'"><img loading="lazy" decoding="async" src="'+photoBase+file+'" alt=""></button>').join('')+'</div><span class="greatest-caption" aria-live="polite">1 de '+gallery.length+' · '+gallery[0][1]+'</span></div>';
  const mainPhoto=award.querySelector('.mt-greatest-photo'),heroImage=mainPhoto.querySelector('img'),caption=award.querySelector('.greatest-caption');
  let activePhoto=0,previousOverflow='';
  const viewer=document.createElement('dialog');
@@ -459,7 +480,7 @@ const clubHonours=[
       ],
       [
         "Globe Soccer · The Greatest",
-        "https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/"
+        "https://www.globesoccer.com/winners/cristiano-ronaldo-the-greatest-2026/"
       ]
     ]
   },
