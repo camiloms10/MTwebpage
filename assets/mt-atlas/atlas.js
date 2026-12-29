@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),base='assets/mt-atlas/';
-const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manchester United','2003–2009 · 2021–2022',145,346,'united.png','#d94848'],['Real Madrid','2009–2018',450,438,'rmCrest.webp','#bba066'],['Juventus','2018–2021',101,134,'juventus.png','#888a98'],['Al Nassr','2023–actualidad',145,168,'nassr.png','#c3a634'],['Portugal','2003–2026',146,234,'fpf.png','#4279ca']];
+const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manchester United','2003–2009 · 2021–2022',145,346,'united.png','#d94848'],['Real Madrid','2009–2018',450,438,'rmCrest.webp','#bba066'],['Juventus','2018–2021',101,134,'juventus.png','#888a98'],['Al Nassr','2023–actualidad',145,168,'nassr.png','#c3a634'],['Portugal','2003–2026',146,234,'fpf-transparent.png','#4279ca']];
 const competitionFilter=$('#comp-filter');
 if(competitionFilter){
  const competitionStyle=document.createElement('style');
