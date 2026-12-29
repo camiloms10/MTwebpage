@@ -127,13 +127,13 @@ if(careerRecords){
  const honours=document.createElement('article');
  honours.className='surface';
  honours.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:7px';
- honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
+ honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · B.O.A.T. 2026 (mejor Balón de Oro de la historia) · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
  careerRecords.append(honours,award);
  const archive=document.createElement('article');
  archive.className='surface';
  archive.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:12px';
- const groups=[["Premios internacionales",[["Onze d’Or","2008 y 2016/17"],["World Soccer Player of the Year","2008, 2013, 2014, 2016 y 2017"],["Globe Soccer · Best Player of the Year","2011, 2014, 2016, 2017, 2018 y 2019"],["Globe Soccer · Player of the Century","2001–2020 · entregado en 2020"],["UEFA · Premio especial al máximo goleador histórico de la Champions League","2024 · entregado por el presidente de la UEFA, por sus 140 goles"]]],["Equipos ideales",[["FIFA FIFPRO World 11","15 apariciones consecutivas: 2007–2021"],["UEFA Team of the Year","15 apariciones: 2004 y 2007–2020"],["Ballon d’Or Dream Team","2020"],["UEFA Champions League Squad of the Season","Varias ediciones"]]]];
- const links=[["Globe Soccer","https://www.globesoccer.com/history/edition-2020/"],["UEFA · Premio especial 2024","https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"],["FIFPRO · Historial del World 11","https://www.fifpro.org/en/articles/2023/10/history-mens-world-11"],["UEFA · Récords","https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"]];
+ const groups=[["Premios internacionales",[["B.O.A.T. · Ballon d’Or of All Time","28 de octubre de 2026 · France Football: el Balón de Oro de 2008 fue elegido el mejor de la historia por votación de los aficionados."],["Onze d’Or","2008 y 2016/17"],["World Soccer Player of the Year","2008, 2013, 2014, 2016 y 2017"],["Globe Soccer · Best Player of the Year","2011, 2014, 2016, 2017, 2018 y 2019"],["Globe Soccer · Player of the Century","2001–2020 · entregado en 2020"],["UEFA · Premio especial al máximo goleador histórico de la Champions League","2024 · entregado por el presidente de la UEFA, por sus 140 goles"]]],["Equipos ideales",[["FIFA FIFPRO World 11","15 apariciones consecutivas: 2007–2021"],["UEFA Team of the Year","15 apariciones: 2004 y 2007–2020"],["Ballon d’Or Dream Team","2020"],["UEFA Champions League Squad of the Season","Varias ediciones"]]]];
+ const links=[["France Football · B.O.A.T.","https://ballondor.com/es/news/posts/boat-cristiano-ronaldo-2008-elegido-como-el-ballon-dor-de-todos-los-tiempos"],["Globe Soccer","https://www.globesoccer.com/history/edition-2020/"],["UEFA · Premio especial 2024","https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"],["FIFPRO · Historial del World 11","https://www.fifpro.org/en/articles/2023/10/history-mens-world-11"],["UEFA · Récords","https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"]];
  archive.innerHTML='<h3 style="font-size:21px;letter-spacing:-.04em;margin:0">Reconocimientos de carrera</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">'+groups.map(([title,rows])=>'<section style="min-width:0"><h4 style="margin:0 0 6px;font-size:15px;color:var(--muted)">'+title+'</h4><ul style="list-style:none;margin:0;padding:0">'+rows.map(([name,note])=>'<li style="padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);display:grid;gap:4px"><b style="font-size:14px;line-height:1.4;overflow-wrap:anywhere">'+name+'</b><small style="font-size:13px;line-height:1.5">'+note+'</small></li>').join('')+'</ul></section>').join('')+'</div><div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px">'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>').join('')+'</div>';
  careerRecords.append(archive);
 }
@@ -216,7 +216,7 @@ const clubHonours=[
     "awards": [
       [
         "Balón de Oro",
-        "2008"
+        "2008 · Elegido B.O.A.T. en 2026 por France Football"
       ],
       [
         "FIFA World Player of the Year",
