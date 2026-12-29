@@ -44,6 +44,7 @@ if(careerRecords){
  .mt-greatest-copy h3{font-size:clamp(41px,5.1vw,78px);line-height:.94;letter-spacing:-.065em;font-weight:750;margin:0 0 12px;color:#f4e3b2}
  .mt-greatest-copy p{color:#f3efe8;font-size:clamp(19px,2.1vw,27px);line-height:1.2;font-weight:650;letter-spacing:-.04em;margin:0 0 15px}
  .mt-greatest-copy .greatest-date{color:#d5d0c6;line-height:1.45;font-size:13px;margin:0 0 14px;display:block}
+ .mt-greatest-copy .greatest-links{display:flex;flex-wrap:wrap;gap:9px 15px;align-items:center}
  .mt-greatest-copy .greatest-source{color:#dfc78d;font-size:13px;text-decoration:underline;text-underline-offset:3px}
  .mt-greatest-photo{grid-area:photo;display:block;position:relative;align-self:stretch;min-width:0;min-height:372px;border:0;padding:0;cursor:zoom-in;background:radial-gradient(ellipse at center,#183457,#080b13 75%);overflow:hidden}
  .mt-greatest-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 32%}
@@ -89,7 +90,7 @@ if(careerRecords){
  @media(prefers-reduced-motion:reduce){.mt-greatest-thumbs .greatest-choice{transition:none}}
  `;
  document.head.append(style);
- award.innerHTML='<div class="mt-greatest-copy"><span class="greatest-event">Globe Soccer Awards · 2026</span><h3>The Greatest</h3><p>Mejor jugador de la historia</p><span class="greatest-date">Premio especial · 28 de diciembre de 2026</span><a class="greatest-source" href="https://www.globesoccer.com/winners/cristiano-ronaldo-the-greatest-2026/" target="_blank" rel="noopener">Fuente: Globe Soccer</a></div><button type="button" class="mt-greatest-photo" aria-haspopup="dialog" aria-label="Ampliar fotografía"><img loading="lazy" decoding="async" src="'+photoBase+gallery[0][0]+'" alt="'+gallery[0][1]+'"><span class="greatest-expand">Ampliar foto</span></button><div class="mt-greatest-thumbs"><div class="greatest-choices" aria-label="Galería del premio The Greatest">'+gallery.map(([file,description],i)=>'<button type="button" class="greatest-choice" data-greatest-photo="'+i+'" aria-label="'+description+'" aria-pressed="'+(i===0)+'"><img loading="lazy" decoding="async" src="'+photoBase+file+'" alt=""></button>').join('')+'</div><span class="greatest-caption" aria-live="polite">1 de '+gallery.length+' · '+gallery[0][1]+'</span></div>';
+ award.innerHTML='<div class="mt-greatest-copy"><span class="greatest-event">Globe Soccer Awards · 2026</span><h3>The Greatest</h3><p>Mejor jugador de la historia</p><span class="greatest-date">Premio especial · 28 de diciembre de 2026</span><div class="greatest-links"><a class="greatest-source" href="https://www.globesoccer.com/winners/cristiano-ronaldo-the-greatest-2026/" target="_blank" rel="noopener">Fuente: Globe Soccer</a><a class="greatest-source" href="https://www.instagram.com/p/DhggQnjTT1v/" target="_blank" rel="noopener">Ver publicación en Instagram</a></div></div><button type="button" class="mt-greatest-photo" aria-haspopup="dialog" aria-label="Ampliar fotografía"><img loading="lazy" decoding="async" src="'+photoBase+gallery[0][0]+'" alt="'+gallery[0][1]+'"><span class="greatest-expand">Ampliar foto</span></button><div class="mt-greatest-thumbs"><div class="greatest-choices" aria-label="Galería del premio The Greatest">'+gallery.map(([file,description],i)=>'<button type="button" class="greatest-choice" data-greatest-photo="'+i+'" aria-label="'+description+'" aria-pressed="'+(i===0)+'"><img loading="lazy" decoding="async" src="'+photoBase+file+'" alt=""></button>').join('')+'</div><span class="greatest-caption" aria-live="polite">1 de '+gallery.length+' · '+gallery[0][1]+'</span></div>';
  const mainPhoto=award.querySelector('.mt-greatest-photo'),heroImage=mainPhoto.querySelector('img'),caption=award.querySelector('.greatest-caption');
  let activePhoto=0,previousOverflow='';
  const viewer=document.createElement('dialog');
@@ -127,13 +128,13 @@ if(careerRecords){
  const honours=document.createElement('article');
  honours.className='surface';
  honours.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:7px';
- honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · B.O.A.T. 2026 (mejor Balón de Oro de la historia) · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
+ honours.innerHTML='<b style="font-size:18px">Palmarés individual de carrera</b><small style="font-size:14px;line-height:1.6">5 Balones de Oro · 5 reconocimientos FIFA al mejor jugador del mundo (2008, 2013, 2014, 2016 y 2017) · B.O.A.T. 2026 (mejor Balón de Oro de la historia) · 4 Botas de Oro Europeas · 7 veces máximo goleador de la Champions · máximo goleador de liga en Inglaterra, España, Italia y Arabia Saudí · récords de goles y partidos con Portugal.</small>';
  careerRecords.append(honours,award);
  const archive=document.createElement('article');
  archive.className='surface';
  archive.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:12px';
- const groups=[["Premios internacionales",[["B.O.A.T. · Ballon d’Or of All Time","28 de octubre de 2026 · France Football: el Balón de Oro de 2008 fue elegido el mejor de la historia por votación de los aficionados."],["Onze d’Or","2008 y 2016/17"],["World Soccer Player of the Year","2008, 2013, 2014, 2016 y 2017"],["Globe Soccer · Best Player of the Year","2011, 2014, 2016, 2017, 2018 y 2019"],["Globe Soccer · Player of the Century","2001–2020 · entregado en 2020"],["UEFA · Premio especial al máximo goleador histórico de la Champions League","2024 · entregado por el presidente de la UEFA, por sus 140 goles"]]],["Equipos ideales",[["FIFA FIFPRO World 11","15 apariciones consecutivas: 2007–2021"],["UEFA Team of the Year","15 apariciones: 2004 y 2007–2020"],["Ballon d’Or Dream Team","2020"],["UEFA Champions League Squad of the Season","Varias ediciones"]]]];
- const links=[["France Football · B.O.A.T.","https://ballondor.com/es/news/posts/boat-cristiano-ronaldo-2008-elegido-como-el-ballon-dor-de-todos-los-tiempos"],["Globe Soccer","https://www.globesoccer.com/history/edition-2020/"],["UEFA · Premio especial 2024","https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"],["FIFPRO · Historial del World 11","https://www.fifpro.org/en/articles/2023/10/history-mens-world-11"],["UEFA · Récords","https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"]];
+ const groups=[["Premios internacionales",[["B.O.A.T. · Ballon d’Or of All Time","28 de octubre de 2026 · France Football: el Balón de Oro de 2008 fue elegido el mejor de la historia por votación de los aficionados."],["Onze d’Or","2008 y 2016/17"],["World Soccer Player of the Year","2008, 2013, 2014, 2016 y 2017"],["Globe Soccer · Best Player of the Year","2011, 2014, 2016, 2017, 2018 y 2019"],["Globe Soccer · Player of the Century","2001–2020 · entregado en 2020"],["UEFA · Premio especial al máximo goleador histórico de la Champions League","2024 · entregado por el presidente de la UEFA, por sus 140 goles"],["Globe Soccer · Máximo goleador de todos los tiempos ×2","2021 y 2024"],["MARCA Leyenda","2019 · Reconocimiento a su trayectoria"],["Liga Portugal · O Melhor de Sempre","2025 · Distinción honorífica al mejor de siempre"],["The Guardian · Mejor futbolista del mundo ×2","2014 y 2016"]]],["Equipos ideales",[["FIFA FIFPRO World 11","15 apariciones consecutivas: 2007–2021"],["UEFA Team of the Year","15 apariciones: 2004 y 2007–2020"],["Ballon d’Or Dream Team","2020"],["UEFA Champions League Squad of the Season","Varias ediciones"],["IFFHS World Team of the Year ×5","2017, 2018, 2019, 2020 y 2021"],["IFFHS · Once ideal europeo de la década","2011–2020"],["IFFHS · Once ideal histórico de Europa","Reconocimiento de carrera"]]],["Reconocimientos de goleador · IFFHS",[["Máximo goleador mundial ×5","2011 (60), 2013 (69), 2014 (61), 2015 (57) y 2023 (54)"],["Máximo goleador internacional ×5","2013, 2014, 2016, 2017 y 2019 · Club en torneos internacionales y selección"],["Máximo goleador de primeras divisiones ×3","2013/14, 2014/15 y 2020"],["Más lideratos anuales de goleo en la década","4 lideratos en el periodo 2011–2020"],["Máximo goleador mundial del siglo XXI","Clasificación IFFHS al 1 de enero de 2021"],["Máximo goleador internacional del siglo XXI","Clasificación IFFHS al 1 de enero de 2021"],["Máximo goleador de ligas nacionales del siglo XXI","Clasificación IFFHS al 1 de enero de 2021"]]]];
+ const links=[["France Football · B.O.A.T.","https://ballondor.com/es/news/posts/boat-cristiano-ronaldo-2008-elegido-como-el-ballon-dor-de-todos-los-tiempos"],["Globe Soccer","https://www.globesoccer.com/history/edition-2020/"],["UEFA · Premio especial 2024","https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"],["FIFPRO · Historial del World 11","https://www.fifpro.org/en/articles/2023/10/history-mens-world-11"],["UEFA · Récords","https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"],["Globe Soccer · Goleador histórico 2021","https://www.globesoccer.com/history/edition-2021/"],["Globe Soccer · Goleador histórico 2024","https://www.globesoccer.com/history/edition-2024/"],["IFFHS · Goleadores 2011–2020","https://portal.iffhs.com/posts/914"],["IFFHS · Goleadores del siglo XXI","https://portal.iffhs.com/posts/969"],["Liga Portugal · O Melhor de Sempre","https://www.ligaportugal.pt/noticias/25330/cristiano-ronaldo-o-melhor-de-sempre"],["Historial de premios individuales","https://en.wikipedia.org/wiki/List_of_career_achievements_by_Cristiano_Ronaldo"]];
  archive.innerHTML='<h3 style="font-size:21px;letter-spacing:-.04em;margin:0">Reconocimientos de carrera</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">'+groups.map(([title,rows])=>'<section style="min-width:0"><h4 style="margin:0 0 6px;font-size:15px;color:var(--muted)">'+title+'</h4><ul style="list-style:none;margin:0;padding:0">'+rows.map(([name,note])=>'<li style="padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);display:grid;gap:4px"><b style="font-size:14px;line-height:1.4;overflow-wrap:anywhere">'+name+'</b><small style="font-size:13px;line-height:1.5">'+note+'</small></li>').join('')+'</ul></section>').join('')+'</div><div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px">'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a>').join('')+'</div>';
  careerRecords.append(archive);
 }
@@ -277,6 +278,10 @@ const clubHonours=[
       [
         "Premier League Player of the Season",
         "2006/07 y 2007/08"
+      ],
+      [
+        "PFA Fans’ Player of the Year ×2",
+        "2006/07 y 2007/08"
       ]
     ],
     "records": [
@@ -349,6 +354,34 @@ const clubHonours=[
       [
         "Trofeo Alfredo Di Stéfano",
         "2011/12, 2012/13, 2013/14 y 2015/16"
+      ],
+      [
+        "Mejor delantero de la Champions League · UEFA ×2",
+        "2016/17 y 2017/18 · Además del reconocimiento de 2007/08 con el United"
+      ],
+      [
+        "Mejor gol de la Champions League · Observadores UEFA ×2",
+        "2014/15 (Liverpool) y 2017/18 (Juventus)"
+      ],
+      [
+        "Mejor gol de la temporada · UEFA.com",
+        "2017/18 · Chilena contra la Juventus"
+      ],
+      [
+        "Champions Nº 1 · MARCA y La Gazzetta dello Sport",
+        "2015/16 · Elegido por los lectores de ambos medios"
+      ],
+      [
+        "MVP de LaLiga",
+        "2012/13"
+      ],
+      [
+        "Mejor delantero y mejor gol de LaLiga",
+        "2013/14 · Dos distinciones en los premios de la liga"
+      ],
+      [
+        "Mejor jugador de LaLiga elegido por aficionados · Facebook Football Awards",
+        "2016"
       ]
     ],
     "records": [
@@ -373,6 +406,10 @@ const clubHonours=[
       [
         "UEFA · Récords de Cristiano",
         "https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--cristiano-ronaldo-all-time-leading-scorer-in-men-s-interna/"
+      ],
+      [
+        "MARCA · Champions Nº 1",
+        "https://info.elmundo.es/noticia.aspx?id=4025"
       ]
     ]
   },
@@ -405,6 +442,14 @@ const clubHonours=[
       [
         "Golden Foot",
         "2020"
+      ],
+      [
+        "Mejor gol de la Champions League · Observadores UEFA",
+        "2018/19 · Volea contra el Manchester United"
+      ],
+      [
+        "Mejor gol de la Champions League · Votación UEFA.com",
+        "2019/20 · Gol contra el Lyon"
       ]
     ],
     "records": [
@@ -429,6 +474,10 @@ const clubHonours=[
       [
         "Lega Serie A · Premios 2020/21",
         "https://img.legaseriea.it/vimages/16fdc2e35eddea51/cs_82_-_mvp_stagione_20-21.pdf"
+      ],
+      [
+        "UEFA · Informe técnico de Champions 2018/19",
+        "https://www.uefa.com/MultimediaFiles/Download/Publications/uefaorg/General/02/61/96/22/2619622_DOWNLOAD.pdf"
       ]
     ]
   },
@@ -508,11 +557,27 @@ const clubHonours=[
       ],
       [
         "Mejor jugador portugués · FPF / Quinas de Ouro",
-        "Varias ediciones"
+        "Reconocimiento de la FPF en varias ediciones de los Quinas de Ouro."
       ],
       [
-        "Mejor futbolista portugués en el extranjero · CNID",
-        "2018 · compartido con Bernardo Silva"
+        "Mejor deportista portugués en el extranjero · CNID ×10",
+        "2007, 2008, 2009, 2011, 2012, 2013, 2015, 2016, 2017 y 2018 (compartido con Bernardo Silva)"
+      ],
+      [
+        "Globos de Ouro de Portugal ×11",
+        "Mejor futbolista: 2007, 2008 y 2009 · Mejor deportista: 2011, 2012 y 2014–2019"
+      ],
+      [
+        "Quinas de Ouro · Mejor jugador portugués de la historia",
+        "2015 · Elegido jugador del centenario de la FPF"
+      ],
+      [
+        "Quinas de Platina · FPF",
+        "2024 · Distinción por superar 200 partidos con Portugal"
+      ],
+      [
+        "Mejor gol de la fase final de la UEFA Nations League",
+        "2019 · Contra Suiza"
       ]
     ],
     "records": [
@@ -565,6 +630,18 @@ const clubHonours=[
       [
         "CNID · Trofeo 2018",
         "https://cnid.pt/2019/04/02/cristiano-ronaldo-e-bernardo-silva-ja-tem-o-trofeu-cnid-2018/"
+      ],
+      [
+        "FPF · Resultados Quinas de Ouro 2015",
+        "https://www.fpf.pt/Portals/0/Documentos/Noticias/Institucional/Centenario/Quinas_de_Ouro_resultados.pdf"
+      ],
+      [
+        "RTP · Quinas de Platina",
+        "https://www.rtp.pt/noticias/futebol-nacional/embaixador-de-excelencia-cristiano-ronaldo-distinguido-com-quinas-de-platina_d1614202"
+      ],
+      [
+        "UEFA · Nations League 2019",
+        "https://editorial.uefa.com/resources/0264-10fc2d3cc741-d1c88a85252d-1000/uefa_nations_league_finals_pk_2021.pdf"
       ]
     ]
   }
