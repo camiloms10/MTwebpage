@@ -4,10 +4,62 @@ const teams=[['Sporting CP','2002–2003',5,31,'sporting.png','#25936b'],['Manch
 const careerRecords=$('.mt-cr-extra-records');
 if(careerRecords){
  const award=document.createElement('article');
- award.className='surface';
- award.setAttribute('aria-label','Globe Soccer Awards 2026');
- award.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:8px';
- award.innerHTML='<small>GLOBE SOCCER AWARDS · 2026</small><b style="font-size:clamp(22px,3vw,32px);letter-spacing:-.04em">The Greatest</b><b>Mejor jugador de la historia</b><small>Premio especial · 28 de diciembre de 2026</small><a href="https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/" target="_blank" rel="noopener" style="font-size:13px">Fuente</a>';
+ award.className='surface mt-greatest';
+ award.setAttribute('aria-label','Globe Soccer Awards 2026 · The Greatest');
+ const gallery=[
+ ['trofeo.webp','Cristiano Ronaldo sostiene el trofeo The Greatest','50% 32%','cover'],
+ ['discurso.webp','Cristiano Ronaldo sonriendo durante su discurso','50% 36%','cover'],
+ ['retrato.webp','Cristiano Ronaldo con el trofeo, fotografía de Portugal','50% 37%','contain'],
+ ['contraluz.webp','Cristiano Ronaldo de perfil con el trofeo','50% 50%','cover'],
+ ['saludo.webp','Cristiano Ronaldo saluda al público durante la gala','50% 43%','contain'],
+ ['diseno-mt.webp','Diseño de Madrid Total: Mejor jugador de la historia','50% 50%','contain']
+ ];
+ const photoBase=base+'greatest/';
+ const style=document.createElement('style');
+ style.textContent=`
+ .mt-cr-extra-records article.mt-greatest{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-areas:"copy photo" "thumbs photo";align-items:center;gap:0;padding:0;border:1px solid #b494573d;overflow:hidden;background:radial-gradient(ellipse at 5% 100%,#563d1b66,transparent 55%),linear-gradient(125deg,#13151d,#080a11 70%);color:#f9f4e9;box-shadow:0 14px 38px #0002}
+ .mt-greatest-copy{grid-area:copy;min-width:0;padding:32px 28px 14px 32px;align-self:end}
+ .mt-greatest-copy .greatest-event{display:block;color:#dfc78d;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin:0 0 16px;line-height:1.4}
+ .mt-greatest-copy h3{font-size:clamp(41px,5.1vw,78px);line-height:.94;letter-spacing:-.065em;font-weight:750;margin:0 0 12px;color:#f4e3b2}
+ .mt-greatest-copy p{color:#f3efe8;font-size:clamp(19px,2.1vw,27px);line-height:1.2;font-weight:650;letter-spacing:-.04em;margin:0 0 15px}
+ .mt-greatest-copy .greatest-date{color:#d5d0c6;line-height:1.45;font-size:13px;margin:0 0 14px;display:block}
+ .mt-greatest-copy .greatest-source{color:#dfc78d;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+ .mt-greatest-photo{grid-area:photo;display:block;position:relative;align-self:stretch;min-width:0;min-height:372px;background:radial-gradient(ellipse at center,#183457,#080b13 75%);overflow:hidden}
+ .mt-greatest-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 32%}
+ .mt-greatest-photo .greatest-expand{position:absolute;right:12px;bottom:12px;z-index:1;background:#111827b8;border:1px solid #fff3;border-radius:999px;padding:8px 13px;color:#fff;font-size:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .mt-greatest-thumbs{grid-area:thumbs;padding:12px 28px 25px 32px;min-width:0;align-self:start;display:grid;gap:8px}
+ .mt-greatest-thumbs .greatest-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ .mt-greatest-thumbs .greatest-choice{display:block;width:100%;min-width:0;aspect-ratio:1;border:2px solid transparent;border-radius:12px;background:#ffffff13;padding:2px;cursor:pointer;opacity:.75;transition:opacity .17s,border-color .17s}
+ .mt-greatest-thumbs .greatest-choice:hover,.mt-greatest-thumbs .greatest-choice[aria-pressed="true"]{opacity:1;border-color:#e4be70}
+ .mt-greatest-thumbs .greatest-choice:focus-visible,.mt-greatest-photo:focus-visible{outline:2px solid #f4d58a;outline-offset:-3px}
+ .mt-greatest-thumbs img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%;border-radius:8px}
+ .mt-greatest-thumbs .greatest-choice:last-child img{object-fit:contain}
+ .mt-greatest-thumbs .greatest-caption{font-size:11px;color:#c7c0b1;line-height:1.4}
+ @media(max-width:740px){
+ .mt-cr-extra-records article.mt-greatest{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo" "thumbs";padding:0}
+ .mt-greatest-copy{padding:24px 20px 19px}
+ .mt-greatest-copy h3{font-size:clamp(44px,11vw,64px)}
+ .mt-greatest-copy .greatest-event{margin-bottom:12px}
+ .mt-greatest-copy p{font-size:21px;margin:0 0 9px}
+ .mt-greatest-copy .greatest-date{margin-bottom:8px}
+ .mt-greatest-photo{min-height:0;aspect-ratio:1.12}
+ .mt-greatest-thumbs{padding:13px 17px 17px}
+ .mt-greatest-thumbs .greatest-choices{gap:5px}
+ .mt-greatest-thumbs .greatest-choice{border-radius:9px}
+ .mt-greatest-thumbs img{border-radius:5px}
+ }
+ @media(prefers-reduced-motion:reduce){.mt-greatest-thumbs .greatest-choice{transition:none}}
+ `;
+ document.head.append(style);
+ award.innerHTML='<div class="mt-greatest-copy"><span class="greatest-event">Globe Soccer Awards · 2026</span><h3>The Greatest</h3><p>Mejor jugador de la historia</p><span class="greatest-date">Premio especial · 28 de diciembre de 2026</span><a class="greatest-source" href="https://www.fanzword.com/mbappe-named-globe-soccers-best-player-as-ronaldo-receives-special-award/" target="_blank" rel="noopener">Fuente del premio</a></div><a class="mt-greatest-photo" href="'+photoBase+gallery[0][0]+'" target="_blank" rel="noopener" aria-label="Ver fotografía completa"><img loading="lazy" decoding="async" src="'+photoBase+gallery[0][0]+'" alt="'+gallery[0][1]+'"><span class="greatest-expand">Ver completa</span></a><div class="mt-greatest-thumbs"><div class="greatest-choices" aria-label="Galería del premio The Greatest">'+gallery.map(([file,description],i)=>'<button type="button" class="greatest-choice" data-greatest-photo="'+i+'" aria-label="'+description+'" aria-pressed="'+(i===0)+'"><img loading="lazy" decoding="async" src="'+photoBase+file+'" alt=""></button>').join('')+'</div><span class="greatest-caption" aria-live="polite">1 de '+gallery.length+' · '+gallery[0][1]+'</span></div>';
+ const mainPhoto=award.querySelector('.mt-greatest-photo'),heroImage=mainPhoto.querySelector('img'),caption=award.querySelector('.greatest-caption');
+ award.addEventListener('click',e=>{
+  const button=e.target.closest('[data-greatest-photo]');if(!button)return;
+  const i=Number(button.dataset.greatestPhoto),[file,description,position,fit]=gallery[i];
+  heroImage.src=photoBase+file;heroImage.alt=description;heroImage.style.objectPosition=position;heroImage.style.objectFit=fit;mainPhoto.href=photoBase+file;
+  award.querySelectorAll('[data-greatest-photo]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  caption.textContent=(i+1)+' de '+gallery.length+' · '+description;
+ });
  const honours=document.createElement('article');
  honours.className='surface';
  honours.style.cssText='grid-column:1/-1;display:flex;flex-direction:column;gap:7px';
