@@ -56,7 +56,10 @@ if(careerRecords){
  .mt-greatest-copy .greatest-event{margin-bottom:12px}
  .mt-greatest-copy p{font-size:21px;margin:0 0 9px}
  .mt-greatest-copy .greatest-date{margin-bottom:8px}
- .mt-greatest-photo{min-height:0;aspect-ratio:1.12}
+ /* Keep a definite photo row on narrow screens: the absolutely positioned image
+    cannot contribute intrinsic height, and mobile Safari may collapse the button. */
+ .mt-cr-extra-records article.mt-greatest{grid-template-rows:auto auto auto}
+ .mt-cr-extra-records article.mt-greatest .mt-greatest-photo{display:block;align-self:stretch;justify-self:stretch;width:100%;height:clamp(260px,85vw,460px);min-height:260px;aspect-ratio:auto;-webkit-appearance:none;appearance:none;border-radius:0}
  .mt-greatest-thumbs{padding:13px 17px 17px}
  .mt-greatest-thumbs .greatest-choices{gap:5px}
  .mt-greatest-thumbs .greatest-choice{border-radius:9px}
