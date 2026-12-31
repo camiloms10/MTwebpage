@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T06:00:00.000Z",
+  "updatedAt": "2026-12-31T06:43:15.360Z",
   "platforms": {
     "x": {
       "label": "X (Twitter)",
       "followers": 153200,
       "source": "manual",
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-12-31T06:43:15.360Z",
       "status": "ok"
     },
     "facebook": {
@@ -19,7 +19,7 @@
       "label": "Instagram",
       "followers": 129000,
       "source": "manual",
-      "lastCheckedAt": null,
+      "lastCheckedAt": "2026-12-31T06:43:15.360Z",
       "status": "ok"
     },
     "tiktok": {
