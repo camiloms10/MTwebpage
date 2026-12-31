@@ -6,35 +6,35 @@
       "followers": 153200,
       "source": "manual",
       "lastCheckedAt": "2026-12-31T06:43:15.360Z",
-      "status": "ok"
+      "status": "skipped"
     },
     "facebook": {
       "label": "Facebook",
       "followers": 147249,
       "source": "metricool",
       "lastCheckedAt": "2026-12-31T09:00:27-06:00",
-      "status": "ok"
+      "status": "skipped"
     },
     "instagram": {
       "label": "Instagram",
       "followers": 129000,
       "source": "manual",
       "lastCheckedAt": "2026-12-31T06:43:15.360Z",
-      "status": "ok"
+      "status": "skipped"
     },
     "tiktok": {
       "label": "TikTok",
       "followers": 70809,
       "source": "metricool",
       "lastCheckedAt": "2026-12-31T09:00:27-06:00",
-      "status": "ok"
+      "status": "skipped"
     },
     "youtube": {
       "label": "YouTube",
       "followers": 34300,
       "source": "metricool",
       "lastCheckedAt": "2026-12-31T09:00:27-06:00",
-      "status": "ok"
+      "status": "skipped"
     }
   }
 }
