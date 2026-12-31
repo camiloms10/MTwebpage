@@ -197,17 +197,27 @@ window.addEventListener('hashchange',route);route();
 })();
 
 
-// Do not change the user-approved fallback values when sync is unavailable.
-(async ()=>{
- try{
-  const res=await fetch('data/social-followers.json',{cache:'no-cache'});if(!res.ok)return;
-  const data=await res.json();const keys=['x','facebook','instagram','tiktok','youtube'];
-  if(!keys.every(k=>Number.isFinite(data.platforms?.[k]?.followers)&&data.platforms[k].followers>=0))return;
-  const format=n=>n>=1000000?(Math.round(n/100000)/10)+'M':n>=1000?(Math.round(n/100)/10)+'k':String(n);
+// Live public follower totals from Estudio MT; static JSON is the fallback.
+(()=>{
+ const keys=['x','facebook','instagram','tiktok','youtube'];
+ const endpoint='https://mt-followers-public.humanerabbit2.chatgpt.site/followers';
+ const valid=data=>keys.every(k=>Number.isSafeInteger(data?.platforms?.[k]?.followers)&&data.platforms[k].followers>=0);
+ const format=n=>n>=1000000?(Math.round(n/100000)/10)+'M':n>=1000?(Math.round(n/100)/10)+'k':String(n);
+ const apply=data=>{
   for(const k of keys)document.querySelectorAll('[data-mt-followers="'+k+'"]').forEach(el=>el.textContent=format(data.platforms[k].followers));
-  const total=format(keys.reduce((sum,k)=>sum+data.platforms[k].followers,0));
-  document.querySelectorAll('[data-mt-total]').forEach(el=>el.textContent=total);
- }catch(e){/* Keep visible fallback if network is unavailable. */}
+  document.querySelectorAll('[data-mt-total]').forEach(el=>el.textContent=format(keys.reduce((sum,k)=>sum+data.platforms[k].followers,0)));
+ };
+ async function read(url){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal,credentials:'omit'});if(!r.ok)throw Error('Unable to load follower totals');const data=await r.json();if(!valid(data))throw Error('Invalid follower totals');return data}finally{clearTimeout(timer)}}
+ let loading=false,hasLive=false;
+ async function refresh(){
+  if(loading)return;loading=true;
+  try{apply(await read(endpoint));hasLive=true}
+  catch{if(!hasLive){try{apply(await read('data/social-followers.json'))}catch{/* Keep HTML fallback. */}}}
+  finally{loading=false}
+ }
+ refresh();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ setInterval(()=>{if(!document.hidden)refresh()},30000);
 })();
 
 /* Published personal match album and photo carousel. */
